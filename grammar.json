@@ -1,0 +1,614 @@
+{
+ "grammar": [
+  {
+   "id": "konj2",
+   "level": "A2",
+   "title": "Kibar ricalar: Konjunktiv II",
+   "de": "Konjunktiv II: höfliche Bitten",
+   "why": "Doktorda, resmi dairede veya telefonda kibar konuşmak, isteğinizin daha olumlu karşılanmasını sağlar.",
+   "rule": [
+    "Kibar rica için „können“ yerine „könnten“ kullanılır: Könnten Sie mir helfen?",
+    "„würden + mastar“ da kibar bir ricadır: Würden Sie das bitte wiederholen?",
+    "Bir şey isterken „Ich will …“ yerine „Ich hätte gern …“ veya „Ich möchte …“ denir; „Ich will“ kaba duyulur.",
+    "„Wäre es möglich, … zu …?“ kalıbı resmi durumlarda çok kullanışlıdır: Wäre es möglich, den Termin zu verschieben?",
+    "Soru cümlesinde Konjunktiv II fiili başa, mastar en sona gelir: Könnten Sie mich morgen zurückrufen?"
+   ],
+   "table": [
+    ["Person", "können", "werden", "haben", "sein"],
+    ["ich", "könnte", "würde", "hätte", "wäre"],
+    ["du", "könntest", "würdest", "hättest", "wärst"],
+    ["er/sie/es", "könnte", "würde", "hätte", "wäre"],
+    ["wir/Sie/sie", "könnten", "würden", "hätten", "wären"]
+   ],
+   "examples": [
+    ["Könnten|-abilir_miydiniz Sie|siz mir|bana bitte|lütfen helfen?|yardım_etmek", "Bana yardım edebilir miydiniz lütfen?"],
+    ["Ich|ben hätte|isterdim gern|(kibar_istek) einen|bir Termin|randevu beim|-den_(tanımlık) Hausarzt.|aile_hekimi", "Aile hekiminden bir randevu almak istiyordum."],
+    ["Würden|-r_mıydınız Sie|siz das|bunu bitte|lütfen langsamer|daha_yavaş wiederholen?|tekrarlamak", "Bunu lütfen daha yavaş tekrarlar mıydınız?"],
+    ["Wäre|olur_muydu es|bu möglich,|mümkün den|(tanımlık) Termin|randevuyu zu|(mastar_eki) verschieben?|ertelemek", "Randevuyu ertelemek mümkün olur muydu?"],
+    ["Könnten|-abilir_miydiniz Sie|siz mir|bana das|(tanımlık) Formular|formu per|ile E-Mail|e-posta schicken?|göndermek", "Formu bana e-postayla gönderebilir miydiniz?"],
+    ["Ich|ben würde|-ardım gern|memnuniyetle mit|ile der|(tanımlık) zuständigen|sorumlu Sachbearbeiterin|memur_hanım sprechen.|konuşmak", "Sorumlu memur hanımla konuşmak isterdim."]
+   ],
+   "drill": [
+    {"q": "___ Sie mir bitte die Rechnung erklären?", "opts": ["Hätten", "Könnten", "Wären"], "a": 1, "tr": "Bana faturayı açıklayabilir miydiniz lütfen?", "ex": "Mastar fiil (erklären) ile kibar rica „könnten“ ile kurulur; „hätten“ ve „wären“ burada anlamsızdır."},
+    {"q": "Ich ___ gern einen Termin für nächste Woche.", "opts": ["hätte", "wäre", "würde"], "a": 0, "tr": "Gelecek hafta için bir randevu almak istiyordum.", "ex": "Bir şey isterken „ich hätte gern + isim“ kalıbı kullanılır."},
+    {"q": "___ es möglich, morgen etwas früher zu kommen?", "opts": ["Hätte", "Würde", "Wäre"], "a": 2, "tr": "Yarın biraz daha erken gelmek mümkün olur muydu?", "ex": "Sabit kalıp „Wäre es möglich, … zu …?“ şeklindedir."},
+    {"q": "Würden Sie das bitte noch einmal ___?", "opts": ["wiederholt", "wiederholen", "wiederholte"], "a": 1, "tr": "Bunu lütfen bir kez daha tekrarlar mıydınız?", "ex": "„würden“ ile birlikte fiil cümle sonunda mastar hâlinde kalır."},
+    {"q": "Könntest du mir kurz deinen Laptop ___?", "opts": ["leihst", "geliehen", "leihen"], "a": 2, "tr": "Bana kısa süreliğine dizüstü bilgisayarını ödünç verebilir miydin?", "ex": "„könntest“ ile kullanılan fiil sonda mastar olur: leihen."},
+    {"q": "Entschuldigung, ich ___ eine Frage zu meiner Stromrechnung.", "opts": ["hätte", "würde", "wäre"], "a": 0, "tr": "Affedersiniz, elektrik faturamla ilgili bir sorum olacaktı.", "ex": "„eine Frage haben“ ifadesinin kibar biçimi „ich hätte eine Frage“dır."}
+   ],
+   "build": [
+    ["Könnten Sie mich bitte morgen Vormittag noch einmal zurückrufen?", "Beni yarın öğleden önce lütfen bir kez daha geri arayabilir miydiniz?"],
+    ["Ich hätte gern einen Termin am Dienstag oder Mittwoch.", "Salı veya çarşamba günü için bir randevu almak istiyordum."],
+    ["Wäre es möglich, die Rechnung in zwei Raten zu bezahlen?", "Faturayı iki taksitte ödemek mümkün olur muydu?"]
+   ]
+  },
+  {
+   "id": "trennbar",
+   "level": "A2",
+   "title": "Ayrılabilen ve ayrılamayan fiiller",
+   "de": "Trennbare und untrennbare Verben",
+   "why": "Birini aramak, çocuğu okuldan almak veya randevu ertelemek gibi günlük işlerin çoğu bu fiillerle anlatılır.",
+   "rule": [
+    "Ayrılabilen fiillerde ön ek (an-, ab-, auf-, aus-, ein-, zurück-) çekimli ana cümlede en sona gider: Ich rufe morgen an.",
+    "Perfekt'te „-ge-“ ön ek ile kök arasına girer: angerufen, abgeholt, ausgefüllt, eingereicht.",
+    "Ayrılamayan ön ekler (be-, ver-, er-, ent-, emp-, ge-, zer-) fiilden hiç ayrılmaz ve Perfekt'te „ge-“ almaz: verschoben, bezahlt, erklärt.",
+    "Yan cümlede ve modal fiille fiil bütün kalır: …, weil ich die Kinder abholen muss / …, dass ich morgen anrufe.",
+    "Telaffuz ipucu: ayrılabilen fiilde vurgu ön ektedir (ÁNrufen), ayrılamayanda köktedir (verSCHIEben)."
+   ],
+   "table": [
+    ["Infinitiv", "Präsens", "Perfekt"],
+    ["anrufen", "Ich rufe an.", "Ich habe angerufen."],
+    ["abholen", "Ich hole ab.", "Ich habe abgeholt."],
+    ["sich anmelden", "Ich melde mich an.", "Ich habe mich angemeldet."],
+    ["verschieben", "Ich verschiebe.", "Ich habe verschoben."],
+    ["bezahlen", "Ich bezahle.", "Ich habe bezahlt."]
+   ],
+   "examples": [
+    ["Ich|ben rufe|ararım morgen|yarın beim|-i_(tanımlık) Kinderarzt|çocuk_doktoru an.|(an-rufen:_aramak)", "Yarın çocuk doktorunu arayacağım."],
+    ["Mein|benim Mann|kocam holt|alır die|(tanımlık) Kinder|çocukları um|saat vier|dörtte ab.|(ab-holen:_almak)", "Kocam çocukları saat dörtte alıyor."],
+    ["Ich|ben habe|(yardımcı_fiil) mich|(kendimi) beim|-de_(tanımlık) Bürgeramt|nüfus_müdürlüğü angemeldet.|kaydettirdim", "Nüfus müdürlüğünde kaydımı yaptırdım."],
+    ["Können|-abilir_misiniz Sie|siz den|(tanımlık) Termin|randevuyu auf|-e Freitag|cuma verschieben?|ertelemek", "Randevuyu cumaya erteleyebilir misiniz?"],
+    ["Bitte|lütfen füllen|doldurun Sie|siz das|(tanımlık) Formular|formu vollständig|eksiksiz aus.|(aus-füllen:_doldurmak)", "Lütfen formu eksiksiz doldurun."],
+    ["Ich|ben habe|(yardımcı_fiil) die|(tanımlık) Rechnung|faturayı schon|zaten bezahlt.|ödedim", "Faturayı zaten ödedim."]
+   ],
+   "drill": [
+    {"q": "Ich ___ Sie morgen früh noch einmal an.", "opts": ["anrufe", "rufe", "angerufen"], "a": 1, "tr": "Sizi yarın sabah bir kez daha arayacağım.", "ex": "Ön ek „an“ zaten cümle sonunda; boşluğa sadece çekimli kök „rufe“ gelir."},
+    {"q": "Wann holst du die Kinder von der Schule ___?", "opts": ["an", "auf", "ab"], "a": 2, "tr": "Çocukları okuldan ne zaman alıyorsun?", "ex": "„abholen“ (almak) fiilinin ön eki „ab“ cümle sonuna gider."},
+    {"q": "Ich habe gestern beim Vermieter ___.", "opts": ["angerufen", "anrufen", "geanrufen"], "a": 0, "tr": "Dün ev sahibini aradım.", "ex": "Perfekt'te „-ge-“ ön ek ile kök arasına girer: an-ge-rufen."},
+    {"q": "Wir müssen den Termin leider ___.", "opts": ["verschoben", "verschieben", "verschiebt"], "a": 1, "tr": "Randevuyu maalesef ertelememiz gerekiyor.", "ex": "Modal fiilden sonra mastar gelir; „verschieben“ ayrılamayan bir fiildir."},
+    {"q": "Ich habe die Stromrechnung schon ___.", "opts": ["gebezahlt", "bezahlt", "bezahlen"], "a": 1, "tr": "Elektrik faturasını zaten ödedim.", "ex": "„be-“ ayrılamayan bir ön ektir, bu yüzden Perfekt'te „ge-“ almaz: bezahlt."},
+    {"q": "Du musst dich bis Freitag für den Kurs ___.", "opts": ["angemeldet", "meldest an", "anmelden"], "a": 2, "tr": "Kursa cumaya kadar kaydolman gerekiyor.", "ex": "Modal fiil „musst“ ile ayrılabilen fiil sonda birleşik mastar olarak kalır: anmelden."}
+   ],
+   "build": [
+    ["Ich rufe Sie morgen Vormittag wegen des Termins noch einmal an.", "Randevu konusunda sizi yarın öğleden önce bir kez daha arayacağım."],
+    ["Kannst du heute die Kinder um halb vier von der Schule abholen?", "Bugün çocukları saat üç buçukta okuldan alabilir misin?"],
+    ["Ich habe mich letzte Woche beim Bürgeramt in Köln angemeldet.", "Geçen hafta Köln'deki nüfus müdürlüğünde kaydımı yaptırdım."]
+   ]
+  },
+  {
+   "id": "modal",
+   "level": "A2",
+   "title": "Modal fiiller ve kibarlık: muss nicht / darf nicht",
+   "de": "Modalverben: dürfen, müssen, sollen – muss nicht vs. darf nicht",
+   "why": "İşte, okulda veya resmi dairede kurallar, izinler ve zorunluluklar hakkında konuşurken yanlış modal fiil ciddi yanlış anlaşılmalara yol açar.",
+   "rule": [
+    "müssen = zorunluluk: Ich muss das Formular unterschreiben.",
+    "nicht müssen = gerek yok („-mak zorunda değilsiniz“): Sie müssen nicht warten. Aynı anlam: Sie brauchen nicht zu warten.",
+    "nicht dürfen = yasak („-mamalısınız / yasak“): Hier dürfen Sie nicht parken. Dikkat: Türkçedeki „zorunda değil“ ile „yasak“ farkı Almancada müssen/dürfen farkıdır.",
+    "sollen = başkasının isteği veya tavsiyesi: Der Arzt sagt, ich soll mehr trinken. Teklif sorusu: Soll ich das Fenster schließen?",
+    "dürfen soru biçiminde kibar izin ister: Darf ich kurz etwas fragen?"
+   ],
+   "table": [
+    ["", "müssen", "dürfen", "sollen"],
+    ["ich", "muss", "darf", "soll"],
+    ["du", "musst", "darfst", "sollst"],
+    ["er/sie/es", "muss", "darf", "soll"],
+    ["wir/Sie/sie", "müssen", "dürfen", "sollen"]
+   ],
+   "examples": [
+    ["Darf|-ebilir_miyim ich|ben kurz|kısaca etwas|bir_şey fragen?|sormak", "Kısaca bir şey sorabilir miyim?"],
+    ["Sie|siz müssen|zorunda nicht|değil warten,|beklemek der|(tanımlık) Befund|tahlil_sonucu kommt|gelir per|ile Post.|posta", "Beklemek zorunda değilsiniz, tahlil sonucu postayla gelecek."],
+    ["Hier|burada dürfen|izinli Sie|siz leider|maalesef nicht|değil parken.|park_etmek", "Maalesef burada park etmeniz yasak."],
+    ["Die|(tanımlık) Ärztin|doktor_hanım sagt,|diyor ich|ben soll|-malıymışım dreimal|üç_kez täglich|günde eine|bir Tablette|tablet nehmen.|almak", "Doktor hanım, günde üç kez bir tablet almam gerektiğini söylüyor."],
+    ["Soll|-eyim_mi ich|ben die|(tanımlık) Unterlagen|belgeleri mitbringen?|yanımda_getirmek", "Belgeleri yanımda getireyim mi?"],
+    ["Am|(tanımlık)_-de Wochenende|hafta_sonu muss|zorundayım ich|ben manchmal|bazen Bereitschaftsdienst|nöbet machen.|yapmak", "Hafta sonu bazen nöbet tutmak zorundayım."]
+   ],
+   "drill": [
+    {"q": "Sie ___ nicht persönlich kommen, das geht auch online.", "opts": ["dürfen", "müssen", "sollen"], "a": 1, "tr": "Şahsen gelmek zorunda değilsiniz, bu internetten de olur.", "ex": "„müssen nicht“ = gerek yok; „dürfen nicht“ yasak anlamına gelir ve „online da olur“ ile uyuşmaz."},
+    {"q": "Im Krankenhaus ___ man nicht rauchen.", "opts": ["muss", "darf", "möchte"], "a": 1, "tr": "Hastanede sigara içmek yasaktır.", "ex": "Yasak „nicht dürfen“ ile ifade edilir."},
+    {"q": "Meine Ärztin sagt, ich ___ mehr Wasser trinken.", "opts": ["sollst", "sollen", "soll"], "a": 2, "tr": "Doktorum daha fazla su içmem gerektiğini söylüyor.", "ex": "Başkasının tavsiyesi „sollen“ ile verilir; „ich“ ile biçimi „soll“dur."},
+    {"q": "___ ich kurz Ihr Telefon benutzen?", "opts": ["Darf", "Darfst", "Dürfen"], "a": 0, "tr": "Telefonunuzu kısaca kullanabilir miyim?", "ex": "Kibar izin „dürfen“ ile istenir; „ich“ ile biçimi „darf“tır."},
+    {"q": "Du ___ den Antrag bis Ende des Monats abgeben, sonst ist es zu spät.", "opts": ["darfst", "brauchst", "musst"], "a": 2, "tr": "Başvuruyu ay sonuna kadar vermek zorundasın, yoksa çok geç olur.", "ex": "Zorunluluk „müssen“ ile anlatılır; „brauchst“ ise „zu“ ister ve olumsuz cümlelerde kullanılır."},
+    {"q": "Das ist verboten: Hier ___ Sie nicht fotografieren.", "opts": ["dürfen", "müssen", "brauchen"], "a": 0, "tr": "Bu yasak: Burada fotoğraf çekemezsiniz.", "ex": "„verboten“ (yasak) olduğu için „nicht dürfen“ doğrudur; „müssen nicht“ sadece „gerek yok“ demektir."}
+   ],
+   "build": [
+    ["Sie müssen nicht persönlich kommen, das geht auch online.", "Şahsen gelmek zorunda değilsiniz, bu internetten de olur."],
+    ["Darf ich fragen, wie lange die Bearbeitung ungefähr dauert?", "İşlemin yaklaşık ne kadar süreceğini sorabilir miyim?"],
+    ["Der Arzt hat gesagt, ich soll mich eine Woche schonen.", "Doktor bir hafta kendimi yormamam gerektiğini söyledi."]
+   ]
+  },
+  {
+   "id": "vergangenheit",
+   "level": "B1",
+   "title": "Konuşmada geçmiş zaman: Perfekt ve Präteritum",
+   "de": "Perfekt vs. Präteritum im Gespräch",
+   "why": "Doktora şikâyetinizi veya işte yaşanan bir sorunu anlatırken doğru geçmiş zaman, akıcı ve doğal konuşmanızı sağlar.",
+   "rule": [
+    "Konuşmada çoğu fiil için Perfekt kullanılır: haben/sein + Partizip II → Ich habe angerufen. Ich bin gegangen.",
+    "Hareket veya durum değişikliği bildiren fiiller „sein“ alır: Ich bin zum Arzt gegangen. Der Server ist abgestürzt.",
+    "sein, haben ve modal fiiller konuşmada da genellikle Präteritum'da kullanılır: Ich war krank. Ich hatte Fieber. Ich musste warten.",
+    "„Ich habe warten müssen“ yerine konuşmada daha basit olan „Ich musste warten“ tercih edilir.",
+    "Partizip II cümlenin en sonuna gider: Ich habe gestern den ganzen Tag gearbeitet."
+   ],
+   "table": [
+    ["Infinitiv", "Präteritum (konuşmada)", "Perfekt"],
+    ["sein", "ich war", "ich bin gewesen"],
+    ["haben", "ich hatte", "ich habe gehabt"],
+    ["müssen", "ich musste", "(nadiren)"],
+    ["können", "ich konnte", "(nadiren)"],
+    ["gehen", "(yazı dilinde: ich ging)", "ich bin gegangen"],
+    ["arbeiten", "(yazı dilinde: ich arbeitete)", "ich habe gearbeitet"]
+   ],
+   "examples": [
+    ["Ich|ben war|idim letzte|geçen Woche|hafta drei|üç Tage|gün krank.|hasta", "Geçen hafta üç gün hastaydım."],
+    ["Ich|ben hatte|vardı hohes|yüksek Fieber|ateş und|ve konnte|-abildim nicht|değil schlafen.|uyumak", "Yüksek ateşim vardı ve uyuyamadım."],
+    ["Ich|ben bin|(yardımcı_fiil) sofort|hemen zum|-e_(tanımlık) Arzt|doktor gegangen.|gittim", "Hemen doktora gittim."],
+    ["Wir|biz mussten|zorunda_kaldık fast|neredeyse zwei|iki Stunden|saat warten.|beklemek", "Neredeyse iki saat beklemek zorunda kaldık."],
+    ["Hast|(yardımcı_fiil) du|sen den|(tanımlık) Fehler|hatayı im|-de_(tanımlık) Code|kod schon|artık gefunden?|buldun_mu", "Koddaki hatayı buldun mu?"],
+    ["Der|(tanımlık) Server|sunucu ist|(yardımcı_fiil) gestern|dün Abend|akşam abgestürzt.|çöktü", "Sunucu dün akşam çöktü."]
+   ],
+   "drill": [
+    {"q": "Gestern ___ ich leider keine Zeit.", "opts": ["habe", "hatte", "hat"], "a": 1, "tr": "Dün maalesef hiç vaktim yoktu.", "ex": "„haben“ konuşmada da geçmişte genellikle Präteritum olur: ich hatte."},
+    {"q": "Ich ___ mit dem Bus zum Bürgeramt gefahren.", "opts": ["bin", "habe", "hat"], "a": 0, "tr": "Nüfus müdürlüğüne otobüsle gittim.", "ex": "„fahren“ hareket bildirdiği için Perfekt'te „sein“ alır."},
+    {"q": "Wir ___ zwei Stunden auf den Techniker warten.", "opts": ["musstet", "mussten", "gemusst"], "a": 1, "tr": "Teknisyeni iki saat beklemek zorunda kaldık.", "ex": "Modal fiiller konuşmada Präteritum'da kullanılır; „wir“ ile biçimi „mussten“dır."},
+    {"q": "Hast du die Rechnung schon ___?", "opts": ["bezahlen", "bezahlte", "bezahlt"], "a": 2, "tr": "Faturayı ödedin mi?", "ex": "Perfekt = haben + Partizip II; „bezahlen“ fiilinin Partizip II'si „bezahlt“tır."},
+    {"q": "Mein Sohn ___ letzte Woche krank.", "opts": ["hatte", "war", "ist"], "a": 1, "tr": "Oğlum geçen hafta hastaydı.", "ex": "„krank sein“ geçmişte Präteritum ile söylenir: er war krank."},
+    {"q": "Ich habe den ganzen Tag im Homeoffice ___.", "opts": ["gearbeitet", "arbeiten", "arbeitete"], "a": 0, "tr": "Bütün gün evden çalıştım.", "ex": "„habe“ ile Perfekt kuruluyor, sona Partizip II gelir: gearbeitet."}
+   ],
+   "build": [
+    ["Ich war am Montag beim Arzt und musste lange warten.", "Pazartesi doktordaydım ve uzun süre beklemek zorunda kaldım."],
+    ["Wir sind letztes Jahr nach München gezogen, weil ich dort arbeite.", "Geçen yıl Münih'e taşındık, çünkü orada çalışıyorum."],
+    ["Ich konnte gestern nicht kommen, weil mein Kind Fieber hatte.", "Dün gelemedim, çünkü çocuğumun ateşi vardı."]
+   ]
+  },
+  {
+   "id": "nebensatz",
+   "level": "B1",
+   "title": "Yan cümleler: weil, dass, ob, wenn",
+   "de": "Nebensätze mit weil, dass, ob, wenn",
+   "why": "Bir şeyin sebebini açıklamak veya bilgi istemek için yan cümle kurmak, konuşmanızı daha net ve inandırıcı yapar.",
+   "rule": [
+    "weil, dass, ob, wenn ile başlayan yan cümlede çekimli fiil en sona gider: …, weil ich krank bin.",
+    "weil = çünkü (sebep); dass = „-dığını / -acağını“ (bilgi, düşünce): Ich glaube, dass der Termin morgen ist.",
+    "ob = „-ıp -madığını“ (evet/hayır sorusu içeren yan cümle): Ich weiß nicht, ob er heute kommt.",
+    "wenn = eğer / „-dığında“ (koşul veya tekrarlanan zaman): Wenn Sie Fragen haben, rufen Sie mich an.",
+    "Yan cümle başa gelirse ana cümlenin fiili hemen virgülden sonra gelir (fiil, fiil): Wenn ich Zeit habe, komme ich."
+   ],
+   "table": [
+    ["Bağlaç", "Anlam", "Örnek"],
+    ["weil", "çünkü", "…, weil ich arbeiten muss."],
+    ["dass", "-dığını / -acağını", "…, dass das nicht stimmt."],
+    ["ob", "-ıp -madığını", "…, ob das möglich ist."],
+    ["wenn", "eğer / -dığında", "Wenn ich Zeit habe, …"]
+   ],
+   "examples": [
+    ["Ich|ben komme|geliyorum später,|daha_geç weil|çünkü die|(tanımlık) Bahn|tren Verspätung|gecikme hat.|var", "Daha geç geleceğim, çünkü trenin gecikmesi var."],
+    ["Ich|ben glaube,|sanıyorum dass|ki die|(tanımlık) Rechnung|fatura falsch|yanlış ist.|-dır", "Faturanın yanlış olduğunu düşünüyorum."],
+    ["Können|-abilir_misiniz Sie|siz prüfen,|kontrol_etmek ob|-ıp_-madığını mein|benim Antrag|başvurum angekommen|ulaşmış ist?|(yardımcı_fiil)", "Başvurumun ulaşıp ulaşmadığını kontrol edebilir misiniz?"],
+    ["Wenn|eğer das|(tanımlık) Kind|çocuk Fieber|ateş hat,|var bleibt|kalır es|o zu|-de Hause.|ev", "Çocuğun ateşi varsa evde kalır."],
+    ["Ich|ben habe|(yardımcı_fiil) gehört,|duydum dass|ki die|(tanımlık) Schule|okul morgen|yarın geschlossen|kapalı ist.|-dır", "Okulun yarın kapalı olduğunu duydum."],
+    ["Sagen|söyleyin Sie|siz mir|bana bitte|lütfen Bescheid,|haber wenn|-ınca die|(tanımlık) Unterlagen|belgeler fertig|hazır sind.|-dır", "Belgeler hazır olunca lütfen bana haber verin."]
+   ],
+   "drill": [
+    {"q": "Ich kann heute nicht kommen, weil mein Sohn krank ___.", "opts": ["sein", "ist", "seid"], "a": 1, "tr": "Bugün gelemiyorum, çünkü oğlum hasta.", "ex": "„weil“ yan cümlesinde çekimli fiil sona gelir; „mein Sohn“ ile biçimi „ist“tir."},
+    {"q": "Ich weiß nicht, ___ der Termin noch frei ist.", "opts": ["dass", "ob", "weil"], "a": 1, "tr": "Randevunun hâlâ boş olup olmadığını bilmiyorum.", "ex": "Evet/hayır belirsizliği „ob“ ile anlatılır."},
+    {"q": "___ Sie Fragen haben, rufen Sie mich einfach an.", "opts": ["Wenn", "Ob", "Dass"], "a": 0, "tr": "Sorunuz olursa beni aramanız yeterli.", "ex": "Koşul bildiren yan cümle „wenn“ ile başlar."},
+    {"q": "Ich glaube, ___ die Heizung kaputt ist.", "opts": ["ob", "wenn", "dass"], "a": 2, "tr": "Sanırım kalorifer bozuk.", "ex": "Düşünce ve kanaat bildiren fiillerden (glauben, denken) sonra „dass“ gelir."},
+    {"q": "Wenn ich mehr Zeit habe, ___ ich einen Sprachkurs.", "opts": ["machen", "mache", "macht"], "a": 1, "tr": "Daha çok vaktim olursa bir dil kursuna gideceğim.", "ex": "Yan cümle başta olduğu için ana cümlenin fiili hemen gelir ve „ich“ ile „mache“ olur."},
+    {"q": "Der Nachbar beschwert sich, weil wir abends zu laut ___.", "opts": ["ist", "seid", "sind"], "a": 2, "tr": "Komşu, akşamları çok gürültü yaptığımız için şikâyet ediyor.", "ex": "Özne „wir“ olduğu için yan cümlenin sonundaki fiil „sind“dir."}
+   ],
+   "build": [
+    ["Ich rufe an, weil ich meinen Termin leider absagen muss.", "Arıyorum, çünkü randevumu maalesef iptal etmem gerekiyor."],
+    ["Ich weiß nicht, ob ich alle Unterlagen dabeihabe.", "Bütün belgelerin yanımda olup olmadığını bilmiyorum."],
+    ["Wenn das Fieber nicht sinkt, kommen Sie bitte wieder.", "Ateş düşmezse lütfen tekrar gelin."]
+   ]
+  },
+  {
+   "id": "indirekt",
+   "level": "B1",
+   "title": "Dolaylı sorular: telefonda ve gişede",
+   "de": "Indirekte Fragen: Können Sie mir sagen, wann …?",
+   "why": "Dolaylı sorular, telefonda veya gişede doğrudan sorulardan çok daha kibar ve profesyonel duyulur.",
+   "rule": [
+    "Soru kelimesi (wann, wo, wie lange, warum, welche) yan cümleyi başlatır ve çekimli fiil sona gider: Können Sie mir sagen, wann die Praxis öffnet?",
+    "Evet/hayır sorularında soru kelimesi yerine „ob“ kullanılır: Wissen Sie, ob der Chef heute da ist?",
+    "Kullanışlı giriş kalıpları: Können Sie mir sagen, …? / Wissen Sie, …? / Ich wollte fragen, … / Ich würde gern wissen, …",
+    "Dolaylı soruda özne fiilden önce gelir: Wann kommt der Techniker? → …, wann der Techniker kommt.",
+    "Ayrılabilen fiil yan cümlede birleşir: Wann fängt der Kurs an? → …, wann der Kurs anfängt."
+   ],
+   "table": [
+    ["Direkte Frage", "Indirekte Frage"],
+    ["Wann öffnet das Amt?", "Können Sie mir sagen, wann das Amt öffnet?"],
+    ["Ist der Termin frei?", "Wissen Sie, ob der Termin frei ist?"],
+    ["Wie lange dauert das?", "Ich würde gern wissen, wie lange das dauert."]
+   ],
+   "examples": [
+    ["Können|-abilir_misiniz Sie|siz mir|bana sagen,|söylemek wann|ne_zaman die|(tanımlık) Praxis|muayenehane öffnet?|açılır", "Muayenehanenin ne zaman açıldığını söyleyebilir misiniz?"],
+    ["Wissen|biliyor_musunuz Sie,|siz ob|-ıp_-madığını mein|benim Pass|pasaportum schon|artık fertig|hazır ist?|-dır", "Pasaportumun hazır olup olmadığını biliyor musunuz?"],
+    ["Ich|ben wollte|istedim fragen,|sormak wie|ne_kadar lange|uzun die|(tanımlık) Bearbeitung|işlem dauert.|sürer", "İşlemin ne kadar süreceğini sormak istedim."],
+    ["Ich|ben würde|-ardım gern|memnuniyetle wissen,|bilmek welche|hangi Unterlagen|belgeler ich|ben mitbringen|getirmek muss.|zorundayım", "Hangi belgeleri getirmem gerektiğini öğrenmek isterdim."],
+    ["Könnten|-abilir_miydiniz Sie|siz mir|bana erklären,|açıklamak warum|neden die|(tanımlık) Nachzahlung|ek_ödeme so|bu_kadar hoch|yüksek ist?|-dır", "Ek ödemenin neden bu kadar yüksek olduğunu bana açıklayabilir miydiniz?"],
+    ["Wissen|biliyor_musunuz Sie,|siz wann|ne_zaman der|(tanımlık) Elternabend|veli_toplantısı stattfindet?|yapılır", "Veli toplantısının ne zaman yapılacağını biliyor musunuz?"]
+   ],
+   "drill": [
+    {"q": "Können Sie mir sagen, wo ___?", "opts": ["ist das Bürgeramt", "das Bürgeramt ist", "das Bürgeramt sein"], "a": 1, "tr": "Nüfus müdürlüğünün nerede olduğunu söyleyebilir misiniz?", "ex": "Dolaylı soruda önce özne gelir, çekimli fiil en sona gider."},
+    {"q": "Wissen Sie, ___ ich hier parken darf?", "opts": ["ob", "wenn", "dass"], "a": 0, "tr": "Buraya park edip edemeyeceğimi biliyor musunuz?", "ex": "Evet/hayır sorusu dolaylı hâle gelince „ob“ kullanılır."},
+    {"q": "Ich wollte fragen, wie lange ___.", "opts": ["dauert die Bearbeitung", "die Bearbeitung dauern", "die Bearbeitung dauert"], "a": 2, "tr": "İşlemin ne kadar süreceğini sormak istedim.", "ex": "Yan cümlede çekimli fiil (dauert) sona gelir."},
+    {"q": "Können Sie mir sagen, ___ der Kurs anfängt?", "opts": ["was", "wann", "wer"], "a": 1, "tr": "Kursun ne zaman başladığını söyleyebilir misiniz?", "ex": "Zaman sorulduğu için „wann“ gerekir; „was“ ve „wer“ burada anlamsızdır."},
+    {"q": "Ich würde gern wissen, welche Unterlagen ich ___.", "opts": ["brauche", "brauchen", "brauchst"], "a": 0, "tr": "Hangi belgelere ihtiyacım olduğunu öğrenmek isterdim.", "ex": "Özne „ich“ olduğu için yan cümle sonundaki fiil „brauche“dir."},
+    {"q": "Wissen Sie, ob die Sachbearbeiterin heute im Büro ___?", "opts": ["sind", "sein", "ist"], "a": 2, "tr": "Memur hanımın bugün ofiste olup olmadığını biliyor musunuz?", "ex": "„ob“ yan cümlesinde fiil sona gelir ve tekil özneyle „ist“ olur."}
+   ],
+   "build": [
+    ["Können Sie mir sagen, wann ich mit einer Antwort rechnen kann?", "Ne zaman bir yanıt bekleyebileceğimi söyleyebilir misiniz?"],
+    ["Ich wollte fragen, ob der Termin am Donnerstag noch frei ist.", "Perşembe günkü randevunun hâlâ boş olup olmadığını sormak istedim."],
+    ["Wissen Sie, welche Unterlagen ich für den Antrag mitbringen muss?", "Başvuru için hangi belgeleri getirmem gerektiğini biliyor musunuz?"]
+   ]
+  },
+  {
+   "id": "verbpraep",
+   "level": "B1",
+   "title": "Edatlı fiiller ve da-/wo- kelimeleri",
+   "de": "Verben mit Präpositionen + da-/wo-Wörter",
+   "why": "Şikâyet etmek, bilgi almak veya bir işle ilgilenmek gibi resmi konuşmaların çoğu edatlı fiillerle yapılır.",
+   "rule": [
+    "Bazı fiiller sabit bir edatla kullanılır ve edatla birlikte öğrenilmelidir: warten auf, sich kümmern um, sich beschweren über, sich erkundigen nach.",
+    "Edattan sonraki hâl de sabittir: auf/um/über + Akkusativ (Ich warte auf den Bescheid.), nach + Dativ (Ich erkundige mich nach dem Termin.).",
+    "Şeyler için soru „wo(r)- + edat“ ile sorulur: Worauf warten Sie? Worüber beschweren Sie sich?",
+    "Daha önce söylenen bir şeye atıf için „da(r)- + edat“ kullanılır: Ich kümmere mich darum. Ich warte darauf.",
+    "Kişiler için edat + zamir kullanılır: Auf wen warten Sie? – Auf meinen Kollegen. / Ich warte auf ihn."
+   ],
+   "table": [
+    ["Verb", "Präposition + Kasus", "Frage / Antwort"],
+    ["warten", "auf + Akk.", "Worauf? – darauf"],
+    ["sich kümmern", "um + Akk.", "Worum? – darum"],
+    ["sich beschweren", "über + Akk.", "Worüber? – darüber"],
+    ["sich erkundigen", "nach + Dat.", "Wonach? – danach"],
+    ["sich freuen", "auf + Akk.", "Worauf? – darauf"]
+   ],
+   "examples": [
+    ["Ich|ben warte|bekliyorum seit|-dir drei|üç Wochen|hafta auf|-i meinen|benim Bescheid.|resmi_yanıtım", "Üç haftadır resmi yanıtımı bekliyorum."],
+    ["Ich|ben kümmere|ilgilenirim mich|(kendimi) gleich|hemen um|ile Ihr|sizin Problem.|sorununuz", "Sorununuzla hemen ilgileneceğim."],
+    ["Die|(tanımlık) Nachbarn|komşular haben|(yardımcı_fiil) sich|(kendilerini) über|hakkında den|(tanımlık) Lärm|gürültü beschwert.|şikâyet_ettiler", "Komşular gürültüden şikâyet ettiler."],
+    ["Ich|ben möchte|istiyorum mich|(kendimi) nach|hakkında dem|(tanımlık) Stand|durum meines|benim Antrags|başvurumun erkundigen.|bilgi_almak", "Başvurumun durumu hakkında bilgi almak istiyorum."],
+    ["Worüber|ne_hakkında haben|(yardımcı_fiil) Sie|siz sich|(kendinizi) beschwert?|şikâyet_ettiniz", "Ne hakkında şikâyette bulundunuz?"],
+    ["Darum|bununla kümmert|ilgilenir sich|(kendini) unser|bizim IT-Support.|BT_destek_ekibi", "Bununla bizim BT destek ekibimiz ilgileniyor."]
+   ],
+   "drill": [
+    {"q": "Ich warte schon lange ___ eine Antwort.", "opts": ["für", "auf", "an"], "a": 1, "tr": "Uzun zamandır bir yanıt bekliyorum.", "ex": "Sabit kalıp: warten auf + Akkusativ."},
+    {"q": "Wer kümmert sich ___ die Reparatur?", "opts": ["um", "für", "über"], "a": 0, "tr": "Tamirle kim ilgileniyor?", "ex": "Sabit kalıp: sich kümmern um + Akkusativ."},
+    {"q": "Ich möchte mich ___ den Lärm beschweren.", "opts": ["von", "auf", "über"], "a": 2, "tr": "Gürültüden şikâyet etmek istiyorum.", "ex": "Sabit kalıp: sich beschweren über + Akkusativ."},
+    {"q": "Ich habe mich gestern ___ dem neuen Termin erkundigt.", "opts": ["nach", "um", "auf"], "a": 0, "tr": "Dün yeni randevuyu sordum.", "ex": "Sabit kalıp: sich erkundigen nach + Dativ (dem Termin)."},
+    {"q": "___ warten Sie? – Auf den Rückruf vom Vermieter.", "opts": ["Wofür", "Woran", "Worauf"], "a": 2, "tr": "Neyi bekliyorsunuz? – Ev sahibinin geri aramasını.", "ex": "„warten auf“ için soru kelimesi „wo(r) + auf“ = Worauf olur."},
+    {"q": "Die Rechnung ist falsch? Ich kümmere mich sofort ___.", "opts": ["dafür", "darum", "daran"], "a": 1, "tr": "Fatura yanlış mı? Hemen bununla ilgileneceğim.", "ex": "„sich kümmern um“ ile geri atıf „da(r) + um“ = darum olur."}
+   ],
+   "build": [
+    ["Ich warte seit zwei Monaten auf eine Antwort vom Jobcenter.", "İki aydır iş ajansından bir yanıt bekliyorum."],
+    ["Können Sie sich bitte darum kümmern, dass die Heizung repariert wird?", "Kaloriferin tamir edilmesiyle lütfen ilgilenebilir misiniz?"],
+    ["Ich möchte mich über die viel zu hohe Nebenkostenabrechnung beschweren.", "Çok yüksek gelen yan gider hesabından şikâyet etmek istiyorum."]
+   ]
+  },
+  {
+   "id": "wechselpraep",
+   "level": "B1",
+   "title": "Yer bildiren edatlar ve hâl: in die / in der",
+   "de": "Wechselpräpositionen: Akkusativ oder Dativ?",
+   "why": "„Nereye?“ ve „Nerede?“ ayrımını doğru yapmak, yol tarif ederken veya bir şeyin yerini söylerken anlaşılmanızı kolaylaştırır.",
+   "rule": [
+    "in, an, auf, über, unter, vor, hinter, neben, zwischen: yön/hareket (Wohin?) → Akkusativ; konum (Wo?) → Dativ.",
+    "Wohin? Ich gehe in die Praxis. / Ich lege den Brief auf den Tisch.",
+    "Wo? Ich bin in der Praxis. / Der Brief liegt auf dem Tisch.",
+    "Fiil çiftleri: legen / stellen / hängen (bir şeyi koymak → Akk.) – liegen / stehen / hängen (bir yerde durmak → Dat.).",
+    "Kısaltmalar: in dem → im, in das → ins, an dem → am, an das → ans."
+   ],
+   "table": [
+    ["", "maskulin", "feminin", "neutral", "Plural"],
+    ["Wohin? (Akk.)", "in den", "in die", "ins", "in die"],
+    ["Wo? (Dat.)", "im", "in der", "im", "in den"]
+   ],
+   "examples": [
+    ["Ich|ben bringe|götürüyorum mein|benim Kind|çocuğumu morgen|yarın in|-e die|(tanımlık) Schule.|okul", "Yarın çocuğumu okula götürüyorum."],
+    ["Mein|benim Sohn|oğlum ist|-dir heute|bugün nicht|değil in|-de der|(tanımlık) Schule.|okul", "Oğlum bugün okulda değil."],
+    ["Bitte|lütfen werfen|atın Sie|siz den|(tanımlık) Brief|mektubu in|-e den|(tanımlık) Briefkasten.|posta_kutusu", "Lütfen mektubu posta kutusuna atın."],
+    ["Die|(tanımlık) Rechnung|fatura liegt|duruyor auf|üzerinde dem|(tanımlık) Schreibtisch.|çalışma_masası", "Fatura çalışma masasının üzerinde duruyor."],
+    ["Stellen|koyun Sie|siz die|(tanımlık) Mülltonne|çöp_kovası bitte|lütfen nicht|değil vor|önüne die|(tanımlık) Haustür.|bina_kapısı", "Lütfen çöp kovasını bina kapısının önüne koymayın."],
+    ["Das|(tanımlık) Meeting|toplantı findet|yapılır im|-de_(tanımlık) großen|büyük Besprechungsraum|toplantı_odası statt.|(statt-finden:_gerçekleşmek)", "Toplantı büyük toplantı odasında yapılıyor."]
+   ],
+   "drill": [
+    {"q": "Ich gehe morgen in ___ Apotheke.", "opts": ["der", "die", "den"], "a": 1, "tr": "Yarın eczaneye gidiyorum.", "ex": "Yön (Wohin?) → Akkusativ; „die Apotheke“ dişil olduğu için „in die“."},
+    {"q": "Ich sitze schon seit einer Stunde in ___ Wartezimmer.", "opts": ["das", "den", "dem"], "a": 2, "tr": "Bir saattir bekleme odasında oturuyorum.", "ex": "Konum (Wo?) → Dativ; „das Wartezimmer“ nötr olduğu için „in dem“ (kısaca: im)."},
+    {"q": "Legen Sie die Unterlagen bitte auf ___ Tisch.", "opts": ["den", "dem", "der"], "a": 0, "tr": "Belgeleri lütfen masanın üzerine koyun.", "ex": "„legen“ bir hareket bildirir (Wohin?) → Akkusativ: auf den Tisch."},
+    {"q": "Das Formular liegt schon auf ___ Tisch.", "opts": ["den", "die", "dem"], "a": 2, "tr": "Form zaten masanın üzerinde duruyor.", "ex": "„liegen“ konum bildirir (Wo?) → Dativ: auf dem Tisch."},
+    {"q": "Hängen Sie den Zettel bitte an ___ Tür.", "opts": ["der", "die", "dem"], "a": 1, "tr": "Notu lütfen kapıya asın.", "ex": "„hängen“ burada bir eylemdir (Wohin?) → Akkusativ: an die Tür."},
+    {"q": "Wir treffen uns um neun Uhr ___ Büro.", "opts": ["ins", "in die", "im"], "a": 2, "tr": "Saat dokuzda ofiste buluşuyoruz.", "ex": "Buluşma yeri bir konumdur (Wo?) → Dativ: in dem = im Büro."}
+   ],
+   "build": [
+    ["Ich bringe meine Tochter jeden Morgen um acht in die Schule.", "Kızımı her sabah saat sekizde okula götürüyorum."],
+    ["Der Brief vom Finanzamt lag die ganze Zeit in meinem Briefkasten.", "Vergi dairesinden gelen mektup bunca zaman posta kutumdaydı."],
+    ["Stellen Sie Ihre Fahrräder bitte nicht in den Hausflur.", "Lütfen bisikletlerinizi apartman koridoruna koymayın."]
+   ]
+  },
+  {
+   "id": "relativ",
+   "level": "B2",
+   "title": "İlgi cümleleri (Relativsätze)",
+   "de": "Relativsätze: der Antrag, den ich gestellt habe",
+   "why": "İlgi cümleleriyle hangi belgeyi, kişiyi veya faturayı kastettiğinizi tek cümlede net olarak belirtebilirsiniz.",
+   "rule": [
+    "İlgi zamiri (der, die, das, den, dem, denen, dessen, deren) bir ismi açıklar; ilgi cümlesinde çekimli fiil sona gider.",
+    "Cinsiyet ve sayı açıklanan isimden, hâl ise ilgi cümlesindeki görevden gelir: der Antrag, den ich gestellt habe (stellen + Akk.).",
+    "Dativ örnekleri: die Kollegin, der ich geholfen habe; çoğulda: die Nachbarn, denen ich geholfen habe.",
+    "Edatlı ilgi cümlesi: der Sachbearbeiter, mit dem ich gesprochen habe / die Antwort, auf die ich warte.",
+    "Türkçede açıklama ismin önüne gelir (gönderdiğim form); Almancada ismin arkasına, virgülle gelir: das Formular, das ich geschickt habe."
+   ],
+   "table": [
+    ["", "mask.", "fem.", "neutr.", "Plural"],
+    ["Nom.", "der", "die", "das", "die"],
+    ["Akk.", "den", "die", "das", "die"],
+    ["Dat.", "dem", "der", "dem", "denen"],
+    ["Gen.", "dessen", "deren", "dessen", "deren"]
+   ],
+   "examples": [
+    ["Der|(tanımlık) Antrag,|başvuru den|ki_onu ich|ben im|-da_(tanımlık) März|mart gestellt|yapmış habe,|(yardımcı_fiil) ist|-dır noch|hâlâ offen.|açık", "Martta yaptığım başvuru hâlâ sonuçlanmadı."],
+    ["Das|bu ist|-dır die|(tanımlık) Ärztin,|doktor_hanım die|ki_o mir|bana sehr|çok geholfen|yardım_etmiş hat.|(yardımcı_fiil)", "Bu, bana çok yardım etmiş olan doktor hanım."],
+    ["Ich|ben suche|arıyorum den|(tanımlık) Brief,|mektup der|ki_o gestern|dün gekommen|gelmiş ist.|(yardımcı_fiil)", "Dün gelen mektubu arıyorum."],
+    ["Wie|nasıl heißt|adı_ne der|(tanımlık) Sachbearbeiter,|memur mit|ile dem|ki_o_(Dativ) Sie|siz gesprochen|konuşmuş haben?|(yardımcı_fiil)", "Konuştuğunuz memurun adı ne?"],
+    ["Die|(tanımlık) Nachbarn,|komşular deren|ki_onların Hund|köpeği immer|hep bellt,|havlar sind|-dır neu|yeni hier.|burada", "Köpeği sürekli havlayan komşular buraya yeni taşındı."],
+    ["Das|(tanımlık) Projekt,|proje an|üzerinde dem|ki_o_(Dativ) ich|ben gerade|şu_anda arbeite,|çalışıyorum endet|biter im|-da_(tanımlık) Juni.|haziran", "Şu anda üzerinde çalıştığım proje haziranda bitiyor."]
+   ],
+   "drill": [
+    {"q": "Der Termin, ___ ich bekommen habe, ist erst im Mai.", "opts": ["der", "den", "dem"], "a": 1, "tr": "Aldığım randevu ancak mayısta.", "ex": "„bekommen“ Akkusativ ister ve „der Termin“ eril olduğu için ilgi zamiri „den“dir."},
+    {"q": "Das ist die Kollegin, ___ mir bei dem Projekt geholfen hat.", "opts": ["die", "der", "den"], "a": 0, "tr": "Bu, projede bana yardım etmiş olan meslektaşım.", "ex": "İlgi cümlesinde özne olduğu için Nominativ: die Kollegin → die."},
+    {"q": "Der Techniker, mit ___ ich telefoniert habe, kommt morgen.", "opts": ["den", "der", "dem"], "a": 2, "tr": "Telefonda konuştuğum teknisyen yarın geliyor.", "ex": "„mit“ her zaman Dativ ister; eril tekil Dativ ilgi zamiri „dem“dir."},
+    {"q": "Die Nachbarn, ___ ich die Pakete gegeben habe, sind sehr nett.", "opts": ["die", "denen", "deren"], "a": 1, "tr": "Paketleri verdiğim komşular çok nazik.", "ex": "„jemandem etwas geben“ Dativ ister; çoğul Dativ ilgi zamiri „denen“dir."},
+    {"q": "Das ist der Kollege, ___ Laptop kaputt ist.", "opts": ["deren", "dem", "dessen"], "a": 2, "tr": "Bu, dizüstü bilgisayarı bozuk olan meslektaş.", "ex": "Sahiplik (Genitiv) için eril isimde „dessen“ kullanılır."},
+    {"q": "Die Antwort, auf ___ ich seit Wochen warte, ist immer noch nicht da.", "opts": ["die", "der", "das"], "a": 0, "tr": "Haftalardır beklediğim yanıt hâlâ gelmedi.", "ex": "„warten auf“ Akkusativ ister ve „die Antwort“ dişil olduğu için „auf die“ olur."}
+   ],
+   "build": [
+    ["Das ist der Brief, den ich gestern vom Amt bekommen habe.", "Bu, dün resmi daireden aldığım mektup."],
+    ["Die Ärztin, bei der ich in Behandlung bin, ist sehr geduldig.", "Tedavi gördüğüm doktor hanım çok sabırlı."],
+    ["Ich kenne den Kollegen, mit dem du an dem Projekt arbeitest.", "Projede birlikte çalıştığın meslektaşı tanıyorum."]
+   ]
+  },
+  {
+   "id": "passiv",
+   "level": "B2",
+   "title": "Resmi dairelerin dilinde edilgen yapı (Passiv)",
+   "de": "Passiv im Behördendeutsch",
+   "why": "Resmi mektuplarda ve telefon görüşmelerinde sık geçen edilgen cümleleri anlamak, işlerinizin durumunu takip etmenizi kolaylaştırır.",
+   "rule": [
+    "Şimdiki zaman: werden + Partizip II → Ihr Antrag wird bearbeitet. (Başvurunuz işleme alınıyor.)",
+    "Geçmiş zaman: wurde + Partizip II → Der Antrag wurde abgelehnt. Perfekt: ist + Partizip II + worden → Der Antrag ist genehmigt worden.",
+    "Modal fiille: Modalverb + Partizip II + werden → Die Unterlagen müssen bis zum 15. Mai eingereicht werden.",
+    "İşi yapan önemliyse „von + Dativ“ ile eklenir: Die Rechnung wurde von der Hausverwaltung geschickt.",
+    "Konuşurken aktif cümleye çevirebilirsiniz: Das Formular muss unterschrieben werden. → Sie müssen das Formular unterschreiben."
+   ],
+   "table": [
+    ["Zeit", "Form", "Beispiel"],
+    ["Präsens", "wird + Partizip II", "Der Antrag wird bearbeitet."],
+    ["Präteritum", "wurde + Partizip II", "Der Antrag wurde abgelehnt."],
+    ["Perfekt", "ist + Partizip II + worden", "Der Antrag ist genehmigt worden."],
+    ["mit Modalverb", "muss + Partizip II + werden", "Der Antrag muss eingereicht werden."]
+   ],
+   "examples": [
+    ["Ihr|sizin Antrag|başvurunuz wird|(yardımcı_fiil:_edilgen) zurzeit|şu_anda bearbeitet.|işleme_alınıyor", "Başvurunuz şu anda işleme alınıyor."],
+    ["Die|(tanımlık) Unterlagen|belgeler müssen|-meli bis|-e_kadar Ende|sonu Mai|mayıs eingereicht|teslim werden.|edilmek_(edilgen)", "Belgeler mayıs sonuna kadar teslim edilmeli."],
+    ["Mein|benim Antrag|başvurum auf|için Wohngeld|kira_yardımı wurde|(yardımcı_fiil:_edilgen) leider|maalesef abgelehnt.|reddedildi", "Kira yardımı başvurum maalesef reddedildi."],
+    ["Die|(tanımlık) Heizung|kalorifer wird|(yardımcı_fiil:_edilgen) morgen|yarın repariert.|tamir_ediliyor", "Kalorifer yarın tamir ediliyor."],
+    ["Das|(tanımlık) Formular|form muss|-meli von|tarafından beiden|iki Elternteilen|ebeveyn unterschrieben|imza werden.|edilmek_(edilgen)", "Form her iki ebeveyn tarafından imzalanmalı."],
+    ["Das|(tanımlık) Update|güncelleme wurde|(yardımcı_fiil:_edilgen) am|-de_(tanımlık) Wochenende|hafta_sonu installiert.|yüklendi", "Güncelleme hafta sonu yüklendi."]
+   ],
+   "drill": [
+    {"q": "Ihr Antrag ___ zurzeit noch bearbeitet.", "opts": ["hat", "wird", "werden"], "a": 1, "tr": "Başvurunuz şu anda hâlâ işleme alınıyor.", "ex": "Şimdiki zamanda edilgen „werden + Partizip II“; tekil özneyle „wird“."},
+    {"q": "Die Unterlagen müssen bis Freitag eingereicht ___.", "opts": ["werden", "wurden", "worden"], "a": 0, "tr": "Belgeler cumaya kadar teslim edilmeli.", "ex": "Modal fiilli edilgende sona mastar „werden“ gelir."},
+    {"q": "Mein Antrag ___ letzte Woche abgelehnt.", "opts": ["wird", "worden", "wurde"], "a": 2, "tr": "Başvurum geçen hafta reddedildi.", "ex": "„letzte Woche“ geçmişi gösterir: wurde + Partizip II."},
+    {"q": "Der Vertrag ist schon unterschrieben ___.", "opts": ["geworden", "worden", "werden"], "a": 1, "tr": "Sözleşme çoktan imzalandı.", "ex": "Perfekt edilgende „geworden“ değil, „worden“ kullanılır."},
+    {"q": "Die Rechnung wurde ___ der Hausverwaltung geschickt.", "opts": ["von", "durch", "mit"], "a": 0, "tr": "Fatura bina yönetimi tarafından gönderildi.", "ex": "İşi yapan kişi/kurum „von + Dativ“ ile verilir; „durch“ Akkusativ isterdi."},
+    {"q": "Im ganzen Gebäude ___ nicht geraucht.", "opts": ["ist", "hat", "wird"], "a": 2, "tr": "Binanın hiçbir yerinde sigara içilmez.", "ex": "Öznesiz edilgen yapı da „wird + Partizip II“ ile kurulur."}
+   ],
+   "build": [
+    ["Ihr Antrag wird so schnell wie möglich von uns bearbeitet.", "Başvurunuz tarafımızdan mümkün olan en kısa sürede işleme alınacak."],
+    ["Die fehlenden Unterlagen müssen innerhalb von zwei Wochen eingereicht werden.", "Eksik belgeler iki hafta içinde teslim edilmelidir."],
+    ["Mein Antrag auf Elterngeld wurde leider noch nicht bewilligt.", "Ebeveyn parası başvurum maalesef henüz onaylanmadı."]
+   ]
+  },
+  {
+   "id": "nominalstil",
+   "level": "C1",
+   "title": "Ad ağırlıklı üslubu (Nominalstil) anlamak ve sadeleştirmek",
+   "de": "Nominalstil verstehen und vereinfachen",
+   "why": "Resmi mektuplardaki ağır isim yapılarını fiile çevirebilirseniz, metni hızlı anlar ve aynı içeriği kendi sözlerinizle rahatça anlatırsınız.",
+   "rule": [
+    "Resmi dilde fiiller isimleştirilir: beantragen → die Beantragung, zahlen → die Zahlung, abgeben → die Abgabe.",
+    "-ung, -e, -tion ekli isimler çoğunlukla bir fiilden gelir; konuşurken fiile geri çevirin: nach Eingang der Zahlung → wenn die Zahlung angekommen ist.",
+    "Edat + isim yapısı yan cümleye dönüşür: bei Nichtzahlung → wenn Sie nicht zahlen; zur Beantragung → um … zu beantragen; vor Beginn → bevor … beginnt.",
+    "Genitiv zincirleri aktif cümle olur: die Bearbeitung des Antrags → Wir bearbeiten den Antrag.",
+    "Konuşurken kısa, fiilli cümleler kullanın; isim yapılarını anlamanız yeterlidir."
+   ],
+   "table": [
+    ["Nominalstil", "Verbalstil (gesprochen)"],
+    ["bei Verlust der Karte", "wenn Sie die Karte verlieren"],
+    ["nach Eingang der Zahlung", "wenn die Zahlung angekommen ist"],
+    ["zur Vermeidung von Mahngebühren", "um Mahngebühren zu vermeiden"],
+    ["vor Beginn der Behandlung", "bevor die Behandlung beginnt"]
+   ],
+   "examples": [
+    ["Nach|sonra Eingang|ulaşma Ihrer|sizin Zahlung|ödemenizin erhalten|alırsınız Sie|siz eine|bir Bestätigung.|onay", "Ödemeniz ulaştıktan sonra bir onay alırsınız."],
+    ["Bei|durumunda Nichtzahlung|ödememe werden|(yardımcı_fiil) Mahngebühren|gecikme_ücretleri fällig.|ödenmesi_gerekir", "Ödeme yapılmazsa gecikme ücretleri ödenmelidir."],
+    ["Zur|için_(tanımlık) Beantragung|başvuru benötigen|ihtiyaç_duyarız wir|biz folgende|aşağıdaki Unterlagen.|belgeler", "Başvuru için aşağıdaki belgelere ihtiyacımız var."],
+    ["Um|için das|(tanımlık) Kindergeld|çocuk_parası zu|(mastar_eki) beantragen,|başvurmak brauchen|ihtiyacımız_var wir|biz diese|bu Unterlagen.|belgeler", "Çocuk parasına başvurmak için bu belgelere ihtiyacımız var."],
+    ["Die|(tanımlık) Bearbeitung|işleme_alınma Ihres|sizin Antrags|başvurunuzun dauert|sürer ca.|yaklaşık sechs|altı Wochen.|hafta", "Başvurunuzun işleme alınması yaklaşık altı hafta sürer."],
+    ["Wir|biz bearbeiten|işleme_alırız Ihren|sizin Antrag|başvurunuzu in|içinde etwa|yaklaşık sechs|altı Wochen.|hafta", "Başvurunuzu yaklaşık altı hafta içinde işleme alıyoruz."]
+   ],
+   "drill": [
+    {"q": "Bei Verlust der Karte → Wenn Sie die Karte ___, …", "opts": ["verliert", "verlieren", "verloren"], "a": 1, "tr": "Kartı kaybederseniz …", "ex": "„der Verlust“ ismi „verlieren“ fiilinden gelir; „Sie“ ile biçimi „verlieren“dir."},
+    {"q": "Die ___ des Antrags dauert drei Wochen. (bearbeiten)", "opts": ["Bearbeitung", "Bearbeiten", "Bearbeiter"], "a": 0, "tr": "Başvurunun işleme alınması üç hafta sürer.", "ex": "„die“ artikeli ile uyan isimleştirilmiş biçim „die Bearbeitung“dur; „Bearbeiter“ kişi demektir."},
+    {"q": "Zur Vermeidung von Mahngebühren → ___ Mahngebühren zu vermeiden, …", "opts": ["Damit", "Weil", "Um"], "a": 2, "tr": "Gecikme ücretlerinden kaçınmak için …", "ex": "Amaç bildiren „zur + isim“ yapısı „um … zu + mastar“ ile çevrilir."},
+    {"q": "Vor Beginn der Behandlung → ___ die Behandlung beginnt, …", "opts": ["Vor", "Bevor", "Nachdem"], "a": 1, "tr": "Tedavi başlamadan önce …", "ex": "„vor“ bir edattır; yan cümle bağlacı olarak „bevor“ kullanılır."},
+    {"q": "Nach Abschluss des Projekts → Nachdem das Projekt abgeschlossen ___, …", "opts": ["hat", "habe", "ist"], "a": 2, "tr": "Proje tamamlandıktan sonra …", "ex": "Durum bildiren edilgen „abgeschlossen sein“ ile kurulur: …, nachdem das Projekt abgeschlossen ist."},
+    {"q": "Die ___ der Unterlagen muss bis zum 30. Juni erfolgen. (einreichen)", "opts": ["Einreichen", "Einreichung", "Einreiche"], "a": 1, "tr": "Belgelerin teslimi 30 Haziran'a kadar yapılmalıdır.", "ex": "„einreichen“ fiilinin dişil isim biçimi „die Einreichung“dur."}
+   ],
+   "build": [
+    ["Wenn Sie die Rechnung nicht rechtzeitig bezahlen, kommen Mahngebühren dazu.", "Faturayı zamanında ödemezseniz gecikme ücretleri eklenir."],
+    ["Nach Eingang aller Unterlagen wird Ihr Antrag sofort bearbeitet.", "Tüm belgeler ulaştıktan sonra başvurunuz hemen işleme alınır."],
+    ["Bevor die Behandlung beginnt, müssen Sie dieses Formular ausfüllen.", "Tedavi başlamadan önce bu formu doldurmanız gerekir."]
+   ]
+  },
+  {
+   "id": "konnektoren",
+   "level": "B2",
+   "title": "Fikirleri bağlamak: obwohl, trotzdem, deshalb, außerdem",
+   "de": "Konnektoren für Argumente",
+   "why": "İş toplantısında, veli görüşmesinde veya komşuyla konuşurken düşüncelerinizi mantıklı ve akıcı biçimde bağlamanızı sağlar.",
+   "rule": [
+    "obwohl („-masına rağmen“) yan cümle bağlacıdır, fiil sona gider: Obwohl ich krank war, habe ich gearbeitet.",
+    "trotzdem (yine de), deshalb (bu yüzden), außerdem (ayrıca) zarftır; cümle başındaysa fiil hemen ardından gelir: Deshalb rufe ich an.",
+    "einerseits … andererseits (bir yandan … öte yandan) iki tarafı karşılaştırır: Einerseits ist die Wohnung günstig, andererseits ist sie sehr klein.",
+    "aber, und, oder, denn kelime sırasını değiştirmez: …, denn ich habe keine Zeit.",
+    "weil ve deshalb aynı ilişkiyi farklı yönden anlatır: Ich komme nicht, weil ich krank bin. = Ich bin krank, deshalb komme ich nicht."
+   ],
+   "table": [
+    ["Konnektor", "Anlam", "Fiilin yeri"],
+    ["obwohl", "-masına rağmen", "sonda (Nebensatz)"],
+    ["trotzdem", "yine de", "hemen arkasında"],
+    ["deshalb", "bu yüzden", "hemen arkasında"],
+    ["außerdem", "ayrıca", "hemen arkasında"],
+    ["denn", "çünkü", "değişmez"]
+   ],
+   "examples": [
+    ["Obwohl|-masına_rağmen ich|ben pünktlich|zamanında bezahlt|ödemiş habe,|(yardımcı_fiil) kam|geldi eine|bir Mahnung.|ihtarname", "Zamanında ödememe rağmen bir ihtarname geldi."],
+    ["Der|(tanımlık) Zug|tren hatte|vardı Verspätung,|gecikme deshalb|bu_yüzden komme|geliyorum ich|ben später.|daha_geç", "Tren gecikti, bu yüzden daha geç geleceğim."],
+    ["Die|(tanımlık) Wohnung|daire ist|-dır teuer.|pahalı Trotzdem|yine_de möchten|istiyoruz wir|biz sie|onu nehmen.|tutmak", "Daire pahalı. Yine de onu tutmak istiyoruz."],
+    ["Einerseits|bir_yandan ist|-dır Homeoffice|evden_çalışma praktisch,|pratik andererseits|öte_yandan fehlt|eksik mir|bana der|(tanımlık) Kontakt|temas zu|ile den|(tanımlık) Kollegen.|meslektaşlar", "Bir yandan evden çalışmak pratik, öte yandan meslektaşlarla teması özlüyorum."],
+    ["Außerdem|ayrıca brauche|ihtiyacım_var ich|ben eine|bir Bescheinigung|belge für|için den|(tanımlık) Arbeitgeber.|işveren", "Ayrıca işverenim için bir belgeye ihtiyacım var."],
+    ["Ich|ben habe|(yardımcı_fiil) viel|çok gelernt,|öğrendim trotzdem|yine_de bin|-im ich|ben beim|-de_(tanımlık) Sprechen|konuşma noch|hâlâ unsicher.|çekingen", "Çok şey öğrendim, yine de konuşurken hâlâ çekingenim."]
+   ],
+   "drill": [
+    {"q": "___ ich krank war, bin ich zur Arbeit gegangen.", "opts": ["Trotzdem", "Obwohl", "Deshalb"], "a": 1, "tr": "Hasta olmama rağmen işe gittim.", "ex": "Fiil (war) yan cümlenin sonunda olduğu için bir yan cümle bağlacı gerekir: obwohl."},
+    {"q": "Ich war krank, ___ bin ich zur Arbeit gegangen.", "opts": ["obwohl", "weil", "trotzdem"], "a": 2, "tr": "Hastaydım, yine de işe gittim.", "ex": "Boşluktan hemen sonra fiil (bin) geliyor; bu sıra „trotzdem“ gibi bir zarfla olur."},
+    {"q": "Der Bus kam nicht, ___ bin ich zu spät gekommen.", "opts": ["deshalb", "obwohl", "trotzdem"], "a": 0, "tr": "Otobüs gelmedi, bu yüzden geç kaldım.", "ex": "Sonuç bildirildiği için „deshalb“ doğrudur; „trotzdem“ anlamca çelişir."},
+    {"q": "Die Wohnung ist hell und groß. ___ ist sie nah an der Schule.", "opts": ["Obwohl", "Außerdem", "Trotzdem"], "a": 1, "tr": "Daire aydınlık ve büyük. Ayrıca okula yakın.", "ex": "Yeni bir olumlu bilgi ekleniyor: außerdem (ayrıca)."},
+    {"q": "___ verdiene ich mehr, andererseits habe ich weniger Freizeit.", "opts": ["Außerdem", "Obwohl", "Einerseits"], "a": 2, "tr": "Bir yandan daha çok kazanıyorum, öte yandan daha az boş vaktim var.", "ex": "„andererseits“ her zaman „einerseits“ ile eşleşir."},
+    {"q": "Ich rufe heute an, ___ ich morgen keine Zeit habe.", "opts": ["weil", "deshalb", "trotzdem"], "a": 0, "tr": "Bugün arıyorum, çünkü yarın vaktim yok.", "ex": "Fiil (habe) sonda olduğu için yan cümle bağlacı „weil“ gerekir."}
+   ],
+   "build": [
+    ["Obwohl ich die Miete pünktlich überwiesen habe, kam eine Mahnung.", "Kirayı zamanında havale etmeme rağmen bir ihtarname geldi."],
+    ["Mein Kind ist krank, deshalb kann es heute nicht kommen.", "Çocuğum hasta, bu yüzden bugün gelemiyor."],
+    ["Einerseits ist die Stelle interessant, andererseits ist der Weg sehr weit.", "Bir yandan iş ilginç, öte yandan yol çok uzun."]
+   ]
+  },
+  {
+   "id": "partikeln",
+   "level": "B2",
+   "title": "Konuşma dilindeki küçük kelimeler: doch, mal, ja, eben, halt, eigentlich",
+   "de": "Modalpartikeln im gesprochenen Deutsch",
+   "why": "Bu küçük kelimeler konuşmanızı daha doğal, samimi ve daha az sert yapar; Almanlar onları sürekli kullanır.",
+   "rule": [
+    "mal: isteği yumuşatır → Kannst du mal kurz kommen? / Schauen Sie mal.",
+    "doch: öneriyi samimi yapar veya itiraz eder → Komm doch mit! / Das stimmt doch nicht!",
+    "ja: iki tarafın da bildiği bir şeyi vurgular veya şaşkınlık bildirir → Sie wissen ja, … / Das ist ja interessant!",
+    "eben / halt: değiştirilemeyen bir durumu kabullenmeyi anlatır → Das ist halt so. („halt“ daha çok güneyde ve konuşmada kullanılır.)",
+    "eigentlich: soruyu yumuşak şekilde açar veya „aslında“ anlamı verir → Was machen Sie eigentlich beruflich?"
+   ],
+   "table": [],
+   "examples": [
+    ["Können|-abilir_misiniz Sie|siz mal|bir_(yumuşatma) kurz|kısaca schauen?|bakmak", "Bir bakabilir misiniz?"],
+    ["Komm|gel doch|hadi_(teşvik) mit|birlikte zum|-e_(tanımlık) Elternabend!|veli_toplantısı", "Hadi sen de veli toplantısına gel!"],
+    ["Das|bu ist|-dır ja|ne_(şaşkınlık) eine|bir gute|iyi Nachricht!|haber", "Bu ne güzel bir haber!"],
+    ["Die|(tanımlık) Bahn|tren ist|-dır halt|işte_(kabullenme) oft|sık unpünktlich.|rötarlı", "Trenler işte sık sık rötar yapıyor."],
+    ["Was|ne machen|yapıyorsunuz Sie|siz eigentlich|aslında beruflich?|meslek_olarak", "Siz aslında ne iş yapıyorsunuz?"],
+    ["Das|bu war|idi doch|ama_(itiraz) gestern|dün schon|zaten erledigt!|halledilmiş", "Ama bu dün zaten halledilmişti!"]
+   ],
+   "drill": [
+    {"q": "Kannst du ___ kurz das Fenster aufmachen?", "opts": ["ja", "mal", "halt"], "a": 1, "tr": "Pencereyi bir açar mısın?", "ex": "Ricayı yumuşatan partikel „mal“dır; „ja“ ve „halt“ böyle sorularda kullanılmaz."},
+    {"q": "Komm ___ morgen mit, das wird bestimmt lustig!", "opts": ["doch", "eigentlich", "gerade"], "a": 0, "tr": "Hadi yarın sen de gel, kesin eğlenceli olacak!", "ex": "Samimi bir davet veya teşvik „doch“ ile yapılır."},
+    {"q": "Was machen Sie ___ beruflich?", "opts": ["halt", "mal", "eigentlich"], "a": 2, "tr": "Aslında ne iş yapıyorsunuz?", "ex": "Soruları yumuşak ve meraklı biçimde açan partikel „eigentlich“tir."},
+    {"q": "Das ist ___ eine Überraschung! Das wusste ich gar nicht.", "opts": ["ja", "mal", "halt"], "a": 0, "tr": "Bu ne sürpriz! Bunu hiç bilmiyordum.", "ex": "Şaşkınlık bildiren ünlem cümlelerinde „ja“ kullanılır."},
+    {"q": "Ich kann es nicht ändern, das ist ___ so.", "opts": ["mal", "halt", "eigentlich"], "a": 1, "tr": "Bunu değiştiremem, durum işte böyle.", "ex": "Değiştirilemeyen bir durumu kabullenmek „halt“ (veya „eben“) ile ifade edilir."},
+    {"q": "Das stimmt ___ nicht! Ich habe die Rechnung schon bezahlt.", "opts": ["mal", "halt", "doch"], "a": 2, "tr": "Ama bu doğru değil! Faturayı zaten ödedim.", "ex": "İtiraz bildiren partikel „doch“tur."}
+   ],
+   "build": [
+    ["Könnten Sie mir vielleicht mal kurz bei dem Formular helfen?", "Formu doldururken bana bir yardım edebilir miydiniz acaba?"],
+    ["Ich glaube, wir haben eigentlich schon alles Wichtige besprochen.", "Sanırım aslında önemli olan her şeyi konuştuk."],
+    ["Komm doch am Samstag mit zum Sommerfest der Schule!", "Hadi cumartesi sen de okulun yaz şenliğine gel!"]
+   ]
+  },
+  {
+   "id": "redemittel",
+   "level": "C1",
+   "title": "Görüş bildirmek, itiraz etmek, uzlaşma önermek",
+   "de": "Redemittel: Meinung äußern, widersprechen, Kompromiss vorschlagen",
+   "why": "İş toplantılarında, veli görüşmelerinde veya komşu anlaşmazlıklarında hazır kalıplar duraksamanızı azaltır ve hem net hem kibar konuşmanızı sağlar.",
+   "rule": [
+    "Görüş bildirmek: Meiner Meinung nach … (fiil hemen gelir: Meiner Meinung nach ist das zu teuer.) / Ich bin der Meinung, dass … / Aus meiner Sicht …",
+    "Kibar itiraz: Da bin ich anderer Meinung. / Das sehe ich etwas anders. / Ich verstehe Ihren Punkt, aber …",
+    "Kısmen katılmak: Da haben Sie grundsätzlich recht, allerdings … / Das stimmt zwar, aber …",
+    "Uzlaşma önermek: Wie wäre es, wenn wir …? / Ich schlage vor, dass … / Könnten wir uns darauf einigen, dass …?",
+    "Düşünmek için zaman kazanmak: Lassen Sie mich kurz überlegen. / Wie soll ich sagen … / Das ist eine gute Frage."
+   ],
+   "table": [
+    ["Ziel", "Redemittel"],
+    ["Meinung", "Meiner Meinung nach … / Aus meiner Sicht …"],
+    ["Widerspruch", "Das sehe ich etwas anders. / Da bin ich anderer Meinung."],
+    ["Teilweise Zustimmung", "Das stimmt zwar, aber …"],
+    ["Kompromiss", "Wie wäre es, wenn wir …? / Ich schlage vor, dass …"]
+   ],
+   "examples": [
+    ["Meiner|benim Meinung|görüşüme nach|göre ist|-dır die|(tanımlık) Lösung|çözüm zu|fazla teuer.|pahalı", "Bana göre bu çözüm fazla pahalı."],
+    ["Das|bunu sehe|görüyorum ich|ben etwas|biraz anders.|farklı", "Ben bunu biraz farklı görüyorum."],
+    ["Da|bu_konuda haben|sahipsiniz Sie|siz zwar|gerçi recht,|haklılık aber|ama wir|biz haben|sahibiz wenig|az Zeit.|zaman", "Bu konuda gerçi haklısınız, ama çok az vaktimiz var."],
+    ["Wie|nasıl wäre|olurdu es,|bu wenn|eğer wir|biz die|(tanımlık) Ruhezeiten|sessizlik_saatlerini gemeinsam|birlikte festlegen?|belirlemek", "Sessizlik saatlerini birlikte belirlesek nasıl olur?"],
+    ["Ich|ben schlage|öneriyorum vor,|(vor-schlagen:_önermek) dass|ki wir|biz das|(tanımlık) Thema|konuyu nächste|gelecek Woche|hafta besprechen.|görüşmek", "Konuyu gelecek hafta görüşmemizi öneriyorum."],
+    ["Könnten|-abilir_miydik wir|biz uns|(kendimizi) darauf|bu_konuda einigen,|anlaşmak dass|ki jeder|herkes abwechselnd|sırayla putzt?|temizlik_yapar", "Herkesin sırayla temizlik yapması konusunda anlaşabilir miydik?"]
+   ],
+   "drill": [
+    {"q": "Meiner Meinung nach ___ das Projekt zu spät gestartet.", "opts": ["es ist", "ist", "sind"], "a": 1, "tr": "Bana göre proje çok geç başlatıldı.", "ex": "„Meiner Meinung nach“ ilk pozisyonu doldurur, bu yüzden fiil hemen gelir; özne „das Projekt“ tekildir."},
+    {"q": "Da bin ich ___ Meinung.", "opts": ["andere", "anderen", "anderer"], "a": 2, "tr": "Bu konuda başka görüşteyim.", "ex": "Sabit kalıp Genitiv kullanır: anderer Meinung sein."},
+    {"q": "Wie ___ es, wenn wir uns die Arbeit teilen?", "opts": ["wäre", "hätte", "würde"], "a": 0, "tr": "İşi paylaşsak nasıl olur?", "ex": "Uzlaşma önerisi kalıbı „Wie wäre es, wenn …?“ şeklindedir."},
+    {"q": "Ich ___ vor, dass wir einen Kompromiss suchen.", "opts": ["sage", "schlage", "biete"], "a": 1, "tr": "Bir uzlaşma aramamızı öneriyorum.", "ex": "Ayrılabilen fiil „vorschlagen“ (önermek): ich schlage … vor."},
+    {"q": "Das stimmt ___, aber wir müssen auch an die Kosten denken.", "opts": ["obwohl", "trotzdem", "zwar"], "a": 2, "tr": "Bu gerçi doğru, ama maliyetleri de düşünmek zorundayız.", "ex": "Kısmi onay „zwar …, aber …“ ile kurulur."},
+    {"q": "Ich verstehe Ihren Punkt, ___ ich sehe das etwas anders.", "opts": ["aber", "obwohl", "deshalb"], "a": 0, "tr": "Ne demek istediğinizi anlıyorum, ama ben bunu biraz farklı görüyorum.", "ex": "Kelime sırası değişmiyor (ich sehe) ve karşıtlık var: aber."}
+   ],
+   "build": [
+    ["Ich verstehe Ihren Standpunkt, aber ich sehe das etwas anders.", "Bakış açınızı anlıyorum, ama ben bunu biraz farklı görüyorum."],
+    ["Wie wäre es, wenn wir die Aufgaben gerecht unter uns aufteilen?", "Görevleri aramızda adil bir şekilde paylaşsak nasıl olur?"],
+    ["Meiner Meinung nach sollten wir zuerst mit dem Vermieter sprechen.", "Bence önce ev sahibiyle konuşmalıyız."]
+   ]
+  }
+ ],
+ "placement": [
+  {"lvl": "A2", "q": "Ich ___ morgen zum Arzt.", "opts": ["gehen", "gehe", "geht", "gegangen"], "a": 1, "skill": "Dilbilgisi"},
+  {"lvl": "A2", "q": "Wo ist die Apotheke? – Sie ist direkt ___ dem Bahnhof.", "opts": ["seit", "zu", "neben", "aus"], "a": 2, "skill": "Dilbilgisi"},
+  {"lvl": "A2", "q": "Sie haben Fieber und Husten. Wohin gehen Sie?", "opts": ["Zum Arzt.", "Zum Bäcker.", "Zum Friseur.", "Zum Bahnhof."], "a": 0, "skill": "Kelime"},
+  {"lvl": "A2", "q": "Haben Sie gestern Ihre Mutter ___?", "opts": ["anrufen", "anruft", "rufen an", "angerufen"], "a": 3, "skill": "Dilbilgisi"},
+  {"lvl": "A2", "q": "„Die Praxis ist mittwochs geschlossen.“ – An welchem Tag ist die Praxis zu?", "opts": ["Am Montag.", "Am Mittwoch.", "Am Freitag.", "Am Dienstag."], "a": 1, "skill": "Anlama"},
+  {"lvl": "A2", "q": "Mein Sohn ist acht Jahre alt und geht in die zweite ___.", "opts": ["Klasse", "Kurs", "Lehrer", "Schule"], "a": 0, "skill": "Kelime"},
+  {"lvl": "B1", "q": "Ich weiß nicht, ob der Termin noch frei ___.", "opts": ["sein", "bist", "ist", "bin"], "a": 2, "skill": "Dilbilgisi"},
+  {"lvl": "B1", "q": "Ich warte seit Wochen ___ eine Antwort.", "opts": ["für", "auf", "an", "nach"], "a": 1, "skill": "Dilbilgisi"},
+  {"lvl": "B1", "q": "Das Geld, das man jeden Monat für eine Wohnung bezahlt, heißt ___.", "opts": ["Gehalt", "Rente", "Steuer", "Miete"], "a": 3, "skill": "Kelime"},
+  {"lvl": "B1", "q": "„Bitte bringen Sie zum Termin Ihre Versichertenkarte mit.“ – Was sollen Sie tun?", "opts": ["Die Karte per Post schicken.", "Die Karte zum Termin mitnehmen.", "Eine neue Karte beantragen.", "Den Termin absagen."], "a": 1, "skill": "Anlama"},
+  {"lvl": "B1", "q": "Ich konnte gestern nicht kommen, ___ mein Kind krank war.", "opts": ["weil", "deshalb", "trotzdem", "denn"], "a": 0, "skill": "Dilbilgisi"},
+  {"lvl": "B1", "q": "Wenn man eine Wohnung mietet, unterschreibt man einen ___.", "opts": ["Kaufvertrag", "Arbeitsvertrag", "Mietvertrag", "Antrag"], "a": 2, "skill": "Kelime"},
+  {"lvl": "B2", "q": "Der Antrag, ___ ich letzte Woche gestellt habe, ist noch nicht bearbeitet.", "opts": ["der", "den", "dem", "dessen"], "a": 1, "skill": "Dilbilgisi"},
+  {"lvl": "B2", "q": "Die Unterlagen müssen bis Freitag eingereicht ___.", "opts": ["worden", "wurden", "geworden", "werden"], "a": 3, "skill": "Dilbilgisi"},
+  {"lvl": "B2", "q": "Obwohl ich pünktlich bezahlt habe, ___ ich eine Mahnung bekommen.", "opts": ["habe", "bin", "hat", "wurde"], "a": 0, "skill": "Dilbilgisi"},
+  {"lvl": "B2", "q": "Was ist eine „Mahnung“?", "opts": ["Eine Bestätigung, dass man bezahlt hat.", "Ein Vertrag mit dem Vermieter.", "Eine Erinnerung, dass eine Rechnung noch nicht bezahlt ist.", "Eine Einladung zu einem Termin."], "a": 2, "skill": "Kelime"},
+  {"lvl": "B2", "q": "„Ihr Antrag wurde bewilligt.“ – Was bedeutet das?", "opts": ["Der Antrag wurde genehmigt.", "Der Antrag wurde abgelehnt.", "Der Antrag ist unvollständig.", "Der Antrag wird noch geprüft."], "a": 0, "skill": "Anlama"},
+  {"lvl": "B2", "q": "Können Sie mir sagen, wann ___?", "opts": ["kommt der Techniker", "der Techniker kommt", "der Techniker kommen", "kommen der Techniker"], "a": 1, "skill": "Dilbilgisi"},
+  {"lvl": "C1", "q": "„Bei Nichtzahlung werden Mahngebühren erhoben.“ – Was bedeutet das?", "opts": ["Wenn Sie zahlen, bekommen Sie Geld zurück.", "Die Zahlung ist freiwillig.", "Die Gebühren wurden bereits bezahlt.", "Wenn Sie nicht zahlen, kommen zusätzliche Gebühren dazu."], "a": 3, "skill": "Anlama"},
+  {"lvl": "C1", "q": "Die ___ des Projekts verzögert sich um zwei Wochen.", "opts": ["Fertigkeit", "Fertigstellung", "Fertigmachung", "Fertigung"], "a": 1, "skill": "Kelime"},
+  {"lvl": "C1", "q": "Da haben Sie ___ recht, allerdings sollten wir auch die Kosten bedenken.", "opts": ["grundsätzlich", "grundlos", "gründlich", "begründet"], "a": 0, "skill": "Kelime"},
+  {"lvl": "C1", "q": "___ der hohen Kosten haben wir uns gegen das Angebot entschieden.", "opts": ["Obwohl", "Deshalb", "Aufgrund", "Damit"], "a": 2, "skill": "Dilbilgisi"},
+  {"lvl": "C1", "q": "Gegen diesen Bescheid können Sie innerhalb eines Monats ___ einlegen.", "opts": ["Antwort", "Antrag", "Meinung", "Widerspruch"], "a": 3, "skill": "Kelime"},
+  {"lvl": "C1", "q": "Sollten Sie noch Fragen haben, ___ Sie sich gern an uns.", "opts": ["wendeten", "wenden", "gewandt", "zu wenden"], "a": 1, "skill": "Dilbilgisi"}
+ ]
+}
