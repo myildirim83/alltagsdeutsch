@@ -1022,12 +1022,14 @@ const ATOOLS=()=>[
   inputSchema:{type:'object',properties:{title:{type:'string'},vocab:{type:'array',items:{type:'array',items:{type:'string'}}}},required:['vocab']},execute:a=>addVocab(a)},
  {name:'add_phrases',description:'Add useful sentences the learner can say. Each: [glossed German, Turkish translation]. '+GLOSSDOC,
   inputSchema:{type:'object',properties:{title:{type:'string'},level:{type:'string',description:'A2, B1, B2 or C1'},phrases:{type:'array',items:{type:'array',items:{type:'string'}}}},required:['phrases']},execute:addPhrases},
+ {name:'request_app_change',description:'Prepare a request to change the app itself (new feature, design change, bug). The learner then taps a button to send it to Claude Code, which builds the app and applies the change. Write the request in Turkish, concrete and short.',
+  inputSchema:{type:'object',properties:{request_tr:{type:'string',description:'The change request in Turkish'}},required:['request_tr']},execute:a=>{asDevReq=String(a&&a.request_tr||'').slice(0,1500);return 'Hazır: kullanıcı mesajın altındaki düğmeye dokununca gönderilecek.'}},
  {name:'add_scenario',description:'Add a free-conversation role-play scenario for the AI conversation partner. scen = [Turkish title, Turkish goal for the learner, German role of the partner, German situation description, partner opening line in German, Turkish translation of the opening line].',
   inputSchema:{type:'object',properties:{scen:{type:'array',items:{type:'string'}}},required:['scen']},execute:addScen}];
 
 /* ---------- assistant ---------- */
 let AS=[];try{AS=JSON.parse(localStorage.getItem('ad3-as')||'[]')}catch(e){}
-let asBusy=false,asCtl=null,asTab='chat';
+let asBusy=false,asCtl=null,asTab='chat',asDevReq='';
 function asSave(){try{localStorage.setItem('ad3-as',JSON.stringify(AS.slice(-40)))}catch(e){}}
 function mdLite(s){let h=esc(s);h=h.replace(/«([^»]{1,300})»/g,(m,g)=>`<button class="de-say" data-word="${g.replace(/"/g,'&quot;')}">${g}</button>`);
   h=h.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');return h.split(/\n{2,}/).map(p=>/^\s*[-•]\s/m.test(p)?'<ul>'+p.split('\n').filter(Boolean).map(l=>'<li>'+l.replace(/^\s*[-•]\s*/,'')+'</li>').join('')+'</ul>':'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('')}
@@ -1044,12 +1046,12 @@ VIEWS.asistan=()=>{const M=$('#main');const t=topic();
   ${sample?'':`<div class="banner"><b>Asistan bu görünümde kapalı</b>${capsReady?'Bu sayfayı claude.ai hesabın açıkken Chrome’da kullan: '+APPURL:'Yükleniyor…'}</div>`}
   <p class="note">Almanca hakkında sor ya da içerik iste: yeni diyalog, kelime listesi, kalıp cümle, konuşma senaryosu. Eklenenler “Benim derslerim” konusuna gider. Şu anki konun: <b>${esc(t.n)}</b>.</p>
   <div class="chat" id="as-chat">${AS.length?'':`<div class="msg p">Merhaba! Ben Alltagsdeutsch asistanınım. Örneğin şunu yazabilirsin: <b>“Ev sahibine kalorifer arızasını telefonla bildirdiğim bir diyalog ekle.”</b></div>`}
-  ${AS.map(m=>m.role==='user'?`<div class="msg u">${esc(m.text)}</div>`:`<div class="msg p as">${mdLite(m.text)}${m.added?`<div class="mrow"><button class="btn s y" data-topic="my">Eklenenleri aç</button></div>`:''}</div>`).join('')}
+  ${AS.map(m=>m.role==='user'?`<div class="msg u">${esc(m.text)}</div>`:`<div class="msg p as">${mdLite(m.text)}${m.added?`<div class="mrow"><button class="btn s y" data-topic="my">Eklenenleri aç</button></div>`:''}${m.dev?`<div class="banner" style="margin-top:8px"><b>Uygulama isteği</b>${esc(m.dev)}<div class="acts one" style="margin-top:8px">${m.devSent?'<span class="note">Gönderildi ✓</span>':`<button class="btn s y" data-devreq="${AS.indexOf(m)}">Claude Code’a gönder</button>`}</div></div>`:''}</div>`).join('')}
   ${asBusy?'<div class="msg p as" id="as-live"><span class="typing">Düşünüyor…</span></div>':''}</div>
   ${AS.length?'':`<div class="chipsrow">${CHIPS.map(c=>`<button class="chip2" data-chip="${esc(c)}">${esc(c)}</button>`).join('')}</div>`}
   <div class="composer" id="as-comp"><div class="comp">${dict?`<button class="bigmic ${listening?'live':''}" id="as-mic" aria-label="Sesle yaz">${MIC}</button>`:''}<textarea id="as-in" rows="2" placeholder="Bir şey sor ya da içerik iste…" ${asBusy||!sample?'disabled':''} style="${dict?'':'grid-column:1/-1'}"></textarea></div><div class="live" id="live"></div>
   <div class="acts">${asBusy?'<button class="btn" id="as-stop">Durdur</button>':`<button class="btn y" id="as-send" ${sample?'':'disabled'}>Gönder</button>`}${AS.length&&!asBusy?'<button class="btn" id="as-clear">Sohbeti temizle</button>':''}</div></div>
-  <details class="set" id="dev"><summary>Uygulamada değişiklik iste (geliştiriciye)</summary><p class="note" style="margin-top:0">Yeni bir özellik, tasarım değişikliği ya da hata bildirimi yaz. İsteğin bu uygulamayı yapan Claude Code oturumuna yorum olarak gider; uygulama güncellenince aynı linkte görürsün.</p>
+  <details class="set" id="dev"><summary>Uygulamada değişiklik iste (Claude Code’a)</summary><p class="note" style="margin-top:0">Yeni bir özellik, tasarım değişikliği ya da hata bildirimi yaz. İsteğin bu uygulamayı yapan Claude Code oturumuna yorum olarak gider; uygulama güncellenince aynı linkte görürsün.</p>
    <textarea class="inp" id="dev-in" rows="3" style="min-height:90px;padding:10px 12px" placeholder="Örn: Kartlarda Almanca→Türkçe yönünde de soru sorulsun"></textarea><div class="acts one"><button class="btn k" id="dev-send">İsteği gönder</button></div><div id="dev-st" class="note"></div></details></div>`;
   const inp=$('#as-in');const on=(i,f)=>{const b=$('#'+i);if(b)b.onclick=f};
   on('as-send',()=>{const v=inp.value.trim();if(v)asSend(v)});
@@ -1058,33 +1060,34 @@ VIEWS.asistan=()=>{const M=$('#main');const t=topic();
   on('as-clear',()=>{AS=[];asSave();VIEWS.asistan()});
   on('as-mic',()=>listen(txt=>{if(txt.trim()){const i=$('#as-in');if(i){i.value=(i.value+' '+txt).trim();i.focus()}}},'tr'));
   $$('[data-chip]').forEach(b=>b.onclick=()=>asSend(b.dataset.chip));
-  on('dev-send',devSend);
+  on('dev-send',()=>devSend());
+  $$('[data-devreq]').forEach(b=>b.onclick=()=>{const m=AS[+b.dataset.devreq];if(!m||!m.dev)return;b.disabled=true;b.textContent='Gönderiliyor…';devSend(m.dev,()=>{m.devSent=1;asSave();if(P.view==='asistan')VIEWS.asistan()}).finally(()=>{if(!m.devSent){b.disabled=false;b.textContent='Claude Code’a gönder'}})});
   const last=$('#as-chat').lastElementChild;if(last&&AS.length)last.scrollIntoView({block:'nearest'})};
 const asSeg=()=>`<div class="seg2" style="margin-bottom:6px"><button data-astab="chat" aria-pressed="${asTab==='chat'}">Sohbet</button><button data-astab="mine" aria-pressed="${asTab==='mine'}">Eklediklerim${CU.items.length?' ('+CU.items.length+')':''}</button></div>`;
 function asContext(){const t=topic();const weak=Object.values(IX).filter(x=>(x.g||x.v)&&S.best[x.id]&&S.best[x.id]<80).slice(0,8).map(x=>say1(x));
   const dueN=due().length;const lvl=S.cnt.level?LEVELS[S.cnt.level-1]:'B2 (sertifika)';
   return `Sen “Alltagsdeutsch” adlı Almanca konuşma uygulamasının içindeki öğretmen asistanısın. Kullanıcı Türk, Almanya'da yaşıyor, bir BT bölümünde çalışıyor, çocukları var (Emir 9, Elif 3), B2 sertifikası var ama konuşurken zorlanıyor. Seviye testine göre: ${lvl}.
 Uygulamadaki konular: ${T.filter(x=>x.k!=='my').map(x=>x.n).join(', ')}. Şu an açık konu: ${t.n}. Tekrar zamanı gelen kart sayısı: ${dueN}. Zorlandığı cümleler: ${weak.join(' | ')||'henüz yok'}.
-Kurallar: Türkçe, kısa ve net cevap ver (en fazla ~150 kelime), Almanca örnek cümleleri «…» içine yaz (uygulama onları sesli okutur). Kullanıcı yeni içerik isterse (diyalog, kelime, cümle, senaryo) ilgili aracı çağırarak içeriği gerçekten ekle; önce sorma, makul varsayımlarla üret, sonra ne eklediğini bir cümleyle söyle ve “Benim derslerim” konusunda bulabileceğini belirt. Almancan kusursuz ve Almanya'da gerçekten kullanılan dilde olsun. Hukuki bilgilerde emin değilsen bunu söyle. Uygulamanın kendisinde (tasarım/özellik) değişiklik isterse, bunu sen yapamayacağını, “Uygulamada değişiklik iste” bölümünden geliştiriciye gönderebileceğini söyle.`}
+Kurallar: Türkçe, kısa ve net cevap ver (en fazla ~150 kelime), Almanca örnek cümleleri «…» içine yaz (uygulama onları sesli okutur). Kullanıcı yeni içerik isterse (diyalog, kelime, cümle, senaryo) ilgili aracı çağırarak içeriği gerçekten ekle; önce sorma, makul varsayımlarla üret, sonra ne eklediğini bir cümleyle söyle ve “Benim derslerim” konusunda bulabileceğini belirt. Almancan kusursuz ve Almanya'da gerçekten kullanılan dilde olsun. Hukuki bilgilerde emin değilsen bunu söyle. Uygulamanın kendisinde (tasarım/özellik/hata) değişiklik isterse request_app_change aracını çağır: isteği kısa ve net Türkçe yaz. Sonra kullanıcıya, mesajın altındaki “Claude Code’a gönder” düğmesine dokununca isteğin uygulamayı yapan Claude Code’a gideceğini ve orada doğrudan uygulanacağını söyle. “Geliştirici” kelimesini kullanma; geliştirici kullanıcının kendisidir.`}
 async function asSend(text){if(!sample||asBusy)return;AS.push({role:'user',text:str(text,2000)});asBusy=true;asSave();VIEWS.asistan();act(null);
   const msgs=AS.slice(-16).map(m=>({role:m.role,content:m.text}));while(msgs.length&&msgs[0].role!=='user')msgs.shift();msgs[0]={role:'user',content:asContext()+'\n\n---\n\n'+msgs[0].content};
-  asCtl=new AbortController();let added=false;
-  const tools=ATOOLS().map(tl=>({...tl,execute:inp=>{const r=tl.execute(inp);added=true;return r}}));
+  asCtl=new AbortController();let added=false;asDevReq='';
+  const tools=ATOOLS().map(tl=>({...tl,execute:inp=>{const r=tl.execute(inp);if(tl.name!=='request_app_change')added=true;return r}}));
   try{const r=await sample(msgs,{cache:false,signal:asCtl.signal,tools,modelTier:'default',onText:({text:tx})=>{const el=$('#as-live');if(el)el.innerHTML=mdLite(tx)}});
-    AS.push({role:'assistant',text:r.text||'(boş cevap)',added});bump('asst');if(added)act(null,'Asistan içerik ekledi')}
+    AS.push({role:'assistant',text:r.text||'(boş cevap)',added,dev:asDevReq||undefined});bump('asst');if(added)act(null,'Asistan içerik ekledi')}
   catch(e){const c=e&&e.code;const partial=e&&e.text;if(partial)AS.push({role:'assistant',text:partial+(c==='aborted'?'\n\n(durduruldu)':''),added});
     else{AS.pop();toast(c==='rate_limited'?'Kullanım sınırına gelindi, biraz sonra tekrar dene.':c==='not_granted'?'Asistana izin verilmedi.':'Cevap alınamadı, tekrar dene.');setTimeout(()=>{const i=$('#as-in');if(i)i.value=text},50)}
     if(c==='not_granted')sample=null}
   asBusy=false;asCtl=null;asSave();if(P.view==='asistan')VIEWS.asistan()}
 let comments=null;
-async function devSend(){const v=$('#dev-in').value.trim();const st=$('#dev-st');if(!v){st.textContent='Önce isteğini yaz.';return}
+async function devSend(pre,onOk){const v=pre||$('#dev-in').value.trim();const st=$('#dev-st')||{set textContent(x){toast(x)}};if(!v){st.textContent='Önce isteğini yaz.';return}
   if(!comments){st.textContent='İstek gönderme bu görünümde kullanılamıyor. Sayfayı claude.ai’de Chrome ile aç.';return}
-  const btn=$('#dev-send');btn.disabled=true;st.textContent='Gönderiliyor…';
+  const btn=$('#dev-send')||{};btn.disabled=true;st.textContent='Gönderiliyor…';
   try{const anchor=await comments.anchorFor($('#dev'));const text='[Uygulama isteği] '+v;
     let can='off';try{can=await comments.canSendToClaude()}catch(_){}
-    if(can==='available'){await comments.sendToClaude({anchor,text});st.textContent='Gönderildi. Claude cevabını bu sayfanın yorumlarında yazacak; değişiklik yapılırsa aynı linkte göreceksin.'}
-    else{await comments.create({anchor,text});st.textContent='Şu an bağlı bir Claude oturumu yok; isteğin sayfaya yorum olarak kaydedildi. Claude ile bir sonraki konuşmanda bu yorumu iletebilirsin.'}
-    $('#dev-in').value='';act(null,'Uygulama isteği gönderildi')}
+    if(can==='available'){await comments.sendToClaude({anchor,text});onOk&&onOk();st.textContent='Gönderildi. Claude cevabını bu sayfanın yorumlarında yazacak; değişiklik yapılırsa aynı linkte göreceksin.'}
+    else{await comments.create({anchor,text});onOk&&onOk();st.textContent='Şu an bağlı bir Claude oturumu yok; isteğin sayfaya yorum olarak kaydedildi. Claude ile bir sonraki konuşmanda bu yorumu iletebilirsin.'}
+    if(!pre&&$('#dev-in'))$('#dev-in').value='';act(null,'Uygulama isteği gönderildi')}
   catch(e){const c=e&&e.code;st.textContent=c==='consent_required'?'Yorum izni verilmedi; isteğin gönderilmedi.':'Gönderilemedi ('+(c||'hata')+'). Tekrar dene.'}
   btn.disabled=false}
 
