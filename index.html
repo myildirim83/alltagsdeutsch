@@ -580,17 +580,31 @@ function tQuiz(t){if(t.vocab.length<4){$('#pane').innerHTML='<p class="empty">Te
 
 /* ---------- cards (SRS) ---------- */
 let KS=null;
-VIEWS.kartlar=()=>{const d=due();const total=Object.keys(S.srs).length;const boxes=[0,0,0,0,0,0,0];Object.values(S.srs).forEach(v=>boxes[v[0]]++);const mx=Math.max(1,...boxes);
+const kSel=()=>(Array.isArray(P.kt)?P.kt:[]).filter(k=>tById(k));
+const kIn=id=>{const sel=kSel();if(!sel.length)return true;const x=IX[id];return !!(x&&x.t&&sel.includes(x.t.k))};
+VIEWS.kartlar=()=>{const all=due();const d=all.filter(kIn);const sel=kSel();const total=Object.keys(S.srs).length;const boxes=[0,0,0,0,0,0,0];Object.keys(S.srs).filter(kIn).forEach(id=>boxes[S.srs[id][0]]++);const mx=Math.max(1,...boxes);
   if(KS&&KS.list.length&&KS.n<KS.list.length)return kCard();
-  const t=topic();const fresh=t.vocab.map((v,i)=>t.k+'.v'+i).filter(id=>!S.srs[id]);
+  const src=sel.length?sel.map(tById):[topic()];const kind=P.kn||'v';
+  const fresh=src.flatMap(t=>[...(kind!=='c'?t.vocab.map((v,i)=>t.k+'.v'+i):[]),...(kind!=='v'?[...t.phrases.map((p,i)=>t.k+'.p'+i),...t.dialogs.flatMap((dl,u)=>dl.lines.map((l,i)=>l[0]==='S'?t.k+'.'+u+'.'+i:null).filter(Boolean))]:[])]).filter(id=>IX[id]&&!S.srs[id]);
+  const dueBy={};all.forEach(id=>{const x=IX[id];const k=x&&x.t?x.t.k:'';dueBy[k]=(dueBy[k]||0)+1});
+  const chip=(k,label,on,n)=>`<button class="chip" data-kt="${k}" aria-pressed="${on}" style="${on?'background:var(--ink);color:var(--bg);':''}font-size:15px;min-height:40px">${esc(label)}${n?` <b style="color:${on?'var(--sign)':'var(--bad,#c62828)'}">${n}</b>`:''}</button>`;
+  const srcName=sel.length?(sel.length===1?tById(sel[0]).n:sel.length+' konu'):topic().n;
   $('#main').innerHTML=`<div class="wrap pad sec"><h2 class="h" style="margin-top:0">Kartlar</h2><p class="note" style="margin-top:2px">Aralıklı tekrar: bildiğin kartlar giderek daha seyrek, zorlandıkların daha sık gelir. Cevabı her zaman yüksek sesle söyle.</p>
-  <div class="box"><h2>${d.length?d.length+' kart seni bekliyor':'Bugünlük tekrar bitti'}</h2><div class="goal"><span>Destede toplam ${total} kart</span></div>
-  <div class="acts"><button class="btn y" id="k-start" ${d.length?'':'disabled'}>Tekrara başla</button><button class="btn" id="k-new" ${fresh.length?'':'disabled'}>${esc(t.n)}: 10 yeni kelime ekle</button></div></div>
+  <h3>Konular <small class="note" style="font-weight:400">· birden fazla seçebilirsin; kırmızı sayı bekleyen kart</small></h3>
+  <div class="chipsrow">${chip('*','Tümü',!sel.length,all.length)}${ORDER.flatMap(o=>o[1]).map(tById).filter(Boolean).map(t=>chip(t.k,t.n,sel.includes(t.k),dueBy[t.k]||0)).join('')}</div>
+  <div class="box"><h2>${d.length?d.length+' kart seni bekliyor':'Bugünlük tekrar bitti'}</h2><div class="goal"><span>${sel.length?esc(srcName)+' · ':''}Destede ${sel.length?Object.keys(S.srs).filter(kIn).length+' / '+total:total} kart</span></div>
+  <div class="acts"><button class="btn y" id="k-start" ${d.length?'':'disabled'}>Tekrara başla</button></div>
+  <h3 style="margin-top:14px">Yeni kart ekle · ${esc(srcName)}</h3>
+  <div class="seg2" style="grid-template-columns:repeat(3,1fr)">${[['v','Kelime'],['c','Cümle'],['a','Karışık']].map(o=>`<button data-kn="${o[0]}" aria-pressed="${kind===o[0]}">${o[1]}</button>`).join('')}</div>
+  <div class="acts"><button class="btn" id="k-new" ${fresh.length?'':'disabled'}>${fresh.length?Math.min(10,fresh.length)+' yeni kart ekle':'Eklenecek yeni kart kalmadı'}</button></div></div>
   <button class="pl" data-view="oyun" style="margin-top:12px;width:100%"><span class="n">!</span><span><b>Artikel yağmuru</b><span>Düşen kelimelere der, die, das ile cevap ver · rekorun ${S.cnt.artbest||0} puan</span></span><span class="go">›</span></button>
-  <h3>Kutular</h3><div class="boxes">${boxes.map(b=>`<i style="height:${b/mx*100}%"></i>`).join('')}</div><div class="boxl">${boxes.map((b,i)=>`<span>${i===0?'yeni':IV[i]+' gün'}<br><b>${b}</b></span>`).join('')}</div>
+  <h3>Kutular${sel.length?' · seçili konular':''}</h3><div class="boxes">${boxes.map(b=>`<i style="height:${b/mx*100}%"></i>`).join('')}</div><div class="boxl">${boxes.map((b,i)=>`<span>${i===0?'yeni':IV[i]+' gün'}<br><b>${b}</b></span>`).join('')}</div>
   <p class="note">Kart eklemek için kelime ve cümlelerin yanındaki yer imi simgesine dokun. Sesli tekrarda zorlandığın cümleler de otomatik eklenir.</p></div>`;
+  $$('[data-kt]').forEach(b=>b.onclick=()=>{const k=b.dataset.kt;let s2=kSel();if(k==='*')s2=[];else s2=s2.includes(k)?s2.filter(x=>x!==k):[...s2,k];P.kt=s2;prefs();VIEWS.kartlar()});
+  $$('[data-kn]').forEach(b=>b.onclick=()=>{P.kn=b.dataset.kn;prefs();VIEWS.kartlar()});
   $('#k-start').onclick=()=>{KS={list:d.slice(0,30),n:0,show:false,ok:0};kCard()};
-  $('#k-new').onclick=()=>{fresh.slice(0,10).forEach(srsAdd);save();toast('10 yeni kart eklendi');VIEWS.kartlar()}};
+  $('#k-new').onclick=()=>{const per={};const pick=[];const cap=Math.ceil(10/src.length);for(const id of shuffle(fresh)){const k=IX[id].t.k;if((per[k]||0)>=cap)continue;per[k]=(per[k]||0)+1;pick.push(id);if(pick.length>=10)break}
+    pick.forEach(srsAdd);save();toast(pick.length+' yeni kart eklendi');VIEWS.kartlar()}};
 function kCard(){const id=KS.list[KS.n];const x=IX[id];if(!x){KS.n++;return VIEWS.kartlar()}const box=(S.srs[id]||[0])[0];
   const front=x.kind==='v'?x.v[3]:x.tr;
   const back=x.kind==='v'?`<div class="q" style="margin:0">${x.v[0]?`<span class="a-${x.v[0]}">${ART[x.v[0]]}</span> `:''}${esc(x.v[1])} <small style="font-size:15px;color:var(--mute)">${esc(x.v[0]==='pl'?'(çoğul)':x.v[2]||'')}</small></div><div class="note" style="color:var(--ink)">${esc(x.v[4])}</div><div class="note">${esc(x.v[5])}</div>`:`<div class="big">${il(x.g)}</div>`;
