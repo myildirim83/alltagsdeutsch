@@ -343,11 +343,12 @@ function wireDict(x){x.onPartial(e=>{partial=e.text;const l=$('#live');if(l)l.te
   x.onFinal(e=>{heard+=(heard?' ':'')+e.text;partial='';const l=$('#live');if(l)l.textContent=heard});
   x.onState(e=>{const was=listening;listening=e.state==='listening'||e.state==='starting'||e.state==='finishing';micUI();
     if(was&&!listening&&e.state==='idle'){const txt=(heard+' '+partial).trim();const cb=micCb;micCb=null;
+      if(!txt&&e.reason==='upstream_error'&&!x.web){toast('Mikrofon şu an ses alamadı. Tekrar dokun; olmazsa Chrome’un mikrofon iznine bak.');return}
       if(!txt&&['not_granted','unavailable','upstream_error'].includes(e.reason)){const w=!x.web&&webDict();if(w){dict=wireDict(w);micErr=e.reason;toast('Tarayıcı mikrofonuna geçildi, tekrar dokun.');render();return}setTimeout(()=>micFail(e.reason),50);return}
       if(cb)cb(txt)}});return x}
 function listen(cb,lang){if(!dict)return;if(listening){dict.stop().catch(()=>{});return}
   heard='';partial='';micCb=cb;stopSpeak();
-  dict.start({language:lang||'de'}).catch(e=>{const c=e&&e.code;micCb=null;if(!['busy','dismissed','stopped','no_gesture','rate_limited','invalid_argument'].includes(c)){const w=!dict.web&&webDict();dict=w?wireDict(w):null;micErr=c;toast(dict?'Tarayıcı mikrofonuna geçildi, tekrar dokun.':c==='not_granted'?'Mikrofon izni yok. Klavye mikrofonuyla devam edebilirsin.':'Mikrofon burada çalışmıyor. Klavye mikrofonuyla devam edebilirsin.');listening=false;render()}else if(c==='busy')toast('Önce sesin bitmesini bekle.')})}
+  dict.start({language:lang||'de'}).catch(e=>{const c=e&&e.code;micCb=null;if(c==='upstream_error'){toast('Mikrofon şu an ses alamadı. Tekrar dokun; olmazsa Chrome’un mikrofon iznine bak.');listening=false;micUI()}else if(!['busy','dismissed','stopped','no_gesture','rate_limited','invalid_argument'].includes(c)){const w=!dict.web&&webDict();dict=w?wireDict(w):null;micErr=c;toast(dict?'Tarayıcı mikrofonuna geçildi, tekrar dokun.':c==='not_granted'?'Mikrofon izni yok. Klavye mikrofonuyla devam edebilirsin.':'Mikrofon burada çalışmıyor. Klavye mikrofonuyla devam edebilirsin.');listening=false;render()}else if(c==='busy')toast('Önce sesin bitmesini bekle.')})}
 function micUI(){$$('.bigmic').forEach(m=>{m.classList.toggle('live',listening);const l=m.parentNode.querySelector('.miclbl');if(l)l.textContent=listening?'Dinliyorum… bitince dokun':'Dokun ve Almanca konuş'})}
 const SVG=p=>`<svg viewBox="0 0 24 24"><path d="${p}"/></svg>`;
 const MIC=SVG('M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z');
