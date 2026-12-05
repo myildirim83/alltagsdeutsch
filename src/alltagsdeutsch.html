@@ -275,6 +275,19 @@ let P={view:'home',topic:'schule',unit:0,ttab:'ders',utab:'dinle',gid:'',gloss:t
 try{Object.assign(S,JSON.parse(localStorage.getItem('ad3-state')||'{}'))}catch(e){}
 try{Object.assign(P,JSON.parse(localStorage.getItem('ad3-prefs')||'{}'))}catch(e){}
 let dbRef=null,saveT=0;
+const WEBURL='https://myildirim83.github.io/alltagsdeutsch/';
+const b64e=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)};
+const b64d=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function trExport(){const raw=new TextEncoder().encode(JSON.stringify({v:1,s:S,cu:CU}));
+  if(window.CompressionStream){const z=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());return 'AD1Z:'+b64e(z)}return 'AD1:'+b64e(raw)}
+async function trImport(code){code=code.replace(/\s+/g,'');let raw;
+  if(code.startsWith('AD1Z:')){raw=new Uint8Array(await new Response(new Blob([b64d(code.slice(5))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}
+  else if(code.startsWith('AD1:'))raw=b64d(code.slice(4));else throw new Error('format');
+  const d=JSON.parse(new TextDecoder().decode(raw));if(!d||!d.s)throw new Error('data');
+  S=merge(S,d.s);save();
+  if(d.cu){const u=(a,b)=>{const seen=new Set(a.map(x=>JSON.stringify(x)));return a.concat((b||[]).filter(x=>!seen.has(JSON.stringify(x))))};
+    for(const k of ['dialogs','phrases','b2','vocab','scen','items'])CU[k]=u(CU[k]||[],d.cu[k]);CU.items.sort((a,b)=>(b.t||0)-(a.t||0));cuSave();applyCustom()}
+  renderBar()}
 function merge(a,b){const o={};for(const k of ['learned','best','seen','qc','days','cnt','rp','steps','gd']){o[k]={...(a[k]||{})};for(const [i,v] of Object.entries(b[k]||{}))o[k][i]=Math.max(o[k][i]||0,+v||0)}
   o.srs={...(a.srs||{})};for(const [i,v] of Object.entries(b.srs||{}))if(!o.srs[i]||(v&&v[1]>o.srs[i][1]))o.srs[i]=v;
   const st=new Set();o.log=[...(a.log||[]),...(b.log||[])].sort((x,y)=>y.t-x.t).filter(e=>{const key=e.t+e.m;if(st.has(key))return false;st.add(key);return true}).slice(0,40);
@@ -1073,7 +1086,13 @@ VIEWS.ilerleme=()=>{const days=[];const d=new Date();for(let i=27;i>=0;i--){cons
   <h3>Tekrar etmen gerekenler</h3>${weak.length?`<div class="list">${weak.map(x=>`<div class="it"><button class="ico sm" data-say="${x.id}" aria-label="Dinle">${PLAY}</button><div><div class="g">${esc(plain(x.g))}</div><div class="t">${esc(x.t?x.t.n:'Gramer')} · en iyi %${S.best[x.id]}</div></div><button class="bk ${S.srs[x.id]?'on':''}" data-bk="${x.id}" aria-label="Kartlara ekle">${BK}</button></div>`).join('')}</div>`:'<p class="empty">Sesli alıştırmalarda %80 altında kalan cümleler burada listelenir.</p>'}
   <h3>Kaydettiğin ifadeler</h3>${S.saved.length?`<div class="list">${S.saved.map((f,i)=>`<div class="it"><button class="ico sm" data-hsay="${esc(f.de)}" aria-label="Dinle">${PLAY}</button><div><div class="g">${esc(f.de)}</div><div class="t">${esc(f.tr)}</div></div><button class="btn s" data-unsave="${i}">Sil</button></div>`).join('')}</div>`:'<p class="empty">Konuşma partnerinin önerdiği ifadeleri kaydedince burada toplanır.</p>'}
   <h3>Son çalışmaların</h3>${S.log.length?`<ul class="log">${S.log.slice(0,12).map(e=>{const d=new Date(e.t);return `<li>${d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} · ${esc(e.m)}</li>`}).join('')}</ul>`:'<p class="empty">Henüz kayıt yok.</p>'}
-  <p class="note">İlerlemen hesabında saklanır ve cihazlar arasında eşitlenir.</p></div>`;
+  <h3>İlerlemeyi aktar</h3><p class="note" style="margin-top:0">Uygulamanın iki sürümü var: claude.ai (yapay zekâlı) ve GitHub (mikrofonlu). İlerlemeyi birinden diğerine taşımak için: bir sürümde “Kodu kopyala”ya bas, diğerinde kodu aşağıya yapıştırıp “Birleştir”e bas. Hiçbir şey silinmez; iki taraftaki ilerleme birleşir.</p>
+  <div class="acts"><button class="btn" id="tr-copy">Kodu kopyala</button><a class="btn" href="${location.hostname.endsWith('github.io')?APPURL:WEBURL}" target="_blank" rel="noopener">${location.hostname.endsWith('github.io')?'claude.ai sürümünü aç':'Mikrofonlu sürümü aç'}</a></div>
+  <textarea class="inp" id="tr-in" rows="3" style="padding:10px;min-height:80px" placeholder="Diğer sürümden kopyaladığın kodu buraya yapıştır"></textarea>
+  <div class="acts one"><button class="btn y" id="tr-imp">Birleştir</button></div>
+  <p class="note">${dbRef?'Bu sürümde ilerlemen claude.ai hesabında saklanır ve cihazlar arasında eşitlenir.':'Bu sürümde ilerlemen bu tarayıcıda saklanır. Tarayıcı verilerini silmeden önce kodu kopyalayıp sakla.'}</p></div>`;
+  $('#tr-copy').onclick=async()=>{try{const c=await trExport();await navigator.clipboard.writeText(c);toast('Kod kopyalandı ('+Math.round(c.length/1024)+' KB)')}catch(e){const i=$('#tr-in');i.value=await trExport().catch(()=>'');i.select();toast('Otomatik kopyalanamadı; kutudaki kodu seçip kopyala')}};
+  $('#tr-imp').onclick=async()=>{const v=$('#tr-in').value.trim();if(!v){toast('Önce kodu yapıştır');return}try{await trImport(v);toast('İlerleme birleştirildi');VIEWS.ilerleme()}catch(e){toast('Kod okunamadı. Tamamını kopyaladığından emin ol.')}};
   $$('[data-hsay]').forEach(b=>b.onclick=()=>say([{text:b.dataset.hsay}]));
   $$('[data-unsave]').forEach(b=>b.onclick=()=>{S.saved.splice(+b.dataset.unsave,1);save();VIEWS.ilerleme()})};
 
