@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Builds the standalone (non-claude.ai) copy into ./web for GitHub Pages."""
+import os, re, shutil
+here = os.path.dirname(os.path.abspath(__file__))
+out = os.path.join(here, 'web')
+os.makedirs(out, exist_ok=True)
+s = open(os.path.join(here, 'alltagsdeutsch.html'), encoding='utf-8').read()
+
+def rep(a, b):
+    global s
+    assert s.count(a) >= 1, a[:60]
+    s = s.replace(a, b)
+
+AI = 'yapay zekâ ister; yalnızca claude.ai sürümünde çalışır'
+rep('Bu oyun için yapay zekâ bu görünümde kullanılamıyor.', 'Bu oyun ' + AI + '.')
+rep('Konuşma partneri bu görünümde kullanılamıyor. Bu sayfayı telefonunda Chrome tarayıcısında, claude.ai hesabın açıkken kullan.',
+    'Konuşma partneri ' + AI + ': <a href="${APPURL}">claude.ai sürümünü aç</a>.')
+rep('Asistan bu görünümde kapalı', 'Asistan ' + AI)
+rep('İstek gönderme bu görünümde kullanılamıyor. Sayfayı claude.ai’de Chrome ile aç.', 'İstek gönderme yalnızca claude.ai sürümünde çalışır.')
+# mic banner for the standalone copy
+i = s.index('const micBanner='); j = s.index('\n', i)
+s = s[:i] + ("const micBanner=()=>capsReady&&!dict?`<details class=\"banner\"><summary><b style=\"display:inline\">Mikrofon yok</b> · ne yapmalı?</summary>"
+             "Bu tarayıcı konuşma tanımayı desteklemiyor ya da mikrofon izni kapalı. Android'de <b>Chrome</b> kullan; adres çubuğundaki kilit simgesi › İzinler › Mikrofon › İzin ver. "
+             "O zamana kadar klavyenin 🎤 tuşuyla söyleyebilirsin.${micErr?'<br><small>(Hata kodu: '+esc(micErr)+')</small>':''}"
+             "<div class=\"acts\" style=\"margin-top:8px\"><button class=\"btn s\" data-view=\"mikrofon\">Mikrofon testi</button></div></details>`:'';") + s[j:]
+head = ('<!doctype html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
+        '<link rel="manifest" href="manifest.json">\n')
+s = head + s.replace('<meta charset="utf-8">\n', '', 1)
+open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(s)
+for f in ('content.json', 'grammar.json'):
+    shutil.copy(os.path.join(here, f), os.path.join(out, f))
+open(os.path.join(out, '.nojekyll'), 'w').close()
+open(os.path.join(out, 'manifest.json'), 'w', encoding='utf-8').write(
+    '{"name":"Alltagsdeutsch","short_name":"Deutsch","start_url":"./","display":"standalone",'
+    '"background_color":"#ffffff","theme_color":"#ffcc00","lang":"tr"}\n')
+print('built', out)
