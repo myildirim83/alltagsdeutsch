@@ -885,6 +885,7 @@ VIEWS.kilit=()=>{const M=$('#main');
   on('lk-one',async()=>{const im=LK.imgs[0];const st=$('#lk-st');try{await lkSave(im.name,await lkBlob(im.cv));st.textContent='Kaydedildi.'}catch(e){st.textContent='Kaydedilemedi'+(e&&e.code?' ('+e.code+')':'')}})};
 
 /* ---------- what's new + request status ---------- */
+const ASOFF='Gönder kapalı: yapay zekâ bu görünümde açılmadı. Sayfayı hesabın açıkken Chrome’da aç.';
 const CHANGES=[];
 const NEWSKEY=CHANGES.length?CHANGES[0][0]+CHANGES[0][1].slice(0,20):'';
 let REQS=[];try{REQS=JSON.parse(localStorage.getItem('ad3-req')||'[]')}catch(e){}
@@ -1128,7 +1129,7 @@ VIEWS.asistan=()=>{const M=$('#main');const t=topic();
   ${asBusy?'<div class="msg p as" id="as-live"><span class="typing">Düşünüyor…</span></div>':''}</div>
   ${AS.length?'':`<div class="chipsrow">${CHIPS.map(c=>`<button class="chip2" data-chip="${esc(c)}">${esc(c)}</button>`).join('')}</div>`}
   <div class="composer" id="as-comp"><div class="comp">${dict?`<button class="bigmic ${listening?'live':''}" id="as-mic" aria-label="Sesle yaz">${MIC}</button>`:''}<textarea id="as-in" rows="2" placeholder="Bir şey sor ya da içerik iste…" ${asBusy||!sample?'disabled':''} style="${dict?'':'grid-column:1/-1'}"></textarea></div><div class="live" id="live"></div>
-  <div class="acts">${asBusy?'<button class="btn" id="as-stop">Durdur</button>':`<button class="btn y" id="as-send" ${sample?'':'disabled'}>Gönder</button>`}${AS.length&&!asBusy?'<button class="btn" id="as-clear">Sohbeti temizle</button>':''}</div></div>
+  <div class="acts">${asBusy?'<button class="btn" id="as-stop">Durdur</button>':`<button class="btn y" id="as-send" ${sample?'':'disabled'}>Gönder</button>`}${!sample&&!asBusy?`<span class="note" id="as-why" style="align-self:center;margin:0">${capsReady?ASOFF:'Yükleniyor…'}</span>`:''}${AS.length&&!asBusy?'<button class="btn" id="as-clear">Sohbeti temizle</button>':''}</div></div>
   <details class="set" id="dev"><summary>Uygulamada değişiklik iste</summary><p class="note" style="margin-top:0">Yeni bir özellik, tasarım değişikliği ya da hata bildirimi yaz. İsteğin doğrudan uygulamaya iletilir; uygulama güncellenince aynı linkte görürsün.</p>
    <textarea class="inp" id="dev-in" rows="3" style="min-height:90px;padding:10px 12px" placeholder="Örn: Kartlarda Almanca→Türkçe yönünde de soru sorulsun"></textarea><div class="acts one"><button class="btn k" id="dev-send">İsteği gönder</button></div><div id="dev-st" class="note"></div><div class="acts one"><button class="btn s" data-view="yenilik">İsteklerimin durumu</button></div></details></div>`;
   const inp=$('#as-in');const on=(i,f)=>{const b=$('#'+i);if(b)b.onclick=f};
