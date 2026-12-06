@@ -254,6 +254,7 @@ const toks=g=>String(g).split(' ').map(t=>{const i=t.indexOf('|');return i<0?[t,
 const plain=g=>toks(g).map(t=>t[0]).join(' ');
 const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>dkey(new Date());
+const APPVER=24;
 const ART={der:'der',die:'die',das:'das',pl:'die'};
 const vText=v=>(ART[v[0]]?ART[v[0]]+' ':'')+v[1];
 const say1=x=>x.kind==='v'?vText(x.v):plain(x.g);
@@ -393,8 +394,25 @@ VIEWS.home=()=>{const td=S.days[today()]||0;const dl=due().length;const [nt,nu]=
   <div class="stats"><div class="stat"><b>${ln}</b><span>öğe öğrenildi</span></div><div class="stat"><b>${Object.keys(S.srs).length}</b><span>kart destende</span></div><div class="stat"><b>${S.cnt.spoken||0}</b><span>sesli cevap</span></div><div class="stat"><b>${lvl||'?'}</b><span>seviyen</span></div></div>
   <div class="acts"><button class="btn" data-view="seviye">${lvl?'Seviye testini tekrarla':'Seviye testine gir (24 soru)'}</button><button class="btn" data-view="ilerleme">İlerlemeni gör</button><button class="btn" data-view="mikrofon">Mikrofon testi</button></div>
   ${CHANGES.length?'<div class="acts one"><button class="btn s" data-view="yenilik">Yenilikler ve isteklerin</button></div>':''}
+  ${dailyHTML()}
   <h2 class="h">Son çalıştığın konu</h2>${topicCard(topic())}
+  <p class="note" style="text-align:center;margin-top:18px">${CHANGES.length?`<button class="back" data-view="yenilik" style="margin:0 auto">Sürüm ${APPVER}</button>`:'Sürüm '+APPVER}</p>
   </div>`};
+function daily(){const d=today();let D=null;try{D=JSON.parse(localStorage.getItem('ad3-daily')||'null')}catch(e){}
+  if(D&&D.d===d&&D.w&&D.s&&D.w.every(id=>IX[id])&&D.s.every(id=>IX[id]))return D;
+  let h=7;for(const ch of d)h=(Math.imul(h,31)+ch.charCodeAt(0))>>>0;const rnd=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296};
+  const pick=(a,n)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n).map(x=>x.id)};
+  const vs=Object.values(IX).filter(x=>x.kind==='v');const vf=vs.filter(x=>!S.srs[x.id]);
+  const ss=Object.values(IX).filter(x=>(x.kind==='d'&&x.sp==='S'||x.kind==='p'||x.kind==='b')&&plain(x.g).split(/\s+/).length<=12);const sf=ss.filter(x=>mzOf(x.id)<5);
+  D={d,w:pick(vf.length>=5?vf:vs,5),s:pick(sf.length>=5?sf:ss,5)};try{localStorage.setItem('ad3-daily',JSON.stringify(D))}catch(e){}return D}
+function dailyHTML(){const D=daily();const row=(id,g,ok)=>{const x=IX[id];return `<div class="it"><button class="ico sm" data-say="${id}" aria-label="Dinle">${PLAY}</button><div><div class="g">${esc(g)}</div><div class="t">${esc(x.tr)}</div></div><span>${ok}</span></div>`};
+  const wIn=D.w.filter(id=>S.srs[id]).length,sDone=D.s.filter(id=>mzOf(id)>=5).length;
+  return `<h2 class="h">Günün 5 kelimesi</h2><p class="note" style="margin-top:0">Her gün yenilenir. Dinlemek için ▶’e dokun.</p>
+  <div class="list">${D.w.map(id=>row(id,vText(IX[id].v),S.srs[id]?'✓':'')).join('')}</div>
+  <div class="acts one"><button class="btn" id="dw-add" ${wIn===5?'disabled':''}>${wIn===5?'Hepsi kartlarında ✓':'Kartlarıma ekle'}</button></div>
+  <h2 class="h">Günün 5 ezber cümlesi</h2><p class="note" style="margin-top:0">${sDone}/5 ezberlendi. Her cümle 5 basamakta ezberlenir.</p>
+  <div class="list">${D.s.map(id=>row(id,plain(IX[id].g),mzOf(id)>=5?'✓':mzOf(id)?mzOf(id)+'/5':'')).join('')}</div>
+  <div class="acts one"><button class="btn y" id="ds-go">${sDone===5?'Ezberden tekrarla':'Ezberlemeye başla'}</button></div>`}
 function topicCard(t){const [a,b]=tProg(t);return `<button class="tc" data-topic="${t.k}"><span class="arrow">${esc(t.n)}</span><span class="d">${esc(t.intro)}</span><span class="prog"><i style="width:${pct(a,b)}%"></i></span><span class="m"><span>${t.dialogs.length} diyalog · ${t.vocab.length} kelime · ${t.scen.length} senaryo</span><span>%${pct(a,b)}</span></span></button>`}
 VIEWS.dersler=()=>{$('#main').innerHTML=`<div class="wrap pad sec"><h2 class="h" style="margin-top:0">Dersler</h2><p class="note" style="margin-top:2px">${T.length} konu. Her konuda diyaloglarla dersler, kelime listesi, kalıp cümleler ve konuşma senaryoları var.</p>
   <div class="steps"><button class="pl" data-view="gramer"><span class="n">G</span><span><b>Gramer</b><span>${G.grammar.length} ünite · A2–C1 · ${Object.keys(S.gd).length} tamamlandı</span></span><span class="go">›</span></button><button class="pl" data-view="seviye"><span class="n">?</span><span><b>Seviye testi</b><span>24 soru · ${S.cnt.level?'seviyen '+LEVELS[S.cnt.level-1]:'henüz yapılmadı'}</span></span><span class="go">›</span></button></div>
@@ -785,23 +803,23 @@ VIEWS.ezber=()=>{if(EZ){mzDraw();return}
   <h3>Konu</h3><select class="inp" id="mz-t">${ORDER.map(o=>`<optgroup label="${esc(o[0])}">${o[1].map(k=>tById(k)).filter(Boolean).map(x=>`<option value="${x.k}" ${x.k===t.k?'selected':''}>${esc(x.n)}</option>`).join('')}</optgroup>`).join('')}</select>
   <div class="scn">${sets.map(s=>{const d=s.ids.filter(id=>mzOf(id)>=5).length;return `<button class="sc" data-mzset="${t.k}:${s.key}"><span class="tp">${d}/${s.ids.length} ezberlendi</span><b>${esc(s.title)}</b><span>${esc(s.sub)} · ${s.ids.length} cümle</span><span class="prog" style="margin-top:6px"><i style="width:${Math.round(d/s.ids.length*100)}%"></i></span></button>`}).join('')||'<p class="empty">Bu konuda cümle yok.</p>'}</div></div>`;
   $('#mz-t').onchange=e=>{P.mzt=e.target.value;prefs();VIEWS.ezber()}};
-function mzStart(tk,key){const t=tById(tk);if(!t)return;const set=mzSets(t).find(s=>s.key===key);if(!set)return;
+function mzStart(tk,key){const set=key==='daily'?{key,title:'Günün ezber cümleleri',sub:'',ids:daily().s}:(tById(tk)?mzSets(tById(tk)).find(s=>s.key===key):null);if(!set)return;const t=tById(tk)||IX[set.ids[0]].t;
   let ids=set.ids.filter(id=>mzOf(id)<5);const review=!ids.length;if(review)ids=set.ids.slice();
   ids=ids.slice(0,5);EZ={t,set,ids,i:0,stage:review?4:Math.min(4,mzOf(ids[0])),res:null,fails:0,pts:0,ok:0,review,peek:false};go('ezber');mzSay()}
 function mzSay(){if(!EZ)return;const x=IX[EZ.ids[EZ.i]];if(x&&EZ.stage<4)say(say1(x))}
-function mzDraw(){const e=EZ;if(e.i>=e.ids.length)return mzEnd();const x=IX[e.ids[e.i]];const st=MZST[e.stage];const sp=x.kind==='d'?(e.t.dialogs[x.u].sp[x.sp]||''):'';
-  let prev='';if(x.kind==='d'){const p=IX[e.t.k+'.'+x.u+'.'+(+x.id.split('.')[2]-1)];if(p&&p.sp!=='S')prev=`<div class="note" style="margin:0 0 8px"><b>${esc(e.t.dialogs[x.u].sp[p.sp]||p.sp)}:</b> ${esc(plain(p.g))}</div>`}
+function mzDraw(){const e=EZ;if(e.i>=e.ids.length)return mzEnd();const x=IX[e.ids[e.i]];const st=MZST[e.stage];const sp=x.kind==='d'?(x.t.dialogs[x.u].sp[x.sp]||''):'';
+  let prev='';if(x.kind==='d'){const p=IX[x.t.k+'.'+x.u+'.'+(+x.id.split('.')[2]-1)];if(p&&p.sp!=='S')prev=`<div class="note" style="margin:0 0 8px"><b>${esc(x.t.dialogs[x.u].sp[p.sp]||p.sp)}:</b> ${esc(plain(p.g))}</div>`}
   const dots=MZST.map((s,i)=>`<i class="${i<e.stage?'on':i===e.stage?'cur':''}"></i>`).join('');
   let res='';if(e.res){const r=e.res;res=`<div class="who" style="margin-top:10px">Sen: <b>${esc(r.heard)}</b></div><div style="font:800 30px/1 'Barlow Condensed',sans-serif;color:${r.pass?'var(--ok,#1a7f37)':'var(--bad,#c62828)'};margin-top:6px">%${r.sc} · ${r.pass?(e.stage>=4&&r.final?'Ezberlendi!':'Geçtin'):'Bir daha'}</div>${marksHTML(r.marks)}
     ${r.pass?'':`<div class="banner"><b>Doğrusu</b>${esc(plain(x.g))}${r.back?'<br><small>İki kez olmadı; bir basamak geri döndük.</small>':''}</div>`}
     <div class="acts"><button class="btn" id="mz-say">${PLAY} Dinle</button><button class="btn y" id="mz-next">${r.pass?(r.final?(e.i+1<e.ids.length?'Sonraki cümle ›':'Sonucu gör'):'Sonraki basamak ›'):'Tekrar dene'}</button></div>`}
-  $('#main').innerHTML=`<div class="wrap pad sec" style="padding-top:10px"><button class="back" id="mz-back">‹ Ezber</button>
+  $('#main').innerHTML=`<div class="wrap pad sec" style="padding-top:10px"><button class="back" id="mz-back">${e.set.key==='daily'?'‹ Ana sayfa':'‹ Ezber'}</button>
   <div class="ghud"><span>Cümle <b>${e.i+1}/${e.ids.length}</b></span><span>Puan <b>${e.pts}</b></span><span class="mzdots">${dots}</span></div>
   <div class="de" style="margin-top:6px">${esc(e.set.title)} · Basamak ${e.stage+1}/5: ${esc(st[0])}</div><p class="note" style="margin:2px 0 0">${esc(st[1])}</p>
   <div class="card">${prev}${sp?`<div class="who">Siz</div>`:''}${e.stage<4||e.peek?mzMask(x,e.peek?0:e.stage):''}<div style="font-size:${e.stage>=4?21:15}px;${e.stage>=4?'font-weight:700':''};margin-top:6px">${esc(x.tr)}</div>
   ${e.res?res:micZone('mz-mic')+`<div class="acts"><button class="btn s" id="mz-say">${PLAY} Dinle</button>${e.stage>0?`<button class="btn s" id="mz-peek">${e.peek?'Gizle':'Bakayım'}</button>`:''}</div>`}</div></div>`;
   const on=(i,f)=>{const b=$('#'+i);if(b)b.onclick=f};
-  on('mz-back',()=>{stopSpeak();EZ=null;VIEWS.ezber()});on('mz-say',()=>say(say1(x)));
+  on('mz-back',()=>{stopSpeak();const dl=EZ&&EZ.set.key==='daily';EZ=null;dl?go('home'):VIEWS.ezber()});on('mz-say',()=>say(say1(x)));
   on('mz-peek',()=>{e.peek=!e.peek;mzDraw()});
   on('mz-mic',MZ(txt=>mzCheck(txt)));
   on('mz-next',()=>{stopSpeak();const r=e.res;e.res=null;e.peek=false;if(r.pass){if(r.final){e.i++;e.fails=0;if(e.i<e.ids.length){e.stage=e.review?4:Math.min(4,mzOf(e.ids[e.i]))}}else{e.stage++}}mzDraw();if(e.i<e.ids.length)mzSay()})}
@@ -813,13 +831,13 @@ function mzCheck(txt){const e=EZ;if(!e||e.res)return;txt=(txt||'').trim();if(!tx
   S.best[x.id]=Math.max(S.best[x.id]||0,r.sc);bump('spoken');save();
   e.res={heard:txt,sc:r.sc,marks:r.marks,pass,final,back};mzDraw();if(!pass)say(say1(x))}
 function mzEnd(){const e=EZ;const set=e.set;const left=set.ids.filter(id=>mzOf(id)<5).length;bump('mzsets');act(null,'Ezber: '+set.title+' · '+e.ok+' cümle');save();
-  $('#main').innerHTML=`<div class="wrap pad sec"><button class="back" id="mz-b2">‹ Ezber</button><h2 class="h" style="margin-top:4px">${e.review?'Tekrar bitti':'Paket bitti'}</h2>
+  $('#main').innerHTML=`<div class="wrap pad sec"><button class="back" id="mz-b2">${set.key==='daily'?'‹ Ana sayfa':'‹ Ezber'}</button><h2 class="h" style="margin-top:4px">${e.review?'Tekrar bitti':'Paket bitti'}</h2>
   <div class="stats"><div class="stat"><b>${e.ok}</b><span>ezberlendi</span></div><div class="stat"><b>${e.pts}</b><span>puan</span></div><div class="stat"><b>${set.ids.length-left}/${set.ids.length}</b><span>bu sette</span></div></div>
   <div class="list">${e.ids.map(id=>{const x=IX[id];return `<div class="it"><button class="ico sm" data-say="${id}" aria-label="Dinle">${PLAY}</button><div><div class="g">${esc(plain(x.g))}</div><div class="t">${esc(x.tr)}</div></div><span>${mzOf(id)>=5?'✓':''}</span></div>`}).join('')}</div>
   <div class="acts">${left?`<button class="btn y" id="mz-more">Sonraki ${Math.min(5,left)} cümle ›</button>`:`<button class="btn y" id="mz-rev">Tümünü ezberden tekrarla</button>`}${set.u!=null?`<button class="btn" data-unit="${e.t.k}:${set.u}">Diyaloğu rolünle oyna</button>`:''}<button class="btn" id="mz-list">Diğer setler</button></div></div>`;
   const tk=e.t.k,key=set.key;EZ=null;
   const on=(i,f)=>{const b=$('#'+i);if(b)b.onclick=f};
-  on('mz-b2',()=>VIEWS.ezber());on('mz-list',()=>VIEWS.ezber());on('mz-more',()=>mzStart(tk,key));
+  on('mz-b2',()=>key==='daily'?go('home'):VIEWS.ezber());on('mz-list',()=>VIEWS.ezber());on('mz-more',()=>mzStart(tk,key));
   on('mz-rev',()=>{mzStart(tk,key)})}
 
 /* ---------- lock screen wallpapers ---------- */
@@ -893,10 +911,10 @@ function newsSeen(){try{return localStorage.getItem('ad3-news')===NEWSKEY}catch(
 function newsMark(){try{localStorage.setItem('ad3-news',NEWSKEY)}catch(e){}}
 const newsBanner=()=>!CHANGES.length||newsSeen()?'':`<div class="banner" style="border-color:var(--ok,#1a7f37)"><b>Uygulama güncellendi</b>${esc(CHANGES[0][1])}<div class="acts" style="margin-top:8px"><button class="btn s" data-view="yenilik">Tüm yenilikler</button><button class="btn s" id="news-ok">Tamam</button></div></div>`;
 VIEWS.yenilik=()=>{newsMark();const fmt=d=>new Date(d).toLocaleDateString('tr-TR',{day:'numeric',month:'long'});
-  $('#main').innerHTML=`<div class="wrap pad sec"><button class="back" data-view="home">‹ Ana sayfa</button><h2 class="h" style="margin-top:4px">Yenilikler ve isteklerin</h2>
+  $('#main').innerHTML=`<div class="wrap pad sec"><button class="back" data-view="home">‹ Ana sayfa</button><h2 class="h" style="margin-top:4px">Yenilikler ve isteklerin</h2><p class="note" style="margin-top:2px">Şu anki sürüm: <b>${APPVER}</b>. Bir sürümü beğenmezsen “Sürüm ${APPVER-1}’e geri dön” diye istek göndermen yeterli.</p>
   <h3>Gönderdiğin istekler</h3>${REQS.length?`<div class="list">${REQS.map(r=>{const d=reqDone(r.text);return `<div class="it"><span style="font-size:20px">${d?'✅':'⏳'}</span><div><div class="g">${esc(r.text)}</div><div class="t">${fmt(r.t)} · ${d?'Yapıldı: '+esc(d[1]):'Bekliyor. Genelde kısa sürede yapılır.'}</div></div><span></span></div>`}).join('')}</div>`:'<p class="note">Bu cihazdan henüz istek gönderilmedi.</p>'}
   <p class="note">İsteklerin yanında ✅ görünüyorsa yapılmıştır. Cevabı sayfanın yorumlar panelinde de görebilirsin. Yeni bir şey yapıldığında ana sayfada “Uygulama güncellendi” kutusu çıkar.</p>
-  ${CHANGES.length?`<h3>Son yenilikler</h3><ul class="log">${CHANGES.map(c=>`<li><b>${fmt(c[0])}</b> · ${esc(c[1])}</li>`).join('')}</ul>`:''}</div>`};
+  ${CHANGES.length?`<h3>Son yenilikler</h3><ul class="log">${CHANGES.map(c=>`<li><b>${c[3]?'Sürüm '+c[3]+' · ':''}${fmt(c[0])}</b> · ${esc(c[1])}</li>`).join('')}</ul>`:''}</div>`};
 
 /* ---------- speaking games ---------- */
 let SG=null;
@@ -1225,6 +1243,8 @@ document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let b;
   if(b=c('[data-bk]')){const id=b.dataset.bk;if(S.srs[id]){srsDel(id);b.classList.remove('on');toast('Kartlardan çıkarıldı')}else{srsAdd(id);save();b.classList.add('on');toast('Kartlara eklendi')}return}
   if(b=c('#news-ok')){newsMark();render();return}
   if(b=c('[data-mzset]')){const [tk,key]=b.dataset.mzset.split(':');mzStart(tk,key);return}
+  if(b=c('#dw-add')){daily().w.forEach(srsAdd);save();toast('5 kelime kartlarına eklendi');VIEWS.home();return}
+  if(b=c('#ds-go')){mzStart('','daily');return}
   if(b=c('[data-sg]')){go('soyun');sgStart(b.dataset.sg);sgAuto();return}
   if(b=c('[data-mzgo]')){const i=$('#mz-tx');const v=i?i.value.trim():'';if(!v){toast('Önce cümleyi söyle ya da yaz.');if(i)i.focus();return}if(MZCB)MZCB(v);return}
   if(b=c('[data-copy]')){try{navigator.clipboard.writeText(APPURL).then(()=>toast('Link kopyalandı'),()=>toast('Kopyalanamadı; linki elle seç'))}catch(_){toast('Kopyalanamadı; linki elle seç')}return}
