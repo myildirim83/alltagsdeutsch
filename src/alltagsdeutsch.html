@@ -254,7 +254,7 @@ const toks=g=>String(g).split(' ').map(t=>{const i=t.indexOf('|');return i<0?[t,
 const plain=g=>toks(g).map(t=>t[0]).join(' ');
 const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>dkey(new Date());
-const APPVER=24;
+const APPVER=25;
 const ART={der:'der',die:'die',das:'das',pl:'die'};
 const vText=v=>(ART[v[0]]?ART[v[0]]+' ':'')+v[1];
 const say1=x=>x.kind==='v'?vText(x.v):plain(x.g);
@@ -362,13 +362,13 @@ const micBanner=()=>capsReady&&!dict?`<details class="banner"><summary><b style=
 
 /* ---------- shell ---------- */
 const NAV=[['home','Ana sayfa','M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z'],['dersler','Dersler','M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 1 2 2 0 0 0-2-1H4zm2 2v11h4l1 .2V7a1 1 0 0 0-1-1zm12 0h-4a1 1 0 0 0-1 1v10.2l1-.2h4z'],['kartlar','Kartlar','M3 6h14v12H3zm4-3h14v12h-2V5H7z'],['konus','Konuş','M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-5 4V4a1 1 0 0 1 1-1z'],['oyunlar','Oyunlar','M7 6h10a5 5 0 0 1 5 5v2a5 5 0 0 1-9 3h-2a5 5 0 0 1-9-3v-2a5 5 0 0 1 5-5zm0 3v2H5v2h2v2h2v-2h2v-2H9V9zm9 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 3a1 1 0 1 0 0 2 1 1 0 0 0 0-2z'],['asistan','Asistan','M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2zM19 15l1 2.5 2.5 1-2.5 1L19 22l-1-2.5-2.5-1 2.5-1z']];
-const NAVOF={konu:'dersler',ders:'dersler',gramer:'dersler',gunit:'dersler',seviye:'dersler',ilerleme:'home',oyun:'oyunlar',soyun:'oyunlar',mikrofon:'home',ezber:'oyunlar',kilit:'kartlar',yenilik:'home'};
+const NAVOF={konu:'dersler',ders:'dersler',gramer:'dersler',gunit:'dersler',seviye:'dersler',ilerleme:'home',oyun:'oyunlar',soyun:'oyunlar',mikrofon:'home',ezber:'oyunlar',dinle:'oyunlar',kilit:'kartlar',yenilik:'home'};
 function streak(){let n=0;const d=new Date();if(!S.days[dkey(d)])d.setDate(d.getDate()-1);while(S.days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
 function renderBar(){const td=S.days[today()]||0;$('#badges').innerHTML=`<span class="badge">Bugün ${Math.min(td,GOAL)}/${GOAL}</span><span class="badge">${streak()} gün</span>`;
   const cur=NAVOF[P.view]||P.view;$('#nav').innerHTML=NAV.map(n=>`<button class="nb" data-view="${n[0]}" aria-current="${cur===n[0]}"><span>${SVG(n[2])}</span>${n[1]}</button>`).join('')}
 const VIEWS={};
 function render(){if(!T.length)return;renderBar();(VIEWS[P.view]||VIEWS.home)();updSpeak()}
-function go(view,opts){stopSpeak();if(listening&&dict)dict.stop().catch(()=>{});Object.assign(P,{view},opts||{});prefs();render();window.scrollTo(0,0)}
+function go(view,opts){if(view!=='dinle'&&DL.on)dlStop();stopSpeak();if(listening&&dict)dict.stop().catch(()=>{});Object.assign(P,{view},opts||{});prefs();render();window.scrollTo(0,0)}
 const topic=()=>tById(P.topic)||T[0];
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 function tProg(t){const it=topicItems(t);return [it.filter(x=>S.learned[x.id]).length,it.length]}
@@ -412,7 +412,7 @@ function dailyHTML(){const D=daily();const row=(id,g,ok)=>{const x=IX[id];return
   <div class="acts one"><button class="btn" id="dw-add" ${wIn===5?'disabled':''}>${wIn===5?'Hepsi kartlarında ✓':'Kartlarıma ekle'}</button></div>
   <h2 class="h">Günün 5 ezber cümlesi</h2><p class="note" style="margin-top:0">${sDone}/5 ezberlendi. Her cümle 5 basamakta ezberlenir.</p>
   <div class="list">${D.s.map(id=>row(id,plain(IX[id].g),mzOf(id)>=5?'✓':mzOf(id)?mzOf(id)+'/5':'')).join('')}</div>
-  <div class="acts one"><button class="btn y" id="ds-go">${sDone===5?'Ezberden tekrarla':'Ezberlemeye başla'}</button></div>`}
+  <div class="acts"><button class="btn y" id="ds-go">${sDone===5?'Ezberden tekrarla':'Ezberlemeye başla'}</button><button class="btn" id="ds-listen">🔊 Sesli dinle</button></div>`}
 function topicCard(t){const [a,b]=tProg(t);return `<button class="tc" data-topic="${t.k}"><span class="arrow">${esc(t.n)}</span><span class="d">${esc(t.intro)}</span><span class="prog"><i style="width:${pct(a,b)}%"></i></span><span class="m"><span>${t.dialogs.length} diyalog · ${t.vocab.length} kelime · ${t.scen.length} senaryo</span><span>%${pct(a,b)}</span></span></button>`}
 VIEWS.dersler=()=>{$('#main').innerHTML=`<div class="wrap pad sec"><h2 class="h" style="margin-top:0">Dersler</h2><p class="note" style="margin-top:2px">${T.length} konu. Her konuda diyaloglarla dersler, kelime listesi, kalıp cümleler ve konuşma senaryoları var.</p>
   <div class="steps"><button class="pl" data-view="gramer"><span class="n">G</span><span><b>Gramer</b><span>${G.grammar.length} ünite · A2–C1 · ${Object.keys(S.gd).length} tamamlandı</span></span><span class="go">›</span></button><button class="pl" data-view="seviye"><span class="n">?</span><span><b>Seviye testi</b><span>24 soru · ${S.cnt.level?'seviyen '+LEVELS[S.cnt.level-1]:'henüz yapılmadı'}</span></span><span class="go">›</span></button></div>
@@ -840,6 +840,55 @@ function mzEnd(){const e=EZ;const set=e.set;const left=set.ids.filter(id=>mzOf(i
   on('mz-b2',()=>key==='daily'?go('home'):VIEWS.ezber());on('mz-list',()=>VIEWS.ezber());on('mz-more',()=>mzStart(tk,key));
   on('mz-rev',()=>{mzStart(tk,key)})}
 
+/* ---------- listen mode (car) ---------- */
+let DL={on:false,list:[],i:0,rep:0,gen:0,phase:'',wl:null};
+const dlP=()=>Object.assign({dls:'daily',dlTr:true,dlRep:2,dlPause:1},P);
+const mzShort=x=>(x.kind==='d'&&x.sp==='S'||x.kind==='p'||x.kind==='b')&&plain(x.g).split(/\s+/).length<=14;
+function dlPool(){const o=dlP();if(o.dls==='daily'){const d=daily().s;const rest=Object.values(IX).filter(x=>mzShort(x)&&!d.includes(x.id));return d.concat(rest.map(x=>x.id))}
+  const t=tById(o.dls);return t?mzSets(t).flatMap(z=>z.ids).filter(id=>IX[id]&&mzShort(IX[id])):[]}
+function dlBuild(){const pool=dlPool().filter(id=>mzOf(id)<5);DL.list=pool.slice(0,5);DL.i=0;DL.rep=0}
+function dlRefill(){const pool=dlPool().filter(id=>mzOf(id)<5&&!DL.list.includes(id));if(pool.length)DL.list.push(pool[0])}
+const dlSleep=ms=>new Promise(r=>setTimeout(r,ms));
+function dlSay(text,rate,tr){return new Promise(res=>{if(tr){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='tr-TR';const v=speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang));if(v)u.voice=v;u.rate=1;u.onend=res;u.onerror=res;speechSynthesis.speak(u);setTimeout(res,Math.max(5000,text.length*110+3000))}catch(e){res()}}else say([{text}],res,rate)})}
+async function dlLoop(){const g=++DL.gen;const alive=()=>DL.on&&g===DL.gen;
+  while(alive()){if(!DL.list.length){DL.on=false;dlUI();toast('Bu listedeki bütün cümleler ezberlendi 🎉');return}
+    if(DL.i>=DL.list.length)DL.i=0;const x=IX[DL.list[DL.i]];const o=dlP();dlUI();
+    if(o.dlTr&&DL.rep===0){DL.phase='tr';dlUI();await dlSay(x.tr,1,true);if(!alive())return;await dlSleep(500)}
+    DL.phase='de';dlUI();await dlSay(plain(x.g),DL.rep===0?Math.min(0.75,P.rate):P.rate);if(!alive())return;
+    DL.phase='you';dlUI();await dlSleep((1500+plain(x.g).split(/\s+/).length*550)*o.dlPause);if(!alive())return;
+    DL.rep++;if(DL.rep>=o.dlRep){DL.rep=0;DL.i=(DL.i+1)%Math.max(1,DL.list.length);bump('dlplays');await dlSleep(700)}}}
+async function dlStart(){if(!DL.list.length)dlBuild();if(!DL.list.length){toast('Bu kaynakta ezberlenecek cümle kalmadı.');return}DL.on=true;
+  try{if(navigator.wakeLock&&!DL.wl)DL.wl=await navigator.wakeLock.request('screen')}catch(e){}dlLoop()}
+function dlStop(){DL.on=false;DL.gen++;DL.phase='';stopSpeak();try{DL.wl&&DL.wl.release()}catch(e){}DL.wl=null;dlUI()}
+function dlJump(d){const was=DL.on;DL.gen++;stopSpeak();DL.rep=0;DL.i=(DL.i+d+DL.list.length)%Math.max(1,DL.list.length);if(was)dlLoop();else dlUI()}
+function dlDone(){const id=DL.list[DL.i];if(!id)return;S.steps['mz:'+id]=5;S.cnt.mzpts=(S.cnt.mzpts||0)+5;save();act(id,'Sesli ezber');
+  DL.list.splice(DL.i,1);dlRefill();if(DL.i>=DL.list.length)DL.i=0;DL.rep=0;toast('Ezberlendi ✓ Sıradaki cümle');
+  const was=DL.on;DL.gen++;stopSpeak();if(was&&DL.list.length)dlLoop();else{DL.on=DL.on&&DL.list.length>0;dlUI()}}
+function dlUI(){const box=$('#dl-box');if(!box)return;const x=IX[DL.list[DL.i]];const o=dlP();
+  box.innerHTML=x?`<div class="card" style="text-align:center;padding:22px 16px"><div class="note" style="margin:0 0 8px">Cümle ${DL.i+1}/${DL.list.length} · ${DL.on?(DL.phase==='tr'?'Türkçesi':DL.phase==='de'?'Dinle':DL.phase==='you'?'Şimdi sen söyle':'')+' · tekrar '+Math.min(DL.rep+1,o.dlRep)+'/'+o.dlRep:'Durdu'}</div>
+    <div style="font-size:24px;font-weight:700;line-height:1.3">${esc(plain(x.g))}</div><div class="note" style="font-size:16px;margin-top:8px">${esc(x.tr)}</div>
+    <div class="note" style="margin-top:6px">${mzOf(x.id)?'Ezber basamağı: '+mzOf(x.id)+'/5':''}</div></div>`:'<p class="empty">Ezberlenecek cümle kalmadı. Başka bir kaynak seç.</p>';
+  const pb=$('#dl-play');if(pb)pb.textContent=DL.on?'⏸ Durdur':'▶ Başlat';
+  $$('#dl-list .it').forEach((el,i)=>el.style.background=i===DL.i?'var(--soft,#fff6cc)':'')}
+VIEWS.dinle=()=>{const o=dlP();if(!DL.list.length||DL.src!==o.dls){DL.src=o.dls;if(DL.on)dlStop();dlBuild()}
+  const opt=(k,v,l)=>`<button data-dlo="${k}:${v}" aria-pressed="${String(o[k])===String(v)}">${l}</button>`;
+  $('#main').innerHTML=`<div class="wrap pad sec"><button class="back" data-view="oyunlar">‹ Oyunlar</button><h2 class="h" style="margin-top:4px">Sesli ezber</h2>
+  <p class="note" style="margin-top:2px">Cümleler sırayla, durmadan okunur: önce Türkçesi, sonra yavaş ve normal hızda Almancası. Her okumadan sonra sana söylemen için boşluk bırakılır. Arabada başlatıp dinleyebilirsin; <b>sürerken ekrana bakma</b>.</p>
+  <h3>Ne dinlensin?</h3><select class="inp" id="dl-src"><option value="daily" ${o.dls==='daily'?'selected':''}>Günün 5 ezber cümlesi</option>${ORDER.map(g=>`<optgroup label="${esc(g[0])}">${g[1].map(k=>tById(k)).filter(Boolean).map(t=>`<option value="${t.k}" ${t.k===o.dls?'selected':''}>${esc(t.n)}</option>`).join('')}</optgroup>`).join('')}</select>
+  <div id="dl-box" style="margin-top:12px"></div>
+  <div class="acts" style="grid-template-columns:1fr 2fr 1fr"><button class="btn" id="dl-prev" aria-label="Önceki">⏮</button><button class="btn y" id="dl-play">▶ Başlat</button><button class="btn" id="dl-next" aria-label="Sonraki">⏭</button></div>
+  <div class="acts one"><button class="btn k" id="dl-done">✓ Ezberledim, sıradakine geç</button></div>
+  <h3>Ayarlar</h3>
+  <div class="note" style="margin:6px 0 2px">Türkçesi de okunsun</div><div class="seg2">${opt('dlTr',true,'Evet')}${opt('dlTr',false,'Hayır')}</div>
+  <div class="note" style="margin:10px 0 2px">Her cümle kaç kez</div><div class="seg2" style="grid-template-columns:repeat(3,1fr)">${opt('dlRep',1,'1')}${opt('dlRep',2,'2')}${opt('dlRep',3,'3')}</div>
+  <div class="note" style="margin:10px 0 2px">Tekrar için bekleme</div><div class="seg2" style="grid-template-columns:repeat(3,1fr)">${opt('dlPause',0.6,'Kısa')}${opt('dlPause',1,'Orta')}${opt('dlPause',1.6,'Uzun')}</div>
+  <h3>Liste</h3><div class="list" id="dl-list">${DL.list.map((id,i)=>`<div class="it"><span class="n" style="font-weight:700">${i+1}</span><div><div class="g">${esc(plain(IX[id].g))}</div><div class="t">${esc(IX[id].tr)}</div></div><span></span></div>`).join('')}</div>
+  <p class="note">Ekran açık kalmalı; telefon kilitlenirse okuma durabilir. Uygulama ekranı açık tutmaya çalışır.</p></div>`;
+  dlUI();const on=(i,f)=>{const b=$('#'+i);if(b)b.onclick=f};
+  on('dl-play',()=>DL.on?dlStop():dlStart());on('dl-prev',()=>dlJump(-1));on('dl-next',()=>dlJump(1));on('dl-done',()=>{dlDone();VIEWS.dinle()});
+  $('#dl-src').onchange=e=>{P.dls=e.target.value;prefs();VIEWS.dinle()};
+  $$('[data-dlo]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.dlo.split(':');P[k]=v==='true'?true:v==='false'?false:+v;prefs();VIEWS.dinle()})};
+
 /* ---------- lock screen wallpapers ---------- */
 let LK={src:'due',n:15,dark:true,imgs:[],busy:false};
 try{Object.assign(LK,JSON.parse(localStorage.getItem('ad3-lk')||'{}'),{imgs:[],busy:false})}catch(e){}
@@ -943,7 +992,7 @@ VIEWS.oyunlar=()=>{SG=null;EZ=null;if(GM&&GM.state!=='play')GM=null;
   $('#main').innerHTML=`<div class="wrap pad sec"><h2 class="h" style="margin-top:0">Oyunlar</h2>
   <p class="note" style="margin-top:2px">Bütün oyunlar burada. Konuşma oyunlarında Almanca söylersin, diğerlerinde dokunarak oynarsın.</p>${micBanner()}
   <h3>Konuşma oyunları</h3><div class="scn">${SGAMES.map(g=>card(`data-sg="${g[0]}"`,g[3],g[1],g[2],sgBest(g[0])?'Rekorun: '+sgBest(g[0])+' puan':'')).join('')}</div>
-  <h3>Ezber</h3><div class="scn">${card('data-view="ezber"','Konuşarak','Ezber cümleler','Diyalog cümlelerini 5 basamakta ezberle: kelimeler adım adım gizlenir.',mz?mz+' cümle ezberlendi':'')}</div>
+  <h3>Ezber</h3><div class="scn">${card('data-view="ezber"','Konuşarak','Ezber cümleler','Diyalog cümlelerini 5 basamakta ezberle: kelimeler adım adım gizlenir.',mz?mz+' cümle ezberlendi':'')}${card('data-view="dinle"','Dinleyerek · arabada','Sesli ezber','Cümleler durmadan sesli okunur; başlat, durdur, ezberlediğinde sıradakine geç.','')}</div>
   <h3>Dokunarak</h3><div class="scn">${card('data-view="oyun"','Kelime','Artikel yağmuru','Düşen kelimelere der, die, das ile cevap ver.',S.cnt.artbest?'Rekorun: '+S.cnt.artbest+' puan':'')}</div></div>`};
 VIEWS.soyun=()=>{if(SG&&SG.k){sgDraw();return}
   $('#main').innerHTML=`<div class="wrap pad sec"><button class="back" data-view="oyunlar">‹ Oyunlar</button><h2 class="h" style="margin-top:4px">Konuşma oyunları</h2>
@@ -1245,6 +1294,7 @@ document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let b;
   if(b=c('[data-mzset]')){const [tk,key]=b.dataset.mzset.split(':');mzStart(tk,key);return}
   if(b=c('#dw-add')){daily().w.forEach(srsAdd);save();toast('5 kelime kartlarına eklendi');VIEWS.home();return}
   if(b=c('#ds-go')){mzStart('','daily');return}
+  if(b=c('#ds-listen')){P.dls='daily';go('dinle');return}
   if(b=c('[data-sg]')){go('soyun');sgStart(b.dataset.sg);sgAuto();return}
   if(b=c('[data-mzgo]')){const i=$('#mz-tx');const v=i?i.value.trim():'';if(!v){toast('Önce cümleyi söyle ya da yaz.');if(i)i.focus();return}if(MZCB)MZCB(v);return}
   if(b=c('[data-copy]')){try{navigator.clipboard.writeText(APPURL).then(()=>toast('Link kopyalandı'),()=>toast('Kopyalanamadı; linki elle seç'))}catch(_){toast('Kopyalanamadı; linki elle seç')}return}
