@@ -11,12 +11,12 @@ def rep(a, b):
     assert s.count(a) >= 1, a[:60]
     s = s.replace(a, b)
 
-AI = 'yapay zekâ ister; yalnızca claude.ai sürümünde çalışır'
+AI = 'yapay zekâ ister; yalnızca yapay zekâlı sürümde çalışır'
 rep('Bu oyun için yapay zekâ bu görünümde kullanılamıyor.', 'Bu oyun ' + AI + '.')
-rep('Konuşma partneri bu görünümde kullanılamıyor. Bu sayfayı telefonunda Chrome tarayıcısında, claude.ai hesabın açıkken kullan.',
-    'Konuşma partneri ' + AI + ': <a href="${APPURL}">claude.ai sürümünü aç</a>.')
+rep('Konuşma partneri bu görünümde kullanılamıyor. Bu sayfayı telefonunda Chrome tarayıcısında, hesabın açıkken kullan.',
+    'Konuşma partneri ' + AI + ': <a href="${APPURL}">yapay zekâlı sürümü aç</a>.')
 rep('Asistan bu görünümde kapalı', 'Asistan ' + AI)
-rep('İstek gönderme bu görünümde kullanılamıyor. Sayfayı claude.ai’de Chrome ile aç.', 'İstek gönderme yalnızca claude.ai sürümünde çalışır.')
+rep('İstek gönderme bu görünümde kullanılamıyor. Sayfayı Chrome ile aç.', 'İstek gönderme yalnızca yapay zekâlı sürümde çalışır.')
 # mic banner for the standalone copy
 i = s.index('const micBanner='); j = s.index('\n', i)
 s = s[:i] + ("const micBanner=()=>capsReady&&!dict?`<details class=\"banner\"><summary><b style=\"display:inline\">Mikrofon yok</b> · ne yapmalı?</summary>"
