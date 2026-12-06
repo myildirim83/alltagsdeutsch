@@ -366,7 +366,7 @@ const micBanner=()=>capsReady&&!dict?`<details class="banner"><summary><b style=
 
 /* ---------- shell ---------- */
 const NAV=[['home','Ana sayfa','M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z'],['dersler','Dersler','M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 1 2 2 0 0 0-2-1H4zm2 2v11h4l1 .2V7a1 1 0 0 0-1-1zm12 0h-4a1 1 0 0 0-1 1v10.2l1-.2h4z'],['kartlar','Kartlar','M3 6h14v12H3zm4-3h14v12h-2V5H7z'],['konus','Konuş','M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-5 4V4a1 1 0 0 1 1-1z'],['asistan','Asistan','M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2zM19 15l1 2.5 2.5 1-2.5 1L19 22l-1-2.5-2.5-1 2.5-1z']];
-const NAVOF={konu:'dersler',ders:'dersler',gramer:'dersler',gunit:'dersler',seviye:'dersler',ilerleme:'home',oyun:'kartlar',soyun:'konus',mikrofon:'home',ezber:'konus',kilit:'kartlar'};
+const NAVOF={konu:'dersler',ders:'dersler',gramer:'dersler',gunit:'dersler',seviye:'dersler',ilerleme:'home',oyun:'kartlar',soyun:'konus',mikrofon:'home',ezber:'konus',kilit:'kartlar',yenilik:'home'};
 function streak(){let n=0;const d=new Date();if(!S.days[dkey(d)])d.setDate(d.getDate()-1);while(S.days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
 function renderBar(){const td=S.days[today()]||0;$('#badges').innerHTML=`<span class="badge">Bugün ${Math.min(td,GOAL)}/${GOAL}</span><span class="badge">${streak()} gün</span>`;
   const cur=NAVOF[P.view]||P.view;$('#nav').innerHTML=NAV.map(n=>`<button class="nb" data-view="${n[0]}" aria-current="${cur===n[0]}"><span>${SVG(n[2])}</span>${n[1]}</button>`).join('')}
@@ -387,7 +387,7 @@ VIEWS.home=()=>{const td=S.days[today()]||0;const dl=due().length;const [nt,nu]=
   const lvl=S.cnt.level?LEVELS[S.cnt.level-1]:null;
   $('#main').innerHTML=`<div class="wrap pad sec">
   <div class="sign"><h1>Alltagsdeutsch</h1><p>Konuşarak gündelik ve resmî Almanca</p><small>${T.length} konu · ${T.reduce((a,t)=>a+t.dialogs.length,0)} diyalog · ${all.filter(x=>x.kind==='v').length} kelime · ${G.grammar.length} gramer ünitesi</small></div>
-  ${micBanner()}
+  ${newsBanner()}${micBanner()}
   <div class="box"><h2>Bugünkü planın</h2><div class="goal"><span>Günlük hedef: ${GOAL} alıştırma</span><b>${Math.min(td,GOAL)}/${GOAL}</b></div><div class="prog"><i style="width:${Math.min(100,td/GOAL*100)}%"></i></div>
   <div class="plan">
    <button class="pl ${dl?'':'ok'}" data-view="kartlar"><span class="n">1</span><span><b>Kart tekrarı</b><span>${dl?dl+' kartın tekrar zamanı geldi':'Bugün tekrar edilecek kart yok, yeni kart ekleyebilirsin'}</span></span><span class="go">›</span></button>
@@ -398,6 +398,7 @@ VIEWS.home=()=>{const td=S.days[today()]||0;const dl=due().length;const [nt,nu]=
   <button class="pl" data-view="ezber" style="margin-top:8px;width:100%;border-color:var(--sign)"><span class="n">✎</span><span><b>Ezber cümleler</b><span>Diyalog cümlelerini 5 basamakta ezberle</span></span><span class="go">›</span></button>
   <div class="stats"><div class="stat"><b>${ln}</b><span>öğe öğrenildi</span></div><div class="stat"><b>${Object.keys(S.srs).length}</b><span>kart destende</span></div><div class="stat"><b>${S.cnt.spoken||0}</b><span>sesli cevap</span></div><div class="stat"><b>${lvl||'?'}</b><span>seviyen</span></div></div>
   <div class="acts"><button class="btn" data-view="seviye">${lvl?'Seviye testini tekrarla':'Seviye testine gir (24 soru)'}</button><button class="btn" data-view="ilerleme">İlerlemeni gör</button><button class="btn" data-view="oyun">Artikel oyunu</button><button class="btn" data-view="mikrofon">Mikrofon testi</button></div>
+  <div class="acts one"><button class="btn s" data-view="yenilik">Yenilikler ve isteklerin</button></div>
   <h2 class="h">Son çalıştığın konu</h2>${topicCard(topic())}
   </div>`};
 function topicCard(t){const [a,b]=tProg(t);return `<button class="tc" data-topic="${t.k}"><span class="arrow">${esc(t.n)}</span><span class="d">${esc(t.intro)}</span><span class="prog"><i style="width:${pct(a,b)}%"></i></span><span class="m"><span>${t.dialogs.length} diyalog · ${t.vocab.length} kelime · ${t.scen.length} senaryo</span><span>%${pct(a,b)}</span></span></button>`}
@@ -888,6 +889,29 @@ VIEWS.kilit=()=>{const M=$('#main');
   on('lk-make',lkMake);on('lk-zip',lkZip);
   on('lk-one',async()=>{const im=LK.imgs[0];const st=$('#lk-st');try{await lkSave(im.name,await lkBlob(im.cv));st.textContent='Kaydedildi.'}catch(e){st.textContent='Kaydedilemedi'+(e&&e.code?' ('+e.code+')':'')}})};
 
+/* ---------- what's new + request status ---------- */
+const CHANGES=[
+ ['2026-12-06','Yenilikler listesi ve istek durumu: gönderdiğin isteklerin yapılıp yapılmadığını burada görürsün.','Yapılıp yapılmadığını nasıl'],
+ ['2026-12-06','Kilit ekranı kelimeleri: Kartlar › Kilit ekranı kelimeleri. Kartlarından telefon duvar kağıdı oluşturur.','Telefona ekran kilidi'],
+ ['2026-12-05','Asistan, uygulama değişikliği isteklerini tek dokunuşla Claude Code’a gönderir.','Gönderdiğim istekleri önceden'],
+ ['2026-12-05','Kartlar: konu seçimi (birden fazla) ve kelime/cümle kartı ekleme.','Tekrar kartlarında sadece'],
+ ['2026-12-05','İlerlemeyi aktar: claude.ai ve GitHub sürümleri arasında ilerleme taşıma (İlerlemen ekranında).',''],
+ ['2026-12-05','Ezber cümleler: diyalog cümlelerini 5 basamakta ezberleme.',''],
+ ['2026-12-05','Konuşma oyunları: Cevap yarışı, Sesli artikel, Tekerleme, Açıkla bakalım.',''],
+ ['2026-12-05','Mikrofon testi ve klavye mikrofonuyla puanlama.','']];
+const NEWSKEY=CHANGES[0][0]+CHANGES[0][1].slice(0,20);
+let REQS=[];try{REQS=JSON.parse(localStorage.getItem('ad3-req')||'[]')}catch(e){}
+function reqAdd(text){REQS.unshift({t:Date.now(),text:String(text).slice(0,400)});REQS=REQS.slice(0,30);try{localStorage.setItem('ad3-req',JSON.stringify(REQS))}catch(e){}}
+const reqDone=text=>CHANGES.find(c=>c[2]&&String(text).toLowerCase().replace(/\s+/g,' ').includes(c[2].toLowerCase()));
+function newsSeen(){try{return localStorage.getItem('ad3-news')===NEWSKEY}catch(e){return true}}
+function newsMark(){try{localStorage.setItem('ad3-news',NEWSKEY)}catch(e){}}
+const newsBanner=()=>newsSeen()?'':`<div class="banner" style="border-color:var(--ok,#1a7f37)"><b>Uygulama güncellendi</b>${esc(CHANGES[0][1])}<div class="acts" style="margin-top:8px"><button class="btn s" data-view="yenilik">Tüm yenilikler</button><button class="btn s" id="news-ok">Tamam</button></div></div>`;
+VIEWS.yenilik=()=>{newsMark();const fmt=d=>new Date(d).toLocaleDateString('tr-TR',{day:'numeric',month:'long'});
+  $('#main').innerHTML=`<div class="wrap pad sec"><button class="back" data-view="home">‹ Ana sayfa</button><h2 class="h" style="margin-top:4px">Yenilikler ve isteklerin</h2>
+  <h3>Gönderdiğin istekler</h3>${REQS.length?`<div class="list">${REQS.map(r=>{const d=reqDone(r.text);return `<div class="it"><span style="font-size:20px">${d?'✅':'⏳'}</span><div><div class="g">${esc(r.text)}</div><div class="t">${fmt(r.t)} · ${d?'Yapıldı: '+esc(d[1]):'Bekliyor. Claude Code oturumu açıksa genelde birkaç dakika içinde yapılır.'}</div></div><span></span></div>`}).join('')}</div>`:'<p class="note">Bu cihazdan henüz istek gönderilmedi.</p>'}
+  <p class="note">İsteklerin yanında ✅ görünüyorsa yapılmıştır. Claude'un cevabını claude.ai'de sayfanın yorumlar panelinde de görebilirsin. Yeni bir şey yapıldığında ana sayfada “Uygulama güncellendi” kutusu çıkar.</p>
+  <h3>Son yenilikler</h3><ul class="log">${CHANGES.map(c=>`<li><b>${fmt(c[0])}</b> · ${esc(c[1])}</li>`).join('')}</ul></div>`};
+
 /* ---------- speaking games ---------- */
 let SG=null;
 const TWIST=[
@@ -1119,7 +1143,7 @@ VIEWS.asistan=()=>{const M=$('#main');const t=topic();
   <div class="composer" id="as-comp"><div class="comp">${dict?`<button class="bigmic ${listening?'live':''}" id="as-mic" aria-label="Sesle yaz">${MIC}</button>`:''}<textarea id="as-in" rows="2" placeholder="Bir şey sor ya da içerik iste…" ${asBusy||!sample?'disabled':''} style="${dict?'':'grid-column:1/-1'}"></textarea></div><div class="live" id="live"></div>
   <div class="acts">${asBusy?'<button class="btn" id="as-stop">Durdur</button>':`<button class="btn y" id="as-send" ${sample?'':'disabled'}>Gönder</button>`}${AS.length&&!asBusy?'<button class="btn" id="as-clear">Sohbeti temizle</button>':''}</div></div>
   <details class="set" id="dev"><summary>Uygulamada değişiklik iste (Claude Code’a)</summary><p class="note" style="margin-top:0">Yeni bir özellik, tasarım değişikliği ya da hata bildirimi yaz. İsteğin bu uygulamayı yapan Claude Code oturumuna yorum olarak gider; uygulama güncellenince aynı linkte görürsün.</p>
-   <textarea class="inp" id="dev-in" rows="3" style="min-height:90px;padding:10px 12px" placeholder="Örn: Kartlarda Almanca→Türkçe yönünde de soru sorulsun"></textarea><div class="acts one"><button class="btn k" id="dev-send">İsteği gönder</button></div><div id="dev-st" class="note"></div></details></div>`;
+   <textarea class="inp" id="dev-in" rows="3" style="min-height:90px;padding:10px 12px" placeholder="Örn: Kartlarda Almanca→Türkçe yönünde de soru sorulsun"></textarea><div class="acts one"><button class="btn k" id="dev-send">İsteği gönder</button></div><div id="dev-st" class="note"></div><div class="acts one"><button class="btn s" data-view="yenilik">İsteklerimin durumu</button></div></details></div>`;
   const inp=$('#as-in');const on=(i,f)=>{const b=$('#'+i);if(b)b.onclick=f};
   on('as-send',()=>{const v=inp.value.trim();if(v)asSend(v)});
   if(inp)inp.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&window.matchMedia('(pointer:fine)').matches){e.preventDefault();$('#as-send')&&$('#as-send').click()}};
@@ -1154,7 +1178,7 @@ async function devSend(pre,onOk){const v=pre||$('#dev-in').value.trim();const st
     let can='off';try{can=await comments.canSendToClaude()}catch(_){}
     if(can==='available'){await comments.sendToClaude({anchor,text});onOk&&onOk();st.textContent='Gönderildi. Claude cevabını bu sayfanın yorumlarında yazacak; değişiklik yapılırsa aynı linkte göreceksin.'}
     else{await comments.create({anchor,text});onOk&&onOk();st.textContent='Şu an bağlı bir Claude oturumu yok; isteğin sayfaya yorum olarak kaydedildi. Claude ile bir sonraki konuşmanda bu yorumu iletebilirsin.'}
-    if(!pre&&$('#dev-in'))$('#dev-in').value='';act(null,'Uygulama isteği gönderildi')}
+    reqAdd(v);if(!pre&&$('#dev-in'))$('#dev-in').value='';act(null,'Uygulama isteği gönderildi')}
   catch(e){const c=e&&e.code;st.textContent=c==='consent_required'?'Yorum izni verilmedi; isteğin gönderilmedi.':'Gönderilemedi ('+(c||'hata')+'). Tekrar dene.'}
   btn.disabled=false}
 
@@ -1196,6 +1220,7 @@ document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let b;
   if(b=c('[data-say]')){const x=IX[b.dataset.say];if(!x)return;act(x.id);say([{text:say1(x),voice:x.sp?voiceFor(x.sp,(x.t&&x.t.dialogs[x.u]||{}).sp):'buttery'}]);return}
   if(b=c('[data-word]')){say(b.dataset.word);return}
   if(b=c('[data-bk]')){const id=b.dataset.bk;if(S.srs[id]){srsDel(id);b.classList.remove('on');toast('Kartlardan çıkarıldı')}else{srsAdd(id);save();b.classList.add('on');toast('Kartlara eklendi')}return}
+  if(b=c('#news-ok')){newsMark();render();return}
   if(b=c('[data-mzset]')){const [tk,key]=b.dataset.mzset.split(':');mzStart(tk,key);return}
   if(b=c('[data-sg]')){go('soyun');sgStart(b.dataset.sg);sgAuto();return}
   if(b=c('[data-mzgo]')){const i=$('#mz-tx');const v=i?i.value.trim():'';if(!v){toast('Önce cümleyi söyle ya da yaz.');if(i)i.focus();return}if(MZCB)MZCB(v);return}
