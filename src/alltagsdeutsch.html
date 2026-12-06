@@ -236,6 +236,7 @@ details.set summary{cursor:pointer;color:var(--mute);font-weight:600;min-height:
 .txrow{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px;width:100%}.txrow .inp{margin:0;min-width:0}
 .tbar{height:6px;background:var(--line,#ddd);border-radius:3px;margin-top:10px;overflow:hidden}.tbar i{display:block;height:100%;width:100%;background:var(--sign)}
 .mzh b{color:var(--mute);letter-spacing:1px}.mzdots{display:flex;gap:4px;align-items:center}.mzdots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);display:block}.mzdots i.on{background:var(--sign);border-color:var(--signink)}.mzdots i.cur{background:var(--ink)}
+.lkgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.lkgrid img{width:100%;aspect-ratio:1080/2340;object-fit:cover;border-radius:10px;border:1.5px solid var(--line);display:block}
 </style>
 
 <header class="bar"><div class="wrap pad"><div class="top"><button class="mini" data-view="home">Alltagsdeutsch</button><button class="badges" data-view="ilerleme" id="badges" aria-label="İlerleme"></button></div><nav class="nav" id="nav"></nav></div></header>
@@ -360,7 +361,7 @@ const micBanner=()=>capsReady&&!dict?`<details class="banner"><summary><b style=
 
 /* ---------- shell ---------- */
 const NAV=[['home','Ana sayfa','M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z'],['dersler','Dersler','M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 1 2 2 0 0 0-2-1H4zm2 2v11h4l1 .2V7a1 1 0 0 0-1-1zm12 0h-4a1 1 0 0 0-1 1v10.2l1-.2h4z'],['kartlar','Kartlar','M3 6h14v12H3zm4-3h14v12h-2V5H7z'],['konus','Konuş','M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-5 4V4a1 1 0 0 1 1-1z'],['asistan','Asistan','M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2zM19 15l1 2.5 2.5 1-2.5 1L19 22l-1-2.5-2.5-1 2.5-1z']];
-const NAVOF={konu:'dersler',ders:'dersler',gramer:'dersler',gunit:'dersler',seviye:'dersler',ilerleme:'home',oyun:'kartlar',soyun:'konus',mikrofon:'home',ezber:'konus'};
+const NAVOF={konu:'dersler',ders:'dersler',gramer:'dersler',gunit:'dersler',seviye:'dersler',ilerleme:'home',oyun:'kartlar',soyun:'konus',mikrofon:'home',ezber:'konus',kilit:'kartlar'};
 function streak(){let n=0;const d=new Date();if(!S.days[dkey(d)])d.setDate(d.getDate()-1);while(S.days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
 function renderBar(){const td=S.days[today()]||0;$('#badges').innerHTML=`<span class="badge">Bugün ${Math.min(td,GOAL)}/${GOAL}</span><span class="badge">${streak()} gün</span>`;
   const cur=NAVOF[P.view]||P.view;$('#nav').innerHTML=NAV.map(n=>`<button class="nb" data-view="${n[0]}" aria-current="${cur===n[0]}"><span>${SVG(n[2])}</span>${n[1]}</button>`).join('')}
@@ -593,6 +594,7 @@ VIEWS.kartlar=()=>{const all=due();const d=all.filter(kIn);const sel=kSel();cons
   <div class="seg2" style="grid-template-columns:repeat(3,1fr)">${[['v','Kelime'],['c','Cümle'],['a','Karışık']].map(o=>`<button data-kn="${o[0]}" aria-pressed="${kind===o[0]}">${o[1]}</button>`).join('')}</div>
   <div class="acts"><button class="btn" id="k-new" ${fresh.length?'':'disabled'}>${fresh.length?Math.min(10,fresh.length)+' yeni kart ekle':'Eklenecek yeni kart kalmadı'}</button></div></div>
   <button class="pl" data-view="oyun" style="margin-top:12px;width:100%"><span class="n">!</span><span><b>Artikel yağmuru</b><span>Düşen kelimelere der, die, das ile cevap ver · rekorun ${S.cnt.artbest||0} puan</span></span><span class="go">›</span></button>
+  <button class="pl" data-view="kilit" style="margin-top:8px;width:100%"><span class="n">🔒</span><span><b>Kilit ekranı kelimeleri</b><span>Telefonu her açışında bir kelime gör: kartlarından duvar kağıdı oluştur</span></span><span class="go">›</span></button>
   <h3>Kutular${sel.length?' · seçili konular':''}</h3><div class="boxes">${boxes.map(b=>`<i style="height:${b/mx*100}%"></i>`).join('')}</div><div class="boxl">${boxes.map((b,i)=>`<span>${i===0?'yeni':IV[i]+' gün'}<br><b>${b}</b></span>`).join('')}</div>
   <p class="note">Kart eklemek için kelime ve cümlelerin yanındaki yer imi simgesine dokun. Sesli tekrarda zorlandığın cümleler de otomatik eklenir.</p></div>`;
   $$('[data-kt]').forEach(b=>b.onclick=()=>{const k=b.dataset.kt;let s2=kSel();if(k==='*')s2=[];else s2=s2.includes(k)?s2.filter(x=>x!==k):[...s2,k];P.kt=s2;prefs();VIEWS.kartlar()});
@@ -820,6 +822,66 @@ function mzEnd(){const e=EZ;const set=e.set;const left=set.ids.filter(id=>mzOf(i
   const on=(i,f)=>{const b=$('#'+i);if(b)b.onclick=f};
   on('mz-b2',()=>VIEWS.ezber());on('mz-list',()=>VIEWS.ezber());on('mz-more',()=>mzStart(tk,key));
   on('mz-rev',()=>{mzStart(tk,key)})}
+
+/* ---------- lock screen wallpapers ---------- */
+let LK={src:'due',n:15,dark:true,imgs:[],busy:false};
+try{Object.assign(LK,JSON.parse(localStorage.getItem('ad3-lk')||'{}'),{imgs:[],busy:false})}catch(e){}
+function lkPrefs(){try{localStorage.setItem('ad3-lk',JSON.stringify({src:LK.src,n:LK.n,dark:LK.dark}))}catch(e){}}
+function lkPool(){const voc=x=>x.kind==='v';let ids=[];
+  if(LK.src==='due')ids=Object.keys(S.srs).filter(id=>IX[id]&&voc(IX[id])).sort((a,b)=>S.srs[a][1]-S.srs[b][1]);
+  else if(LK.src==='hard')ids=Object.keys(S.srs).filter(id=>IX[id]&&voc(IX[id])&&S.srs[id][0]<=1);
+  else{const sel=(typeof kSel==='function'?kSel():[]);const ts=sel.length?sel.map(tById):[topic()];ids=ts.flatMap(t=>t.vocab.map((v,i)=>t.k+'.v'+i)).filter(id=>IX[id])}
+  if(ids.length<LK.n){const t=topic();ids=ids.concat(shuffle(t.vocab.map((v,i)=>t.k+'.v'+i).filter(id=>IX[id]&&!ids.includes(id))))}
+  return (LK.src==='due'?ids:shuffle(ids)).slice(0,LK.n)}
+function lkWrap(c,txt,maxW){const words=String(txt).split(' ');const lines=[];let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(c.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t}if(cur)lines.push(cur);return lines}
+function lkDraw(x,dark){const W=1080,H=2340;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const bg=dark?'#111214':'#f6f4ec',ink=dark?'#f4f4f4':'#141414',mute=dark?'#a9a9a9':'#5b5b5b';
+  const AC={der:'#2f6fd6',die:'#d6332f',das:'#1f9a4a',pl:'#d6332f'};const v=x.v;const art=v[0];const col=AC[art]||'#ffcc00';
+  c.fillStyle=bg;c.fillRect(0,0,W,H);
+  c.fillStyle=col;c.fillRect(0,H*0.40,W,14);
+  const pad=90;let y=H*0.40+150;
+  if(ART[art]){c.font='800 110px "Barlow Condensed",sans-serif';c.fillStyle=col;c.fillText(ART[art],pad,y);y+=40}
+  c.fillStyle=ink;let fs=190;c.font=`800 ${fs}px "Barlow Condensed",sans-serif`;while(c.measureText(v[1]).width>W-pad*2&&fs>90){fs-=8;c.font=`800 ${fs}px "Barlow Condensed",sans-serif`}
+  y+=fs*0.85;c.fillText(v[1],pad,y);
+  if(art){const pl=art==='pl'?'(çoğul)':(v[2]&&v[2]!=='–'&&v[2]!=='-'?'Çoğul: '+v[2]:'');if(pl){c.font='500 52px Barlow,sans-serif';c.fillStyle=mute;y+=80;c.fillText(pl,pad,y)}}
+  c.font='700 72px Barlow,sans-serif';c.fillStyle=ink;y+=120;for(const l of lkWrap(c,v[3],W-pad*2).slice(0,2)){c.fillText(l,pad,y);y+=88}
+  if(v[4]){y+=50;c.font='500 50px Barlow,sans-serif';c.fillStyle=ink;const L=lkWrap(c,v[4],W-pad*2-40).slice(0,4);const y0=y-48;for(const l of L){c.fillText(l,pad+40,y);y+=66}
+    c.font='400 42px Barlow,sans-serif';c.fillStyle=mute;for(const l of lkWrap(c,v[5]||'',W-pad*2-40).slice(0,3)){c.fillText(l,pad+40,y);y+=56}c.fillStyle=col;c.fillRect(pad,y0,8,y-y0-20)}
+  c.font='600 36px Barlow,sans-serif';c.fillStyle=mute;c.fillText('Alltagsdeutsch · '+(x.t?x.t.n:''),pad,H-150);
+  return cv}
+function lkBlob(cv){return new Promise(r=>cv.toBlob(r,'image/png'))}
+async function lkMake(){if(LK.busy)return;LK.busy=true;VIEWS.kilit();
+  try{await Promise.all(['800 190px "Barlow Condensed"','500 50px Barlow','700 72px Barlow'].map(f=>document.fonts.load(f).catch(()=>{})))}catch(e){}
+  const ids=lkPool();LK.imgs=ids.map(id=>{const x=IX[id];const cv=lkDraw(x,LK.dark);return {id,name:'alltagsdeutsch-'+(x.v[1]||id).replace(/[^\p{L}\p{N}]+/gu,'-').toLowerCase()+'.png',url:cv.toDataURL('image/png'),cv}});
+  LK.busy=false;bump('lockgen');save();if(P.view==='kilit')VIEWS.kilit()}
+let DLS=null;
+async function lkSave(name,blob){if(DLS){await DLS.save({filename:name,data:blob});return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+function lkJSZip(){return window.JSZip?Promise.resolve(window.JSZip):new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=()=>res(window.JSZip);s.onerror=rej;document.head.appendChild(s)})}
+async function lkZip(){const st=$('#lk-st');try{st.textContent='Hazırlanıyor…';const JSZip=await lkJSZip();const z=new JSZip();
+  for(const im of LK.imgs)z.file(im.name,await lkBlob(im.cv));const blob=await z.generateAsync({type:'blob'});
+  await lkSave('alltagsdeutsch-kilit-ekrani.zip',blob);st.textContent='İndirildi. Dosyalar uygulamasında ZIP\'i aç ve resimleri çıkar.'}
+  catch(e){const c=e&&e.code;st.textContent=c==='declined'?'İndirme iptal edildi.':c==='host_unavailable'?'Bu uygulama dosya kaydedemiyor; sayfayı Chrome\'da aç.':'İndirilemedi'+(c?' ('+c+')':'')+'. Resimlere uzun basıp tek tek kaydedebilirsin.'}}
+VIEWS.kilit=()=>{const M=$('#main');
+  M.innerHTML=`<div class="wrap pad sec"><button class="back" data-view="kartlar">‹ Kartlar</button><h2 class="h" style="margin-top:4px">Kilit ekranı kelimeleri</h2>
+  <p style="margin-top:4px">Telefonunu her açışında bir kelime görmek için kelimeleri <b>kilit ekranı duvar kağıdı</b> olarak hazırla. Saatin altında kalan boşluğa artikeli renkli kelime, Türkçesi ve örnek cümle yazılır.</p>
+  <h3>Hangi kelimeler</h3><div class="seg2" style="grid-template-columns:repeat(3,1fr)">${[['due','Sıradaki kartlarım'],['hard','Zorlandıklarım'],['topic','Seçili konular']].map(o=>`<button data-lksrc="${o[0]}" aria-pressed="${LK.src===o[0]}">${o[1]}</button>`).join('')}</div>
+  <h3>Kaç resim</h3><div class="seg2" style="grid-template-columns:repeat(3,1fr)">${[10,15,20].map(n=>`<button data-lkn="${n}" aria-pressed="${LK.n===n}">${n}</button>`).join('')}</div>
+  <h3>Görünüm</h3><div class="seg2">${[[1,'Koyu'],[0,'Açık']].map(o=>`<button data-lkd="${o[0]}" aria-pressed="${LK.dark===!!o[0]}">${o[1]}</button>`).join('')}</div>
+  <div class="acts one"><button class="btn y" id="lk-make" ${LK.busy?'disabled':''}>${LK.busy?'Hazırlanıyor…':LK.imgs.length?'Yeniden oluştur':'Duvar kağıtlarını oluştur'}</button></div>
+  ${LK.imgs.length?`<h3>${LK.imgs.length} duvar kağıdı</h3><p class="note" style="margin-top:0">Bir resme uzun basıp “Resmi kaydet” diyebilir ya da hepsini tek dosyada indirebilirsin.</p>
+   <div class="lkgrid">${LK.imgs.map((im,i)=>`<img src="${im.url}" alt="${esc(IX[im.id].v[1])}" data-lki="${i}">`).join('')}</div>
+   <div class="acts"><button class="btn y" id="lk-zip">Hepsini indir (ZIP)</button><button class="btn" id="lk-one">İlkini indir (PNG)</button></div><div class="note" id="lk-st"></div>`:''}
+  <details class="banner" style="margin-top:14px" open><summary><b style="display:inline">Telefonda nasıl ayarlanır?</b></summary>
+   <p><b>Samsung:</b> Ayarlar › Kilit ekranı (veya Duvar kağıdı) › Kilit ekranı duvar kağıdı › Galeri › birden fazla resim seç. Ekran her açıldığında sıradaki resim gelir.</p>
+   <p><b>Diğer Android telefonlar:</b> Bazı telefonlarda kilit ekranı için “duvar kağıdı döngüsü / slayt” seçeneği var. Yoksa Play Store'dan bir duvar kağıdı değiştirici uygulama kur ve “ekran açılınca değiştir” seçeneğiyle bu resimlerin klasörünü seç.</p>
+   <p class="note">Bir web uygulaması kilit ekranını kendisi değiştiremez; bu yüzden resimleri bir kez telefona kaydedip duvar kağıdı olarak seçmen gerekiyor. Yeni kelimeler için ara sıra yeniden oluştur.</p></details></div>`;
+  $$('[data-lksrc]').forEach(b=>b.onclick=()=>{LK.src=b.dataset.lksrc;LK.imgs=[];lkPrefs();VIEWS.kilit()});
+  $$('[data-lkn]').forEach(b=>b.onclick=()=>{LK.n=+b.dataset.lkn;LK.imgs=[];lkPrefs();VIEWS.kilit()});
+  $$('[data-lkd]').forEach(b=>b.onclick=()=>{LK.dark=b.dataset.lkd==='1';LK.imgs=[];lkPrefs();VIEWS.kilit()});
+  const on=(i,f)=>{const b=$('#'+i);if(b)b.onclick=f};
+  on('lk-make',lkMake);on('lk-zip',lkZip);
+  on('lk-one',async()=>{const im=LK.imgs[0];const st=$('#lk-st');try{await lkSave(im.name,await lkBlob(im.cv));st.textContent='Kaydedildi.'}catch(e){st.textContent='Kaydedilemedi'+(e&&e.code?' ('+e.code+')':'')}})};
 
 /* ---------- speaking games ---------- */
 let SG=null;
@@ -1154,6 +1216,7 @@ Promise.all([fetch('content.json').then(r=>r.json()),fetch('grammar.json').then(
   const pD=c.use('dictation').then(x=>{CDICT=x;if(x)dict=wireDict(x)}).catch(()=>{});
   const pS=c.use('sample').then(x=>{if(x)sample=x}).catch(()=>{});
   c.use('comments').then(x=>{if(x)comments=x}).catch(()=>{});
+  c.use('downloads').then(x=>{if(x)DLS=x}).catch(()=>{});
   Promise.all([pT,pD,pS]).then(()=>{if(!dict){const w=webDict();if(w)dict=wireDict(w)}capsReady=true;if(P.view!=='kartlar'||!KS)render()});
   try{const [db,user]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
     const ref=db.doc('data/users/'+id+'/progress');
