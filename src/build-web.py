@@ -17,8 +17,8 @@ rep('Konuşma partneri bu görünümde kullanılamıyor. Bu sayfayı telefonunda
     'Konuşma partneri ' + AI + ': <a href="${APPURL}">çevrimiçi sürümü aç</a>.')
 rep('Asistan bu görünümde kapalı', 'Asistan ' + AI)
 rep('İstek gönderme bu görünümde kullanılamıyor. Sayfayı Chrome ile aç.', 'İstek gönderme yalnızca çevrimiçi sürümde çalışır.')
-rep("const ASOFF='Gönder kapalı: yapay zekâ bu görünümde açılmadı. Sayfayı hesabın açıkken Chrome’da aç.';",
-    "const ASOFF='Gönder kapalı: bu GitHub sürümünde yapay zekâ yok. Asistanı kullanmak için <a href=\"'+APPURL+'\">çevrimiçi sürümü aç</a>.';")
+rep("const ASOFF='Gönderilemedi: asistana şu an bağlanılamıyor. Sayfayı hesabın açıkken Chrome’da aç.';",
+    "const ASOFF='Gönderilemedi: bu GitHub sürümünde asistan bağlantısı yok. Asistan için <a href=\"'+APPURL+'\">çevrimiçi sürümü aç</a>.';")
 # mic banner for the standalone copy
 i = s.index('const micBanner='); j = s.index('\n', i)
 s = s[:i] + ("const micBanner=()=>capsReady&&!dict?`<details class=\"banner\"><summary><b style=\"display:inline\">Mikrofon yok</b> · ne yapmalı?</summary>"

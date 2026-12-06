@@ -890,7 +890,7 @@ VIEWS.kilit=()=>{const M=$('#main');
   on('lk-one',async()=>{const im=LK.imgs[0];const st=$('#lk-st');try{await lkSave(im.name,await lkBlob(im.cv));st.textContent='Kaydedildi.'}catch(e){st.textContent='Kaydedilemedi'+(e&&e.code?' ('+e.code+')':'')}})};
 
 /* ---------- what's new + request status ---------- */
-const ASOFF='Gönder kapalı: bu GitHub sürümünde yapay zekâ yok. Asistanı kullanmak için <a href="'+APPURL+'">çevrimiçi sürümü aç</a>.';
+const ASOFF='Gönderilemedi: bu GitHub sürümünde asistan bağlantısı yok. Asistan için <a href="'+APPURL+'">çevrimiçi sürümü aç</a>.';
 const CHANGES=[];
 const NEWSKEY=CHANGES.length?CHANGES[0][0]+CHANGES[0][1].slice(0,20):'';
 let REQS=[];try{REQS=JSON.parse(localStorage.getItem('ad3-req')||'[]')}catch(e){}
@@ -1133,16 +1133,17 @@ VIEWS.asistan=()=>{const M=$('#main');const t=topic();
   ${AS.map(m=>m.role==='user'?`<div class="msg u">${esc(m.text)}</div>`:`<div class="msg p as">${mdLite(m.text)}${m.added?`<div class="mrow"><button class="btn s y" data-topic="my">Eklenenleri aç</button></div>`:''}${m.dev?`<div class="banner" style="margin-top:8px"><b>Uygulama isteği</b>${esc(m.dev)}<div class="acts one" style="margin-top:8px">${m.devSent?'<span class="note">Gönderildi ✓</span>':`<button class="btn s y" data-devreq="${AS.indexOf(m)}">İsteği gönder</button>`}</div></div>`:''}</div>`).join('')}
   ${asBusy?'<div class="msg p as" id="as-live"><span class="typing">Düşünüyor…</span></div>':''}</div>
   ${AS.length?'':`<div class="chipsrow">${CHIPS.map(c=>`<button class="chip2" data-chip="${esc(c)}">${esc(c)}</button>`).join('')}</div>`}
-  <div class="composer" id="as-comp"><div class="comp">${dict?`<button class="bigmic ${listening?'live':''}" id="as-mic" aria-label="Sesle yaz">${MIC}</button>`:''}<textarea id="as-in" rows="2" placeholder="Bir şey sor ya da içerik iste…" ${asBusy||!sample?'disabled':''} style="${dict?'':'grid-column:1/-1'}"></textarea></div><div class="live" id="live"></div>
-  <div class="acts">${asBusy?'<button class="btn" id="as-stop">Durdur</button>':`<button class="btn y" id="as-send" ${sample?'':'disabled'}>Gönder</button>`}${!sample&&!asBusy?`<span class="note" id="as-why" style="align-self:center;margin:0">${capsReady?ASOFF:'Yükleniyor…'}</span>`:''}${AS.length&&!asBusy?'<button class="btn" id="as-clear">Sohbeti temizle</button>':''}</div></div>
+  <div class="composer" id="as-comp"><div class="comp">${dict?`<button class="bigmic ${listening?'live':''}" id="as-mic" aria-label="Sesle yaz">${MIC}</button>`:''}<textarea id="as-in" rows="2" placeholder="Bir şey sor ya da içerik iste…" ${asBusy?'disabled':''} style="${dict?'':'grid-column:1/-1'}"></textarea></div><div class="live" id="live"></div>
+  <div class="acts">${asBusy?'<button class="btn" id="as-stop">Durdur</button>':`<button class="btn y" id="as-send" disabled>Gönder</button>`}${AS.length&&!asBusy?'<button class="btn" id="as-clear">Sohbeti temizle</button>':''}</div><div class="note" id="as-why" role="status"></div></div>
   <details class="set" id="dev"><summary>Uygulamada değişiklik iste</summary><p class="note" style="margin-top:0">Yeni bir özellik, tasarım değişikliği ya da hata bildirimi yaz. İsteğin doğrudan uygulamaya iletilir; uygulama güncellenince aynı linkte görürsün.</p>
    <textarea class="inp" id="dev-in" rows="3" style="min-height:90px;padding:10px 12px" placeholder="Örn: Kartlarda Almanca→Türkçe yönünde de soru sorulsun"></textarea><div class="acts one"><button class="btn k" id="dev-send">İsteği gönder</button></div><div id="dev-st" class="note"></div><div class="acts one"><button class="btn s" data-view="yenilik">İsteklerimin durumu</button></div></details></div>`;
   const inp=$('#as-in');const on=(i,f)=>{const b=$('#'+i);if(b)b.onclick=f};
+  const sb=$('#as-send');const upd=()=>{if(sb)sb.disabled=!inp||!inp.value.trim()};if(inp)inp.oninput=upd;upd();
   on('as-send',()=>{const v=inp.value.trim();if(v)asSend(v)});
   if(inp)inp.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&window.matchMedia('(pointer:fine)').matches){e.preventDefault();$('#as-send')&&$('#as-send').click()}};
   on('as-stop',()=>{asCtl&&asCtl.abort()});
   on('as-clear',()=>{AS=[];asSave();VIEWS.asistan()});
-  on('as-mic',()=>listen(txt=>{if(txt.trim()){const i=$('#as-in');if(i){i.value=(i.value+' '+txt).trim();i.focus()}}},'tr'));
+  on('as-mic',()=>listen(txt=>{if(txt.trim()){const i=$('#as-in');if(i){i.value=(i.value+' '+txt).trim();i.focus();upd()}}},'tr'));
   $$('[data-chip]').forEach(b=>b.onclick=()=>asSend(b.dataset.chip));
   on('dev-send',()=>devSend());
   $$('[data-devreq]').forEach(b=>b.onclick=()=>{const m=AS[+b.dataset.devreq];if(!m||!m.dev)return;b.disabled=true;b.textContent='Gönderiliyor…';devSend(m.dev,()=>{m.devSent=1;asSave();if(P.view==='asistan')VIEWS.asistan()}).finally(()=>{if(!m.devSent){b.disabled=false;b.textContent='İsteği gönder'}})});
@@ -1153,7 +1154,7 @@ function asContext(){const t=topic();const weak=Object.values(IX).filter(x=>(x.g
   return `Sen “Alltagsdeutsch” adlı Almanca konuşma uygulamasının içindeki öğretmen asistanısın. Kullanıcı Türk, Almanya'da yaşıyor, bir BT bölümünde çalışıyor, çocukları var (Emir 9, Elif 3), B2 sertifikası var ama konuşurken zorlanıyor. Seviye testine göre: ${lvl}.
 Uygulamadaki konular: ${T.filter(x=>x.k!=='my').map(x=>x.n).join(', ')}. Şu an açık konu: ${t.n}. Tekrar zamanı gelen kart sayısı: ${dueN}. Zorlandığı cümleler: ${weak.join(' | ')||'henüz yok'}.
 Kurallar: Türkçe, kısa ve net cevap ver (en fazla ~150 kelime), Almanca örnek cümleleri «…» içine yaz (uygulama onları sesli okutur). Kullanıcı yeni içerik isterse (diyalog, kelime, cümle, senaryo) ilgili aracı çağırarak içeriği gerçekten ekle; önce sorma, makul varsayımlarla üret, sonra ne eklediğini bir cümleyle söyle ve “Benim derslerim” konusunda bulabileceğini belirt. Almancan kusursuz ve Almanya'da gerçekten kullanılan dilde olsun. Hukuki bilgilerde emin değilsen bunu söyle. Uygulamanın kendisinde (tasarım/özellik/hata) değişiklik isterse request_app_change aracını çağır: isteği kısa ve net Türkçe yaz. Sonra kullanıcıya, mesajın altındaki “İsteği gönder” düğmesine dokununca isteğinin iletileceğini ve uygulamaya işleneceğini söyle. Cevaplarında “Claude”, “Claude Code” ya da “geliştirici” kelimelerini hiç kullanma; kendinden “asistan” diye bahset.`}
-async function asSend(text){if(!sample||asBusy)return;AS.push({role:'user',text:str(text,2000)});asBusy=true;asSave();VIEWS.asistan();act(null);
+async function asSend(text){if(asBusy)return;if(!sample){const w=$('#as-why');const m=capsReady?ASOFF:'Asistan henüz hazır değil, birkaç saniye sonra tekrar dene.';if(w)w.innerHTML=m;else toast(m.replace(/<[^>]+>/g,''));return}AS.push({role:'user',text:str(text,2000)});asBusy=true;asSave();VIEWS.asistan();act(null);
   const msgs=AS.slice(-16).map(m=>({role:m.role,content:m.text}));while(msgs.length&&msgs[0].role!=='user')msgs.shift();msgs[0]={role:'user',content:asContext()+'\n\n---\n\n'+msgs[0].content};
   asCtl=new AbortController();let added=false;asDevReq='';
   const tools=ATOOLS().map(tl=>({...tl,execute:inp=>{const r=tl.execute(inp);if(tl.name!=='request_app_change')added=true;return r}}));
