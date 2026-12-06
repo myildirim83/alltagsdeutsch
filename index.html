@@ -259,7 +259,7 @@ const toks=g=>String(g).split(' ').map(t=>{const i=t.indexOf('|');return i<0?[t,
 const plain=g=>toks(g).map(t=>t[0]).join(' ');
 const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>dkey(new Date());
-const APPVER=25;
+const APPVER=26;
 const ART={der:'der',die:'die',das:'das',pl:'die'};
 const vText=v=>(ART[v[0]]?ART[v[0]]+' ':'')+v[1];
 const say1=x=>x.kind==='v'?vText(x.v):plain(x.g);
@@ -318,12 +318,12 @@ function stepDone(key){if(!S.steps[key]){S.steps[key]=1;save()}}
 let tts=null,dict=null,sample=null,capsReady=false,speaking=false,stopGen=0,shadow=false;
 const VOICES=['buttery','airy','rounded'];
 const voiceFor=(sp,spmap)=>sp==='S'?'glassy':VOICES[Math.max(0,Object.keys(spmap||{}).indexOf(sp))%3];
-let deVoice=null;
-function pickVoice(){try{const vs=speechSynthesis.getVoices();deVoice=vs.find(v=>/^de/i.test(v.lang))||null}catch(e){}}
+let deVoice=null,trVoice=null,voicesN=0;
+function pickVoice(){try{const vs=speechSynthesis.getVoices();voicesN=vs.length;deVoice=vs.find(v=>/^de/i.test(v.lang))||null;trVoice=vs.find(v=>/^tr/i.test(v.lang))||null;if(P.view==='dinle')dlWarn()}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-function webSay(lines,rate){return new Promise((res,rej)=>{try{speechSynthesis.cancel();lines.forEach((l,i)=>{const u=new SpeechSynthesisUtterance(l.text);u.lang='de-DE';if(deVoice)u.voice=deVoice;u.rate=rate;u.pitch=l.voice==='glassy'?1.15:l.voice==='airy'?0.85:1;if(i===lines.length-1){u.onend=res;u.onerror=res}speechSynthesis.speak(u)})}catch(e){rej(e)}})}
+function webSay(lines,rate){return new Promise((res,rej)=>{try{speechSynthesis.cancel();lines.forEach((l,i)=>{const u=new SpeechSynthesisUtterance(l.text);const tr=l.lang==='tr';u.lang=tr?'tr-TR':'de-DE';const vv=tr?trVoice:deVoice;if(vv)u.voice=vv;u.rate=rate;u.pitch=l.voice==='glassy'?1.15:l.voice==='airy'?0.85:1;if(i===lines.length-1){u.onend=res;u.onerror=res}speechSynthesis.speak(u)})}catch(e){rej(e)}})}
 async function say(lines,onDone,rate){if(typeof lines==='string')lines=[{text:lines}];const gen=++stopGen;const r=rate||P.rate;speaking=true;updSpeak();
-  try{if(tts)await tts.speak(lines.map(l=>({text:l.text,voice:l.voice||'buttery',language:'de'})),{rate:r,language:'de'});else await webSay(lines,r)}
+  try{if(tts)await tts.speak(lines.map(l=>({text:l.text,voice:l.voice||'buttery',language:l.lang==='tr'?'tr':'de'})),{rate:r});else await webSay(lines,r)}
   catch(e){const c=e&&e.code;if(c==='not_granted'||c==='unavailable'){tts=null;try{await webSay(lines,r)}catch(_){}}else if(c==='rate_limited')toast('Ses servisi kısa bir mola istiyor.')}
   if(gen===stopGen){speaking=false;updSpeak();onDone&&onDone()}}
 function stopSpeak(){stopGen++;try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}speaking=false;shadow=false;updSpeak()}
@@ -854,7 +854,7 @@ function dlPool(){const o=dlP();if(o.dls==='daily'){const d=daily().s;const rest
 function dlBuild(){const pool=dlPool().filter(id=>mzOf(id)<5);DL.list=pool.slice(0,5);DL.i=0;DL.rep=0}
 function dlRefill(){const pool=dlPool().filter(id=>mzOf(id)<5&&!DL.list.includes(id));if(pool.length)DL.list.push(pool[0])}
 const dlSleep=ms=>new Promise(r=>setTimeout(r,ms));
-function dlSay(text,rate,tr){return new Promise(res=>{if(tr){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='tr-TR';const v=speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang));if(v)u.voice=v;u.rate=1;u.onend=res;u.onerror=res;speechSynthesis.speak(u);setTimeout(res,Math.max(5000,text.length*110+3000))}catch(e){res()}}else say([{text}],res,rate)})}
+function dlSay(text,rate,tr){return new Promise(res=>say([{text,lang:tr?'tr':'de'}],res,tr?1:rate))}
 async function dlLoop(){const g=++DL.gen;const alive=()=>DL.on&&g===DL.gen;
   while(alive()){if(!DL.list.length){DL.on=false;dlUI();toast('Bu listedeki bütün cümleler ezberlendi 🎉');return}
     if(DL.i>=DL.list.length)DL.i=0;const x=IX[DL.list[DL.i]];const o=dlP();dlUI();
@@ -869,6 +869,8 @@ function dlJump(d){const was=DL.on;DL.gen++;stopSpeak();DL.rep=0;DL.i=(DL.i+d+DL
 function dlDone(){const id=DL.list[DL.i];if(!id)return;S.steps['mz:'+id]=5;S.cnt.mzpts=(S.cnt.mzpts||0)+5;save();act(id,'Sesli ezber');
   DL.list.splice(DL.i,1);dlRefill();if(DL.i>=DL.list.length)DL.i=0;DL.rep=0;toast('Ezberlendi ✓ Sıradaki cümle');
   const was=DL.on;DL.gen++;stopSpeak();if(was&&DL.list.length)dlLoop();else{DL.on=DL.on&&DL.list.length>0;dlUI()}}
+function dlWarn(){const w=$('#dl-warn');if(!w)return;const o=dlP();
+  w.innerHTML=(!tts&&o.dlTr&&voicesN&&!trVoice)?`<div class="banner" style="margin-top:10px"><b>Bu cihazda Türkçe ses yok</b>Türkçe cümleler yanlış aksanla okunabilir. Android’de: Ayarlar › Sistem › Diller › Metin okuma çıkışı › Google › ⚙ › Ses verilerini yükle › <b>Türkçe</b>. Sonra sayfayı yeniden aç. Ya da aşağıdan “Türkçesi de okunsun: Hayır” seç.</div>`:''}
 function dlUI(){const box=$('#dl-box');if(!box)return;const x=IX[DL.list[DL.i]];const o=dlP();
   box.innerHTML=x?`<div class="card" style="text-align:center;padding:22px 16px"><div class="note" style="margin:0 0 8px">Cümle ${DL.i+1}/${DL.list.length} · ${DL.on?(DL.phase==='tr'?'Türkçesi':DL.phase==='de'?'Dinle':DL.phase==='you'?'Şimdi sen söyle':'')+' · tekrar '+Math.min(DL.rep+1,o.dlRep)+'/'+o.dlRep:'Durdu'}</div>
     <div style="font-size:24px;font-weight:700;line-height:1.3">${esc(plain(x.g))}</div><div class="note" style="font-size:16px;margin-top:8px">${esc(x.tr)}</div>
@@ -880,7 +882,7 @@ VIEWS.dinle=()=>{const o=dlP();if(!DL.list.length||DL.src!==o.dls){DL.src=o.dls;
   $('#main').innerHTML=`<div class="wrap pad sec"><button class="back" data-view="oyunlar">‹ Oyunlar</button><h2 class="h" style="margin-top:4px">Sesli ezber</h2>
   <p class="note" style="margin-top:2px">Cümleler sırayla, durmadan okunur: önce Türkçesi, sonra yavaş ve normal hızda Almancası. Her okumadan sonra sana söylemen için boşluk bırakılır. Arabada başlatıp dinleyebilirsin; <b>sürerken ekrana bakma</b>.</p>
   <h3>Ne dinlensin?</h3><select class="inp" id="dl-src"><option value="daily" ${o.dls==='daily'?'selected':''}>Günün 5 ezber cümlesi</option>${ORDER.map(g=>`<optgroup label="${esc(g[0])}">${g[1].map(k=>tById(k)).filter(Boolean).map(t=>`<option value="${t.k}" ${t.k===o.dls?'selected':''}>${esc(t.n)}</option>`).join('')}</optgroup>`).join('')}</select>
-  <div id="dl-box" style="margin-top:12px"></div>
+  <div id="dl-warn"></div><div id="dl-box" style="margin-top:12px"></div>
   <div class="acts" style="grid-template-columns:1fr 2fr 1fr"><button class="btn" id="dl-prev" aria-label="Önceki">⏮</button><button class="btn y" id="dl-play">▶ Başlat</button><button class="btn" id="dl-next" aria-label="Sonraki">⏭</button></div>
   <div class="acts one"><button class="btn k" id="dl-done">✓ Ezberledim, sıradakine geç</button></div>
   <h3>Ayarlar</h3>
@@ -889,7 +891,7 @@ VIEWS.dinle=()=>{const o=dlP();if(!DL.list.length||DL.src!==o.dls){DL.src=o.dls;
   <div class="note" style="margin:10px 0 2px">Tekrar için bekleme</div><div class="seg2" style="grid-template-columns:repeat(3,1fr)">${opt('dlPause',0.6,'Kısa')}${opt('dlPause',1,'Orta')}${opt('dlPause',1.6,'Uzun')}</div>
   <h3>Liste</h3><div class="list" id="dl-list">${DL.list.map((id,i)=>`<div class="it"><span class="n" style="font-weight:700">${i+1}</span><div><div class="g">${esc(plain(IX[id].g))}</div><div class="t">${esc(IX[id].tr)}</div></div><span></span></div>`).join('')}</div>
   <p class="note">Ekran açık kalmalı; telefon kilitlenirse okuma durabilir. Uygulama ekranı açık tutmaya çalışır.</p></div>`;
-  dlUI();const on=(i,f)=>{const b=$('#'+i);if(b)b.onclick=f};
+  dlUI();dlWarn();const on=(i,f)=>{const b=$('#'+i);if(b)b.onclick=f};
   on('dl-play',()=>DL.on?dlStop():dlStart());on('dl-prev',()=>dlJump(-1));on('dl-next',()=>dlJump(1));on('dl-done',()=>{dlDone();VIEWS.dinle()});
   $('#dl-src').onchange=e=>{P.dls=e.target.value;prefs();VIEWS.dinle()};
   $$('[data-dlo]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.dlo.split(':');P[k]=v==='true'?true:v==='false'?false:+v;prefs();VIEWS.dinle()})};
