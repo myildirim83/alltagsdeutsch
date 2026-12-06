@@ -30,9 +30,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mini{background:var(--sign);color:var(--signink);font:800 20px/1 "Barlow Condensed",sans-serif;padding:7px 11px;border-radius:8px;box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 4px var(--signink);border:0}
 .badges{display:flex;gap:6px;font-size:13px;font-weight:600;border:0;background:none;padding:0}
 .badge{border:1.5px solid var(--line);border-radius:20px;padding:4px 9px;white-space:nowrap}
-.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding-bottom:6px}
-.nb{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;font-weight:600;color:var(--mute);padding:2px 0;min-height:48px}
-.nb span{width:50px;height:28px;border-radius:14px;display:grid;place-items:center}
+.nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding-bottom:6px}
+.nb{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;white-space:nowrap;font-weight:600;color:var(--mute);padding:2px 0;min-height:48px}
+.nb span{width:44px;height:28px;border-radius:14px;display:grid;place-items:center}
 .nb svg{width:21px;height:21px;fill:currentColor}
 .nb[aria-current=true]{color:var(--ink)}
 .nb[aria-current=true] span{background:var(--sign);color:var(--signink)}
@@ -365,8 +365,8 @@ function record(x,sc,how){S.best[x.id]=Math.max(S.best[x.id]||0,sc);bump('spoken
 const micBanner=()=>capsReady&&!dict?`<details class="banner"><summary><b style="display:inline">Mikrofon yok</b> · ne yapmalı?</summary>Bu tarayıcı konuşma tanımayı desteklemiyor ya da mikrofon izni kapalı. Android'de <b>Chrome</b> kullan; adres çubuğundaki kilit simgesi › İzinler › Mikrofon › İzin ver. O zamana kadar klavyenin 🎤 tuşuyla söyleyebilirsin.${micErr?'<br><small>(Hata kodu: '+esc(micErr)+')</small>':''}<div class="acts" style="margin-top:8px"><button class="btn s" data-view="mikrofon">Mikrofon testi</button></div></details>`:'';
 
 /* ---------- shell ---------- */
-const NAV=[['home','Ana sayfa','M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z'],['dersler','Dersler','M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 1 2 2 0 0 0-2-1H4zm2 2v11h4l1 .2V7a1 1 0 0 0-1-1zm12 0h-4a1 1 0 0 0-1 1v10.2l1-.2h4z'],['kartlar','Kartlar','M3 6h14v12H3zm4-3h14v12h-2V5H7z'],['konus','Konuş','M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-5 4V4a1 1 0 0 1 1-1z'],['asistan','Asistan','M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2zM19 15l1 2.5 2.5 1-2.5 1L19 22l-1-2.5-2.5-1 2.5-1z']];
-const NAVOF={konu:'dersler',ders:'dersler',gramer:'dersler',gunit:'dersler',seviye:'dersler',ilerleme:'home',oyun:'kartlar',soyun:'konus',mikrofon:'home',ezber:'konus',kilit:'kartlar',yenilik:'home'};
+const NAV=[['home','Ana sayfa','M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z'],['dersler','Dersler','M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 1 2 2 0 0 0-2-1H4zm2 2v11h4l1 .2V7a1 1 0 0 0-1-1zm12 0h-4a1 1 0 0 0-1 1v10.2l1-.2h4z'],['kartlar','Kartlar','M3 6h14v12H3zm4-3h14v12h-2V5H7z'],['konus','Konuş','M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-5 4V4a1 1 0 0 1 1-1z'],['oyunlar','Oyunlar','M7 6h10a5 5 0 0 1 5 5v2a5 5 0 0 1-9 3h-2a5 5 0 0 1-9-3v-2a5 5 0 0 1 5-5zm0 3v2H5v2h2v2h2v-2h2v-2H9V9zm9 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 3a1 1 0 1 0 0 2 1 1 0 0 0 0-2z'],['asistan','Asistan','M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2zM19 15l1 2.5 2.5 1-2.5 1L19 22l-1-2.5-2.5-1 2.5-1z']];
+const NAVOF={konu:'dersler',ders:'dersler',gramer:'dersler',gunit:'dersler',seviye:'dersler',ilerleme:'home',oyun:'oyunlar',soyun:'oyunlar',mikrofon:'home',ezber:'oyunlar',kilit:'kartlar',yenilik:'home'};
 function streak(){let n=0;const d=new Date();if(!S.days[dkey(d)])d.setDate(d.getDate()-1);while(S.days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
 function renderBar(){const td=S.days[today()]||0;$('#badges').innerHTML=`<span class="badge">Bugün ${Math.min(td,GOAL)}/${GOAL}</span><span class="badge">${streak()} gün</span>`;
   const cur=NAVOF[P.view]||P.view;$('#nav').innerHTML=NAV.map(n=>`<button class="nb" data-view="${n[0]}" aria-current="${cur===n[0]}"><span>${SVG(n[2])}</span>${n[1]}</button>`).join('')}
@@ -394,10 +394,9 @@ VIEWS.home=()=>{const td=S.days[today()]||0;const dl=due().length;const [nt,nu]=
    <button class="pl" data-unit="${nt.k}:${nu}"><span class="n">2</span><span><b>Ders: ${esc(nt.dialogs[nu].title)}</b><span>${esc(nt.n)} · dinle, alıştırma yap, rolünü oyna</span></span><span class="go">›</span></button>
    <button class="pl" data-sc="${scT.k}:0"><span class="n">3</span><span><b>Konuşma görevi: ${esc(sc[0])}</b><span>Konuşma partneriyle serbest konuş</span></span><span class="go">›</span></button>
   </div></div>
-  <button class="pl" data-view="soyun" style="margin-top:12px;width:100%;border-color:var(--sign)"><span class="n">▶</span><span><b>Konuşma oyunları</b><span>Cevap yarışı · Sesli artikel · Tekerleme · Açıkla bakalım</span></span><span class="go">›</span></button>
-  <button class="pl" data-view="ezber" style="margin-top:8px;width:100%;border-color:var(--sign)"><span class="n">✎</span><span><b>Ezber cümleler</b><span>Diyalog cümlelerini 5 basamakta ezberle</span></span><span class="go">›</span></button>
+  <button class="pl" data-view="oyunlar" style="margin-top:12px;width:100%;border-color:var(--sign)"><span class="n">▶</span><span><b>Oyunlar</b><span>Konuşma oyunları · Ezber cümleler · Artikel yağmuru</span></span><span class="go">›</span></button>
   <div class="stats"><div class="stat"><b>${ln}</b><span>öğe öğrenildi</span></div><div class="stat"><b>${Object.keys(S.srs).length}</b><span>kart destende</span></div><div class="stat"><b>${S.cnt.spoken||0}</b><span>sesli cevap</span></div><div class="stat"><b>${lvl||'?'}</b><span>seviyen</span></div></div>
-  <div class="acts"><button class="btn" data-view="seviye">${lvl?'Seviye testini tekrarla':'Seviye testine gir (24 soru)'}</button><button class="btn" data-view="ilerleme">İlerlemeni gör</button><button class="btn" data-view="oyun">Artikel oyunu</button><button class="btn" data-view="mikrofon">Mikrofon testi</button></div>
+  <div class="acts"><button class="btn" data-view="seviye">${lvl?'Seviye testini tekrarla':'Seviye testine gir (24 soru)'}</button><button class="btn" data-view="ilerleme">İlerlemeni gör</button><button class="btn" data-view="mikrofon">Mikrofon testi</button></div>
   ${CHANGES.length?'<div class="acts one"><button class="btn s" data-view="yenilik">Yenilikler ve isteklerin</button></div>':''}
   <h2 class="h">Son çalıştığın konu</h2>${topicCard(topic())}
   </div>`};
@@ -599,8 +598,7 @@ VIEWS.kartlar=()=>{const all=due();const d=all.filter(kIn);const sel=kSel();cons
   <h3 style="margin-top:14px">Yeni kart ekle · ${esc(srcName)}</h3>
   <div class="seg2" style="grid-template-columns:repeat(3,1fr)">${[['v','Kelime'],['c','Cümle'],['a','Karışık']].map(o=>`<button data-kn="${o[0]}" aria-pressed="${kind===o[0]}">${o[1]}</button>`).join('')}</div>
   <div class="acts"><button class="btn" id="k-new" ${fresh.length?'':'disabled'}>${fresh.length?Math.min(10,fresh.length)+' yeni kart ekle':'Eklenecek yeni kart kalmadı'}</button></div></div>
-  <button class="pl" data-view="oyun" style="margin-top:12px;width:100%"><span class="n">!</span><span><b>Artikel yağmuru</b><span>Düşen kelimelere der, die, das ile cevap ver · rekorun ${S.cnt.artbest||0} puan</span></span><span class="go">›</span></button>
-  <button class="pl" data-view="kilit" style="margin-top:8px;width:100%"><span class="n">🔒</span><span><b>Kilit ekranı kelimeleri</b><span>Telefonu her açışında bir kelime gör: kartlarından duvar kağıdı oluştur</span></span><span class="go">›</span></button>
+  <button class="pl" data-view="kilit" style="margin-top:12px;width:100%"><span class="n">🔒</span><span><b>Kilit ekranı kelimeleri</b><span>Telefonu her açışında bir kelime gör: kartlarından duvar kağıdı oluştur</span></span><span class="go">›</span></button>
   <h3>Kutular${sel.length?' · seçili konular':''}</h3><div class="boxes">${boxes.map(b=>`<i style="height:${b/mx*100}%"></i>`).join('')}</div><div class="boxl">${boxes.map((b,i)=>`<span>${i===0?'yeni':IV[i]+' gün'}<br><b>${b}</b></span>`).join('')}</div>
   <p class="note">Kart eklemek için kelime ve cümlelerin yanındaki yer imi simgesine dokun. Sesli tekrarda zorlandığın cümleler de otomatik eklenir.</p></div>`;
   $$('[data-kt]').forEach(b=>b.onclick=()=>{const k=b.dataset.kt;let s2=kSel();if(k==='*')s2=[];else s2=s2.includes(k)?s2.filter(x=>x!==k):[...s2,k];P.kt=s2;prefs();VIEWS.kartlar()});
@@ -631,13 +629,13 @@ const gmPool=()=>Object.values(IX).filter(x=>x.kind==='v'&&['der','die','das'].i
 VIEWS.oyun=()=>{if(GM&&GM.state==='play')GM=null;
   const t=topic();const pool=gmPool();
   if(GM&&GM.state==='over'){const g=GM;
-    $('#main').innerHTML=`<div class="wrap pad sec"><button class="back" data-view="kartlar">‹ Kartlar</button><h2 class="h" style="margin-top:4px">Oyun bitti</h2>
+    $('#main').innerHTML=`<div class="wrap pad sec"><button class="back" data-view="oyunlar">‹ Oyunlar</button><h2 class="h" style="margin-top:4px">Oyun bitti</h2>
     <div class="stats"><div class="stat"><b>${g.score}</b><span>puan</span></div><div class="stat"><b>${g.ok}</b><span>doğru</span></div><div class="stat"><b>${g.maxStreak}</b><span>en uzun seri</span></div><div class="stat"><b>${S.cnt.artbest||0}</b><span>rekorun</span></div></div>
     ${g.score>=(S.cnt.artbest||0)&&g.score>0?'<div class="banner"><b>Yeni rekor!</b>Harika gidiyorsun.</div>':''}
     ${g.miss.length?`<h3>Bilemediğin kelimeler</h3><p class="note" style="margin-top:0">Hepsi kartlarına eklendi; Kartlar bölümünde tekrar gelecekler.</p><div class="list">${g.miss.map(x=>`<div class="it"><button class="ico sm" data-say="${x.id}" aria-label="Dinle">${PLAY}</button><div><div class="g"><span class="a-${x.v[0]}">${x.v[0]}</span> ${esc(x.v[1])}</div><div class="t">${esc(x.v[3])}</div></div><span></span></div>`).join('')}</div>`:'<p>Hiç hata yapmadın!</p>'}
     <div class="acts"><button class="btn y" id="gm-again">Tekrar oyna</button><button class="btn" id="gm-menu">Ayarlar</button></div></div>`;
     $('#gm-again').onclick=gmStart;$('#gm-menu').onclick=()=>{GM=null;VIEWS.oyun()};return}
-  $('#main').innerHTML=`<div class="wrap pad sec"><button class="back" data-view="kartlar">‹ Kartlar</button><h2 class="h" style="margin-top:4px">Artikel yağmuru</h2>
+  $('#main').innerHTML=`<div class="wrap pad sec"><button class="back" data-view="oyunlar">‹ Oyunlar</button><h2 class="h" style="margin-top:4px">Artikel yağmuru</h2>
   <p style="margin-top:4px">Kelimeler yukarıdan düşer. Yere değmeden doğru artikele bas: <b class="a-der">der</b>, <b class="a-die">die</b> ya da <b class="a-das">das</b>. Her zaman en alttaki kelimeyi cevaplıyorsun. 3 hakkın var; doğru bildikçe hızlanır.</p>
   <h3>Kelimeler</h3><div class="seg2"><button data-gsrc="all" aria-pressed="${gmSrc==='all'}">Tüm konular</button><button data-gsrc="${t.k}" aria-pressed="${gmSrc===t.k}">${esc(t.n)}</button></div>
   <h3>Hız</h3><div class="seg2" style="grid-template-columns:repeat(3,1fr)">${[[0.7,'Yavaş'],[1,'Normal'],[1.4,'Hızlı']].map(s=>`<button data-gspd="${s[0]}" aria-pressed="${gmSpeed===s[0]}">${s[1]}</button>`).join('')}</div>
@@ -785,7 +783,7 @@ function mzMask(x,stage){const tk=toks(x.g);const n=tk.length;
 VIEWS.ezber=()=>{if(EZ){mzDraw();return}
   const t=tById(P.mzt)||topic();const sets=mzSets(t);
   const all=Object.values(IX).filter(x=>x.kind!=='v'&&x.kind!=='g');const done=all.filter(x=>mzOf(x.id)>=5).length;
-  $('#main').innerHTML=`<div class="wrap pad sec"><h2 class="h" style="margin-top:0">Ezber cümleler</h2>
+  $('#main').innerHTML=`<div class="wrap pad sec"><button class="back" data-view="oyunlar">‹ Oyunlar</button><h2 class="h" style="margin-top:4px">Ezber cümleler</h2>
   <p class="note" style="margin-top:2px">Her cümle 5 basamakta ezberlenir: önce tamamını görerek söylersin, sonra kelimeler adım adım gizlenir, en sonunda yalnızca Türkçesine bakarak Almancasını ezberden söylersin. Bir basamağı geçmek için cümlenin en az %75'ini doğru söylemelisin.</p>
   <div class="stats"><div class="stat"><b>${done}</b><span>ezberlenen cümle</span></div><div class="stat"><b>${S.cnt.mzpts||0}</b><span>ezber puanı</span></div></div>
   ${micBanner()}
@@ -926,12 +924,19 @@ const SGAMES=[
  ['twist','Tekerleme','Almanca tekerlemeleri önce yavaş, sonra hızlı dinle ve söyle. Telaffuz ve akıcılık için.','12 tekerleme'],
  ['tabu','Açıkla bakalım','Kelimeyi söylemeden Almanca anlat; asistan tahmin etmeye çalışsın. Gerçek serbest konuşma.','Yapay zekâ · kullanım hakkından düşer']];
 function sgBest(k){return (S.cnt['sg_'+k]||0)}
+VIEWS.oyunlar=()=>{SG=null;EZ=null;if(GM&&GM.state!=='play')GM=null;
+  const all=Object.values(IX).filter(x=>x.kind!=='v'&&x.kind!=='g');const mz=all.filter(x=>mzOf(x.id)>=5).length;
+  const card=(attr,tp,title,sub,rec)=>`<button class="sc" ${attr}><span class="tp">${esc(tp)}</span><b>${esc(title)}</b><span>${esc(sub)}</span>${rec?`<span class="tp" style="margin-top:4px">${esc(rec)}</span>`:''}</button>`;
+  $('#main').innerHTML=`<div class="wrap pad sec"><h2 class="h" style="margin-top:0">Oyunlar</h2>
+  <p class="note" style="margin-top:2px">Bütün oyunlar burada. Konuşma oyunlarında Almanca söylersin, diğerlerinde dokunarak oynarsın.</p>${micBanner()}
+  <h3>Konuşma oyunları</h3><div class="scn">${SGAMES.map(g=>card(`data-sg="${g[0]}"`,g[3],g[1],g[2],sgBest(g[0])?'Rekorun: '+sgBest(g[0])+' puan':'')).join('')}</div>
+  <h3>Ezber</h3><div class="scn">${card('data-view="ezber"','Konuşarak','Ezber cümleler','Diyalog cümlelerini 5 basamakta ezberle: kelimeler adım adım gizlenir.',mz?mz+' cümle ezberlendi':'')}</div>
+  <h3>Dokunarak</h3><div class="scn">${card('data-view="oyun"','Kelime','Artikel yağmuru','Düşen kelimelere der, die, das ile cevap ver.',S.cnt.artbest?'Rekorun: '+S.cnt.artbest+' puan':'')}</div></div>`};
 VIEWS.soyun=()=>{if(SG&&SG.k){sgDraw();return}
-  $('#main').innerHTML=`<div class="wrap pad sec"><h2 class="h" style="margin-top:0">Konuşma oyunları</h2>
+  $('#main').innerHTML=`<div class="wrap pad sec"><button class="back" data-view="oyunlar">‹ Oyunlar</button><h2 class="h" style="margin-top:4px">Konuşma oyunları</h2>
   <p class="note" style="margin-top:2px">Her oyunda ağzını açıp Almanca söylüyorsun. ${dict?'Büyük mikrofon düğmesine dokun ya da':'Telefonda'} klavyenin 🎤 tuşuyla söyle, sonra “Kontrol et”.</p>${micBanner()}
   <div class="scn">${SGAMES.map(g=>`<button class="sc" data-sg="${g[0]}"><span class="tp">${esc(g[3])}</span><b>${esc(g[1])}</b><span>${esc(g[2])}</span>${sgBest(g[0])?`<span class="tp" style="margin-top:4px">Rekorun: ${sgBest(g[0])} puan</span>`:''}</button>`).join('')}</div>
-  <button class="pl" data-view="ezber" style="margin-top:12px;width:100%"><span class="n">✎</span><span><b>Ezber cümleler</b><span>Diyalog cümlelerini adım adım ezberle</span></span><span class="go">›</span></button>
-  <button class="pl" data-view="oyun" style="margin-top:8px;width:100%"><span class="n">+</span><span><b>Artikel yağmuru</b><span>Hızlı artikel oyunu (dokunarak)</span></span><span class="go">›</span></button></div>`};
+</div>`};
 function sgStart(k){stopSpeak();let items=[];
   if(k==='cevap'){const src=P.sgsrc&&tById(P.sgsrc)?[tById(P.sgsrc)]:T;
     for(const t of src)t.dialogs.forEach((d,u)=>d.lines.forEach((l,i)=>{if(l[0]==='S'&&i>0&&d.lines[i-1][0]!=='S'&&plain(l[1]).split(' ').length<=16){items.push({x:IX[t.k+'.'+u+'.'+i],p:IX[t.k+'.'+u+'.'+(i-1)],d,t})}}));items=shuffle(items).slice(0,10)}
@@ -962,7 +967,7 @@ function sgDraw(){const g=SG,M=$('#main');const T0=SGAMES.find(x=>x[0]===g.k);
     else body+=micZone('sg-mic')+`<div class="acts"><button class="btn s" id="sg-hint">${g.k==='cevap'?'İpucu':'Pas'}</button></div></div>`}
   M.innerHTML=`<div class="wrap pad sec" style="padding-top:10px"><button class="back" id="sg-back">‹ Oyunlar</button><h2 class="h" style="margin-top:2px">${esc(T0[1])}</h2>${sgHud()}${body}</div>`;
   const on=(i,f)=>{const b=$('#'+i);if(b)b.onclick=f};
-  on('sg-back',()=>{stopSpeak();SG=null;VIEWS.soyun()});on('sg-quit',()=>{stopSpeak();sgEnd()});
+  on('sg-back',()=>{stopSpeak();SG=null;go('oyunlar')});on('sg-quit',()=>{stopSpeak();sgEnd()});
   on('sg-next',()=>{stopSpeak();if(g.k==='twist'&&g.res&&g.res.sc>=70&&g.lvl<2){g.lvl++}else{g.i++;g.lvl=0}g.res=null;g.chat=[];g.hint=0;sgDraw();sgAuto()});
   on('sg-again',()=>{g.res=null;sgDraw();g.t0=Date.now();sgTimer()});
   if(g.k==='cevap'){on('sg-rep',()=>say(plain(it.p.g)));on('sg-say',()=>say(plain(it.x.g)));
@@ -1011,10 +1016,10 @@ function sgEnd(){const g=SG;if(!g)return;const k=g.k;const best=sgBest(k);const 
   SG=null;$('#sg-again2').onclick=()=>{sgStart(k);sgAuto()};$('#sg-menu').onclick=()=>VIEWS.soyun();$('#sg-back').onclick=()=>VIEWS.soyun()}
 
 VIEWS.konus=()=>{const M=$('#main');
-  if(!sample){M.innerHTML=`<div class="wrap pad sec"><h2 class="h" style="margin-top:0">Konuş</h2><button class="pl" data-view="soyun" style="margin-top:10px;width:100%"><span class="n">▶</span><span><b>Konuşma oyunları</b><span>Cevap yarışı, sesli artikel, tekerleme, açıkla bakalım</span></span><span class="go">›</span></button><button class="pl" data-view="ezber" style="margin-top:8px;width:100%"><span class="n">✎</span><span><b>Ezber cümleler</b><span>Diyalog cümlelerini 5 basamakta ezberle</span></span><span class="go">›</span></button>${micBanner()}<div class="card"><h3 style="margin-top:0">Konuşma partneri</h3><p>${capsReady?'Konuşma partneri yapay zekâ ister; yalnızca çevrimiçi sürümde çalışır: <a href="${APPURL}">çevrimiçi sürümü aç</a>.':'Yükleniyor…'}</p><p class="note">Bu sırada derslerdeki “Konuş: rolünü oyna” adımı da konuşmanı geliştirir.</p></div></div>`;return}
+  if(!sample){M.innerHTML=`<div class="wrap pad sec"><h2 class="h" style="margin-top:0">Konuş</h2><button class="pl" data-view="oyunlar" style="margin-top:10px;width:100%"><span class="n">▶</span><span><b>Konuşma oyunları</b><span>Oyunlar sayfasında: cevap yarışı, tekerleme, ezber cümleler…</span></span><span class="go">›</span></button>${micBanner()}<div class="card"><h3 style="margin-top:0">Konuşma partneri</h3><p>${capsReady?'Konuşma partneri yapay zekâ ister; yalnızca çevrimiçi sürümde çalışır: <a href="${APPURL}">çevrimiçi sürümü aç</a>.':'Yükleniyor…'}</p><p class="note">Bu sırada derslerdeki “Konuş: rolünü oyna” adımı da konuşmanı geliştirir.</p></div></div>`;return}
   const r=CV&&scOf(CV.k,CV.i);
   if(!r){const all=T.flatMap(t=>t.scen.map((s,i)=>({t,s,i})));const f=scFilter.toLowerCase();const list=all.filter(o=>!f||(o.t.n+' '+o.s[0]+' '+o.s[1]).toLowerCase().includes(f));
-    M.innerHTML=`<div class="wrap pad sec"><h2 class="h" style="margin-top:0">Konuş</h2><button class="pl" data-view="soyun" style="margin-top:10px;width:100%"><span class="n">▶</span><span><b>Konuşma oyunları</b><span>Cevap yarışı, sesli artikel, tekerleme, açıkla bakalım</span></span><span class="go">›</span></button><button class="pl" data-view="ezber" style="margin-top:8px;width:100%"><span class="n">✎</span><span><b>Ezber cümleler</b><span>Diyalog cümlelerini 5 basamakta ezberle</span></span><span class="go">›</span></button><h3>Konuşma partneri</h3><p class="note" style="margin-top:2px">${all.length} gerçek durum. Partner rolünde kalır, kısa cevap verir ve seni konuşturmak için soru sorar. Her cümlenin altında düzeltme ve daha doğal bir B2 ifadesi görürsün.</p>
+    M.innerHTML=`<div class="wrap pad sec"><h2 class="h" style="margin-top:0">Konuş</h2><button class="pl" data-view="oyunlar" style="margin-top:10px;width:100%"><span class="n">▶</span><span><b>Konuşma oyunları</b><span>Oyunlar sayfasında: cevap yarışı, tekerleme, ezber cümleler…</span></span><span class="go">›</span></button><h3>Konuşma partneri</h3><p class="note" style="margin-top:2px">${all.length} gerçek durum. Partner rolünde kalır, kısa cevap verir ve seni konuşturmak için soru sorar. Her cümlenin altında düzeltme ve daha doğal bir B2 ifadesi görürsün.</p>
     ${micBanner()}<input class="inp" id="sc-f" placeholder="Durum ara: doktor, kira, vergi…" value="${esc(scFilter)}">
     <div class="scn">${list.map(o=>`<button class="sc" data-sc="${o.t.k}:${o.i}"><span class="tp">${esc(o.t.n)}</span><b>${esc(o.s[0])}</b><span>${esc(o.s[1])}</span></button>`).join('')||'<p class="empty">Sonuç yok.</p>'}</div></div>`;
     const fi=$('#sc-f');fi.oninput=()=>{scFilter=fi.value;const pos=fi.selectionStart;VIEWS.konus();const n=$('#sc-f');n.focus();n.setSelectionRange(pos,pos)};return}
