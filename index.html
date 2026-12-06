@@ -398,7 +398,7 @@ VIEWS.home=()=>{const td=S.days[today()]||0;const dl=due().length;const [nt,nu]=
   <button class="pl" data-view="ezber" style="margin-top:8px;width:100%;border-color:var(--sign)"><span class="n">✎</span><span><b>Ezber cümleler</b><span>Diyalog cümlelerini 5 basamakta ezberle</span></span><span class="go">›</span></button>
   <div class="stats"><div class="stat"><b>${ln}</b><span>öğe öğrenildi</span></div><div class="stat"><b>${Object.keys(S.srs).length}</b><span>kart destende</span></div><div class="stat"><b>${S.cnt.spoken||0}</b><span>sesli cevap</span></div><div class="stat"><b>${lvl||'?'}</b><span>seviyen</span></div></div>
   <div class="acts"><button class="btn" data-view="seviye">${lvl?'Seviye testini tekrarla':'Seviye testine gir (24 soru)'}</button><button class="btn" data-view="ilerleme">İlerlemeni gör</button><button class="btn" data-view="oyun">Artikel oyunu</button><button class="btn" data-view="mikrofon">Mikrofon testi</button></div>
-  <div class="acts one"><button class="btn s" data-view="yenilik">Yenilikler ve isteklerin</button></div>
+  ${CHANGES.length?'<div class="acts one"><button class="btn s" data-view="yenilik">Yenilikler ve isteklerin</button></div>':''}
   <h2 class="h">Son çalıştığın konu</h2>${topicCard(topic())}
   </div>`};
 function topicCard(t){const [a,b]=tProg(t);return `<button class="tc" data-topic="${t.k}"><span class="arrow">${esc(t.n)}</span><span class="d">${esc(t.intro)}</span><span class="prog"><i style="width:${pct(a,b)}%"></i></span><span class="m"><span>${t.dialogs.length} diyalog · ${t.vocab.length} kelime · ${t.scen.length} senaryo</span><span>%${pct(a,b)}</span></span></button>`}
@@ -890,27 +890,19 @@ VIEWS.kilit=()=>{const M=$('#main');
   on('lk-one',async()=>{const im=LK.imgs[0];const st=$('#lk-st');try{await lkSave(im.name,await lkBlob(im.cv));st.textContent='Kaydedildi.'}catch(e){st.textContent='Kaydedilemedi'+(e&&e.code?' ('+e.code+')':'')}})};
 
 /* ---------- what's new + request status ---------- */
-const CHANGES=[
- ['2026-12-06','Yenilikler listesi ve istek durumu: gönderdiğin isteklerin yapılıp yapılmadığını burada görürsün.','Yapılıp yapılmadığını nasıl'],
- ['2026-12-06','Kilit ekranı kelimeleri: Kartlar › Kilit ekranı kelimeleri. Kartlarından telefon duvar kağıdı oluşturur.','Telefona ekran kilidi'],
- ['2026-12-05','Asistan, uygulama değişikliği isteklerini tek dokunuşla Claude Code’a gönderir.','Gönderdiğim istekleri önceden'],
- ['2026-12-05','Kartlar: konu seçimi (birden fazla) ve kelime/cümle kartı ekleme.','Tekrar kartlarında sadece'],
- ['2026-12-05','İlerlemeyi aktar: claude.ai ve GitHub sürümleri arasında ilerleme taşıma (İlerlemen ekranında).',''],
- ['2026-12-05','Ezber cümleler: diyalog cümlelerini 5 basamakta ezberleme.',''],
- ['2026-12-05','Konuşma oyunları: Cevap yarışı, Sesli artikel, Tekerleme, Açıkla bakalım.',''],
- ['2026-12-05','Mikrofon testi ve klavye mikrofonuyla puanlama.','']];
-const NEWSKEY=CHANGES[0][0]+CHANGES[0][1].slice(0,20);
+const CHANGES=[];
+const NEWSKEY=CHANGES.length?CHANGES[0][0]+CHANGES[0][1].slice(0,20):'';
 let REQS=[];try{REQS=JSON.parse(localStorage.getItem('ad3-req')||'[]')}catch(e){}
 function reqAdd(text){REQS.unshift({t:Date.now(),text:String(text).slice(0,400)});REQS=REQS.slice(0,30);try{localStorage.setItem('ad3-req',JSON.stringify(REQS))}catch(e){}}
 const reqDone=text=>CHANGES.find(c=>c[2]&&String(text).toLowerCase().replace(/\s+/g,' ').includes(c[2].toLowerCase()));
 function newsSeen(){try{return localStorage.getItem('ad3-news')===NEWSKEY}catch(e){return true}}
 function newsMark(){try{localStorage.setItem('ad3-news',NEWSKEY)}catch(e){}}
-const newsBanner=()=>newsSeen()?'':`<div class="banner" style="border-color:var(--ok,#1a7f37)"><b>Uygulama güncellendi</b>${esc(CHANGES[0][1])}<div class="acts" style="margin-top:8px"><button class="btn s" data-view="yenilik">Tüm yenilikler</button><button class="btn s" id="news-ok">Tamam</button></div></div>`;
+const newsBanner=()=>!CHANGES.length||newsSeen()?'':`<div class="banner" style="border-color:var(--ok,#1a7f37)"><b>Uygulama güncellendi</b>${esc(CHANGES[0][1])}<div class="acts" style="margin-top:8px"><button class="btn s" data-view="yenilik">Tüm yenilikler</button><button class="btn s" id="news-ok">Tamam</button></div></div>`;
 VIEWS.yenilik=()=>{newsMark();const fmt=d=>new Date(d).toLocaleDateString('tr-TR',{day:'numeric',month:'long'});
   $('#main').innerHTML=`<div class="wrap pad sec"><button class="back" data-view="home">‹ Ana sayfa</button><h2 class="h" style="margin-top:4px">Yenilikler ve isteklerin</h2>
   <h3>Gönderdiğin istekler</h3>${REQS.length?`<div class="list">${REQS.map(r=>{const d=reqDone(r.text);return `<div class="it"><span style="font-size:20px">${d?'✅':'⏳'}</span><div><div class="g">${esc(r.text)}</div><div class="t">${fmt(r.t)} · ${d?'Yapıldı: '+esc(d[1]):'Bekliyor. Claude Code oturumu açıksa genelde birkaç dakika içinde yapılır.'}</div></div><span></span></div>`}).join('')}</div>`:'<p class="note">Bu cihazdan henüz istek gönderilmedi.</p>'}
   <p class="note">İsteklerin yanında ✅ görünüyorsa yapılmıştır. Claude'un cevabını claude.ai'de sayfanın yorumlar panelinde de görebilirsin. Yeni bir şey yapıldığında ana sayfada “Uygulama güncellendi” kutusu çıkar.</p>
-  <h3>Son yenilikler</h3><ul class="log">${CHANGES.map(c=>`<li><b>${fmt(c[0])}</b> · ${esc(c[1])}</li>`).join('')}</ul></div>`};
+  ${CHANGES.length?`<h3>Son yenilikler</h3><ul class="log">${CHANGES.map(c=>`<li><b>${fmt(c[0])}</b> · ${esc(c[1])}</li>`).join('')}</ul>`:''}</div>`};
 
 /* ---------- speaking games ---------- */
 let SG=null;
